@@ -107,7 +107,7 @@ export async function SeoPageTemplate({ page }: SeoPageTemplateProps) {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/quote?product=home"
-                className="cta-glow-blue inline-flex items-center gap-2 rounded-full bg-navy px-5 py-3 text-sm font-bold text-white transition hover:bg-blue"
+                className="inline-flex items-center gap-2 rounded-full bg-navy px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-blue"
               >
                 Start a home quote
                 <ArrowRight className="h-4 w-4" />

@@ -229,6 +229,15 @@
   width: 100%;
 }
 
+:global([data-motion-paused="true"]) .heroDustMote {
+  opacity: 0;
+  animation: none !important;
+}
+
+:global([data-motion-paused="true"]) .ctaInteractive::before {
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .heroDustMote {
     opacity: 0.08;

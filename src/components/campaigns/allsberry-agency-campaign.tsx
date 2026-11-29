@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { Caveat, Inter } from "next/font/google";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Clock3, MapPin, Phone, Users } from "lucide-react";
+import { Car, ChevronLeft, ChevronRight, Clock3, Home, MapPin, Phone, Users } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 
@@ -110,16 +110,20 @@ function CallAction({
 function QuoteIcon({ icon }: { icon: QuoteOption["icon"] }) {
   if (icon === "bundle") {
     return (
-      <span className={styles.callIcon + " " + styles.dualIcon} aria-hidden="true">
-        <span>🏠</span>
-        <span>🚗</span>
+      <span className={`${styles.callIcon} ${styles.dualIcon}`} aria-hidden="true">
+        <Home size={16} strokeWidth={2.2} aria-hidden="true" />
+        <Car size={16} strokeWidth={2.2} aria-hidden="true" />
       </span>
     );
   }
 
   return (
     <span className={styles.callIcon} aria-hidden="true">
-      {icon === "home" ? "🏠" : "🚗"}
+      {icon === "home" ? (
+        <Home size={22} strokeWidth={2.1} aria-hidden="true" />
+      ) : (
+        <Car size={22} strokeWidth={2.1} aria-hidden="true" />
+      )}
     </span>
   );
 }
@@ -173,7 +177,9 @@ export function AllsberryAgencyCampaign({
   const [showStickyCall, setShowStickyCall] = useState(false);
   const [reviewIndex, setReviewIndex] = useState(0);
   const [reviewDirection, setReviewDirection] = useState<1 | -1>(1);
-  const prefersReducedMotion = useReducedMotion();
+  const [motionPaused, setMotionPaused] = useState(false);
+  const systemReducedMotion = useReducedMotion();
+  const prefersReducedMotion = Boolean(systemReducedMotion) || motionPaused;
   const activeReview = campaignReviews[reviewIndex];
 
   const moveReview = (direction: 1 | -1) => {
@@ -265,7 +271,10 @@ export function AllsberryAgencyCampaign({
   }, [metaPixelId]);
 
   return (
-    <div className={`${inter.variable} ${caveat.variable} ${styles.root}`}>
+    <div
+      className={`${inter.variable} ${caveat.variable} ${styles.root}`}
+      data-motion-paused={motionPaused ? "true" : undefined}
+    >
       <header className={styles.header}>
         <Link href="/" className={styles.logo} aria-label="Allsberry Insurance Agency Inc">
           <Image
@@ -584,6 +593,16 @@ export function AllsberryAgencyCampaign({
           <Link href="/privacy">Privacy Policy</Link>
           <span aria-hidden="true"> · </span>
           <Link href="/terms">Terms of Service</Link>
+        </div>
+        <div className={styles.footerControls}>
+          <button
+            type="button"
+            aria-pressed={motionPaused}
+            onClick={() => setMotionPaused((paused) => !paused)}
+            className={styles.motionToggle}
+          >
+            {motionPaused ? "Resume motion" : "Pause motion"}
+          </button>
         </div>
       </footer>
 

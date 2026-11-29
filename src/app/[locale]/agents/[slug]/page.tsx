@@ -133,7 +133,7 @@ export default async function AgentPage({ params, searchParams }: AgentPageProps
     <div className="pt-32 pb-20" style={{ backgroundImage: "var(--hero-bg)" }}>
       <StructuredData data={[breadcrumbSchema, profilePageSchema]} />
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-[2.1rem] border border-blue/10 bg-white/90 p-4 shadow-[0_35px_95px_-62px_rgba(0,32,92,0.8)] backdrop-blur">
+        <div className="rounded-[2rem] border border-blue/12 bg-white p-4 shadow-[0_24px_64px_-46px_rgba(0,32,92,0.55)]">
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1.08fr)_minmax(320px,0.92fr)]">
             <article
               className="rounded-[1.75rem] border border-gray-100 p-6 shadow-[0_24px_60px_-52px_rgba(0,32,92,0.38)] lg:p-8"
@@ -271,7 +271,7 @@ export default async function AgentPage({ params, searchParams }: AgentPageProps
                       entry: "agent-page-quote",
                       product: agent.slug === primaryProducerSlug ? "business" : "home",
                     })}
-                    className="cta-glow-blue inline-flex items-center gap-2 rounded-full bg-navy px-5 py-3 text-sm font-bold text-white transition hover:bg-blue"
+                    className="inline-flex items-center gap-2 rounded-full bg-navy px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-blue"
                   >
                     {t("startWith", { firstName: agent.firstName })}
                     <ArrowRight className="h-4 w-4" />

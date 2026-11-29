@@ -8,6 +8,7 @@ import { useForm } from "react-hook-form";
 
 import { ReviewRequest } from "@/components/sections/review-request";
 import { SmsConsentFields } from "@/components/forms/sms-consent-fields";
+import { TurnstileWidget, turnstileSiteKey } from "@/components/forms/turnstile-widget";
 import { trackConversion } from "@/lib/conversion-events";
 import { fireLeadConversion } from "@/lib/conversions";
 import {
@@ -48,6 +49,8 @@ export function EvidenceRequestForm({
   );
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileResetSignal, setTurnstileResetSignal] = useState(0);
   const fieldError = (message?: string) =>
     resolveFormValidationCopy(message, (key) => t(key as never));
   const defaultValues = useMemo(
@@ -80,6 +83,11 @@ export function EvidenceRequestForm({
     setSuccessMessage(null);
     setErrorMessage(null);
 
+    if (turnstileSiteKey && !turnstileToken) {
+      setErrorMessage("Please complete the verification check before submitting.");
+      return;
+    }
+
     try {
       const response = await fetch("/api/leads", {
         method: "POST",
@@ -91,6 +99,7 @@ export function EvidenceRequestForm({
           assignedAgentSlug,
           audience: initialAudience,
           entryPoint,
+          turnstileToken: turnstileToken ?? undefined,
           ...readStoredMarketingAttribution(),
           ...values,
         }),
@@ -107,10 +116,13 @@ export function EvidenceRequestForm({
 
       trackConversion("Form Submit", "evidence-request-form");
       reset(defaultValues);
+      setTurnstileToken(null);
+      setTurnstileResetSignal((count) => count + 1);
       setSuccessMessage(t("evidenceSuccess"));
       fireLeadConversion("evidence-request", { requestType: values.requestType });
     } catch (error) {
       console.error("Evidence request submission failed", error);
+      setTurnstileResetSignal((count) => count + 1);
       setErrorMessage(
         leadFormErrorMessage(
           error,
@@ -295,6 +307,11 @@ export function EvidenceRequestForm({
         />
 
         <SmsConsentFields formId={formId} register={register} errors={errors} />
+
+        <TurnstileWidget
+          onTokenChange={setTurnstileToken}
+          resetSignal={turnstileResetSignal}
+        />
 
         <div className="flex justify-end">
           <button

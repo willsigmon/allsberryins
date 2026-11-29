@@ -2,9 +2,11 @@ import { NextResponse } from "next/server";
 
 import { sendLeadEmail } from "@/lib/lead-email";
 import { leadsApiSchema, leadTypeLabels } from "@/lib/lead-schemas";
+import { allowLeadsRequest, getLeadsClientIp } from "@/lib/leads-rate-limit";
 import { leadsGetHonesty } from "@/lib/leads-get-honesty";
 import { agency } from "@/lib/site-data";
 import { normalizeSmsConsent, smsConsentDisclosureVersion } from "@/lib/sms-consent";
+import { verifyTurnstileToken } from "@/lib/turnstile";
 
 const zapierWebhookTimeoutMs = 8_000;
 
@@ -16,6 +18,21 @@ export function GET() {
 }
 
 export async function POST(request: Request) {
+  if (!allowLeadsRequest(request)) {
+    return NextResponse.json(
+      {
+        success: false,
+        message: `Too many requests from this network. Please wait a few minutes or call our Corona office at ${agency.phone}.`,
+      },
+      {
+        status: 429,
+        headers: {
+          "Retry-After": "600",
+        },
+      },
+    );
+  }
+
   let body;
   try {
     body = await request.json();
@@ -42,11 +59,28 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: true });
   }
 
+  const { turnstileToken, ...validatedLead } = parsed.data;
+  const turnstileResult = await verifyTurnstileToken({
+    token: turnstileToken,
+    remoteIp: getLeadsClientIp(request),
+  });
+
+  if (!turnstileResult.ok) {
+    console.warn("[api/leads] turnstile verification failed", {
+      reason: turnstileResult.reason,
+      status: turnstileResult.status,
+    });
+    return NextResponse.json(
+      { success: false, message: turnstileResult.message },
+      { status: turnstileResult.status },
+    );
+  }
+
   const submittedAt = new Date().toISOString();
-  const marketingTextOptIn = normalizeSmsConsent(parsed.data.marketingTextOptIn);
-  const nonMarketingTextOptIn = normalizeSmsConsent(parsed.data.nonMarketingTextOptIn);
+  const marketingTextOptIn = normalizeSmsConsent(validatedLead.marketingTextOptIn);
+  const nonMarketingTextOptIn = normalizeSmsConsent(validatedLead.nonMarketingTextOptIn);
   const lead = {
-    ...parsed.data,
+    ...validatedLead,
     marketingTextOptIn,
     nonMarketingTextOptIn,
     consentCapturedAt:

@@ -4,8 +4,8 @@
   --campaign-pink-ink: #4b1528;
   --campaign-pink-ink-muted: #6e2f4e;
   --campaign-ink: #141414;
-  --campaign-muted: #6b7280;
-  --campaign-subtle: #9ca3af;
+  --campaign-muted: #434b57;
+  --campaign-subtle: #4b5563;
   --campaign-line: rgba(0, 0, 0, 0.1);
   --campaign-line-strong: rgba(0, 0, 0, 0.14);
   --campaign-blue: #0a2c63;
@@ -410,7 +410,7 @@
 }
 
 .ratingStars {
-  color: #b4700e;
+  color: #5c3100;
   font-size: 14px;
   letter-spacing: 1.5px;
 }
@@ -561,11 +561,15 @@
 
 .callIcon {
   display: flex;
-  width: 46px;
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  font-size: 29px;
+  border: 1px solid rgb(10 44 99 / 14%);
+  border-radius: 999px;
+  background: rgb(10 44 99 / 8%);
+  color: var(--campaign-blue);
   line-height: 1;
 }
 
@@ -575,8 +579,10 @@
 
 .dualIcon {
   flex-direction: column;
-  gap: 4px;
-  font-size: 21px;
+  gap: 2px;
+  border-color: rgb(200 16 46 / 22%);
+  background: rgb(200 16 46 / 8%);
+  color: var(--campaign-red);
 }
 
 .callCopy {
@@ -734,7 +740,7 @@
 
 .stars {
   margin-bottom: 11px;
-  color: #f5a623;
+  color: #925300;
   font-size: 14px;
   letter-spacing: 2px;
   transform-origin: left center;
@@ -912,6 +918,31 @@
   color: var(--campaign-ink);
 }
 
+.footerControls {
+  margin-top: 14px;
+}
+
+.motionToggle {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  border: 1px solid var(--campaign-line-strong);
+  border-radius: 999px;
+  background: var(--campaign-card);
+  color: var(--campaign-blue);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.motionToggle:hover {
+  border-color: var(--campaign-blue);
+  background: #f2f6fb;
+}
+
 .stickyCall {
   position: fixed;
   right: 0;
@@ -990,6 +1021,15 @@
     padding-right: 10px;
     padding-left: 10px;
   }
+}
+
+.root[data-motion-paused="true"],
+.root[data-motion-paused="true"] * {
+  animation-delay: 0ms !important;
+  animation-duration: 1ms !important;
+  scroll-behavior: auto !important;
+  transition-delay: 0ms !important;
+  transition-duration: 1ms !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

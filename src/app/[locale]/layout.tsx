@@ -10,6 +10,7 @@ import "../globals.css";
 
 import { ConversionEvents } from "@/components/seo/conversion-events";
 import WebMcpProvider from "@/components/agent/WebMcpProvider";
+import { MotionProvider } from "@/components/layout/motion-provider";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { GoogleAnalytics } from "@/components/seo/google-analytics";
@@ -62,17 +63,19 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
         className={`${dmSans.variable} ${plusJakartaSans.variable} bg-white font-sans text-gray-600 antialiased`}
       >
         <NextIntlClientProvider>
-          <SkipLink />
-          <Suspense fallback={null}>
-            <TrackingPageView />
-          </Suspense>
-          <div className="flex min-h-screen flex-col">
-            <SiteHeader />
-            <main id="main-content" className="flex-1">
-              {children}
-            </main>
-            <SiteFooter />
-          </div>
+          <MotionProvider>
+            <SkipLink />
+            <Suspense fallback={null}>
+              <TrackingPageView />
+            </Suspense>
+            <div className="flex min-h-screen flex-col">
+              <SiteHeader />
+              <main id="main-content" className="flex-1">
+                {children}
+              </main>
+              <SiteFooter />
+            </div>
+          </MotionProvider>
         </NextIntlClientProvider>
         <WebMcpProvider />
         <Analytics />

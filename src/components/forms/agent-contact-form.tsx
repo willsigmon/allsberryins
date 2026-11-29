@@ -8,6 +8,7 @@ import { useForm } from "react-hook-form";
 
 import { ReviewRequest } from "@/components/sections/review-request";
 import { SmsConsentFields } from "@/components/forms/sms-consent-fields";
+import { TurnstileWidget, turnstileSiteKey } from "@/components/forms/turnstile-widget";
 import { trackConversion } from "@/lib/conversion-events";
 import { fireLeadConversion } from "@/lib/conversions";
 import {
@@ -38,6 +39,8 @@ export function AgentContactForm({
   const t = useTranslations("forms");
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileResetSignal, setTurnstileResetSignal] = useState(0);
   const fieldError = (message?: string) =>
     resolveFormValidationCopy(message, (key) => t(key as never));
   const agentFirstName = agentName.split(" ")[0] ?? agentName;
@@ -63,6 +66,11 @@ export function AgentContactForm({
     setSuccessMessage(null);
     setErrorMessage(null);
 
+    if (turnstileSiteKey && !turnstileToken) {
+      setErrorMessage("Please complete the verification check before submitting.");
+      return;
+    }
+
     try {
       const response = await fetch("/api/leads", {
         method: "POST",
@@ -74,6 +82,7 @@ export function AgentContactForm({
           entryPoint,
           agentSlug,
           agentName,
+          turnstileToken: turnstileToken ?? undefined,
           ...readStoredMarketingAttribution(),
           ...values,
         }),
@@ -90,10 +99,13 @@ export function AgentContactForm({
 
       trackConversion("Form Submit", "agent-contact-form");
       reset();
+      setTurnstileToken(null);
+      setTurnstileResetSignal((count) => count + 1);
       setSuccessMessage(t("agentSuccess", { name: agentName }));
       fireLeadConversion("agent-contact", { agent: agentSlug });
     } catch (error) {
       console.error("Agent contact form submission failed", error);
+      setTurnstileResetSignal((count) => count + 1);
       setErrorMessage(
         leadFormErrorMessage(
           error,
@@ -199,6 +211,10 @@ export function AgentContactForm({
         aria-hidden="true"
       />
       <SmsConsentFields formId={formId} register={register} errors={errors} />
+      <TurnstileWidget
+        onTokenChange={setTurnstileToken}
+        resetSignal={turnstileResetSignal}
+      />
       <button
         type="submit"
         disabled={isSubmitting}
