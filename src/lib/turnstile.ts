@@ -10,6 +10,7 @@ export async function verifyTurnstileToken(options: {
   remoteIp?: string | null;
   secretKey?: string;
   isProduction?: boolean;
+  requireConfigured?: boolean;
   allowUnconfiguredBypass?: boolean;
   fetchImpl?: typeof fetch;
 }): Promise<TurnstileVerificationResult> {
@@ -17,11 +18,13 @@ export async function verifyTurnstileToken(options: {
   const isProduction =
     options.isProduction ??
     (process.env.VERCEL_ENV === "production" || process.env.NODE_ENV === "production");
+  const requireConfigured =
+    options.requireConfigured ?? process.env.TURNSTILE_REQUIRED === "true";
   const allowBypass =
     options.allowUnconfiguredBypass ?? process.env.TURNSTILE_ALLOW_BYPASS === "true";
 
   if (!secretKey) {
-    if (!isProduction || allowBypass) {
+    if (!isProduction || allowBypass || !requireConfigured) {
       return { ok: true, skipped: true };
     }
     return {

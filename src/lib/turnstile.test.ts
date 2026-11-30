@@ -14,11 +14,23 @@ describe("verifyTurnstileToken", () => {
     expect(result).toEqual({ ok: true, skipped: true });
   });
 
-  it("fails closed in production when secret is unset and bypass flag is not set", async () => {
+  it("skips gracefully in production when secret is unset and TURNSTILE_REQUIRED is not set", async () => {
+    const result = await verifyTurnstileToken({
+      token: undefined,
+      secretKey: "",
+      isProduction: true,
+      requireConfigured: false,
+    });
+
+    expect(result).toEqual({ ok: true, skipped: true });
+  });
+
+  it("fails closed in production when secret is unset and requireConfigured is true", async () => {
     const result = await verifyTurnstileToken({
       token: "some-token",
       secretKey: "",
       isProduction: true,
+      requireConfigured: true,
       allowUnconfiguredBypass: false,
     });
 
