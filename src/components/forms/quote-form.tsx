@@ -8,6 +8,7 @@ import { type DefaultValues, useForm, useWatch } from "react-hook-form";
 
 import { AddressAutocomplete } from "@/components/forms/address-autocomplete";
 import { SmsConsentFields } from "@/components/forms/sms-consent-fields";
+import { TurnstileWidget, turnstileSiteKey } from "@/components/forms/turnstile-widget";
 import {
   agency,
   employeeOptions,
@@ -60,6 +61,8 @@ export function QuoteForm({
   const leftoverZip = useMemo(() => quoteLeftoverZip(initialZip), [initialZip]);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileResetSignal, setTurnstileResetSignal] = useState(0);
   const fieldError = (message?: string) =>
     resolveFormValidationCopy(message, (key) => t(key as never));
 
@@ -129,12 +132,18 @@ export function QuoteForm({
     setSuccessMessage(null);
     setErrorMessage(null);
 
+    if (turnstileSiteKey && !turnstileToken) {
+      setErrorMessage("Please complete the verification check before submitting.");
+      return;
+    }
+
     try {
       const { businessName, ...quoteFields } = values;
       const payload = {
         type: "quote-request",
         assignedAgentSlug,
         entryPoint,
+        turnstileToken: turnstileToken ?? undefined,
         ...readStoredMarketingAttribution(),
         ...quoteFields,
         ...(values.insuranceType === "commercial"
@@ -161,6 +170,8 @@ export function QuoteForm({
 
       trackConversion("Form Submit", "quote-form");
       reset(defaultValues);
+      setTurnstileToken(null);
+      setTurnstileResetSignal((count) => count + 1);
       setSuccessMessage(t("quoteSuccess"));
       fireLeadConversion("quote-request", {
         insuranceType: values.insuranceType,
@@ -169,6 +180,7 @@ export function QuoteForm({
       });
     } catch (error) {
       console.error("Quote form submission failed", error);
+      setTurnstileResetSignal((count) => count + 1);
       setErrorMessage(
         leadFormErrorMessage(
           error,
@@ -539,6 +551,11 @@ export function QuoteForm({
         </Field>
 
         <SmsConsentFields formId={formId} register={register} errors={errors} />
+
+        <TurnstileWidget
+          onTokenChange={setTurnstileToken}
+          resetSignal={turnstileResetSignal}
+        />
 
         <div className="flex justify-end">
           <button

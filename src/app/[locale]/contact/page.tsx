@@ -114,8 +114,8 @@ export default async function ContactPage({ params, searchParams }: ContactPageP
               typeof href === "string" &&
               (href.startsWith("http") || href.startsWith("tel") || href.startsWith("mailto"));
             const cardClassName = href
-              ? "glass-btn rounded-2xl p-5 transition hover:-translate-y-1 hover:shadow-lg"
-              : "rounded-2xl border border-gray-100 bg-white p-5";
+              ? "editorial-btn rounded-2xl p-5 hover:-translate-y-0.5 hover:shadow-md"
+              : "rounded-2xl border border-gray-200 bg-white p-5";
             const content = (
               <>
                 <item.icon className="h-5 w-5 text-blue" />
@@ -178,20 +178,20 @@ export default async function ContactPage({ params, searchParams }: ContactPageP
               <Link
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 href={buildTrackedHref("/quote", { entry: "contact-page-primary-quote" }) as any}
-                className="cta-glow inline-flex items-center justify-center rounded-full bg-red px-6 py-3 text-sm font-bold text-white transition hover:bg-red-hover"
+                className="inline-flex items-center justify-center rounded-full bg-red px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-red-hover"
               >
                 {t("startYourQuote")}
               </Link>
               <Link
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 href={buildTrackedHref("/evidence-of-insurance", { entry: "contact-page-proof" }) as any}
-                className="glass-btn inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-bold text-gray-900"
+                className="editorial-btn inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-bold text-gray-900"
               >
                 {t("requestProof")}
               </Link>
               <a
                 href={agency.phoneHref}
-                className="glass-btn inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-bold text-gray-900"
+                className="editorial-btn inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-bold text-gray-900"
               >
                 {t("callCta", { phone: agency.phone })}
               </a>
@@ -209,7 +209,7 @@ export default async function ContactPage({ params, searchParams }: ContactPageP
                   href={item.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="glass-btn inline-flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-gray-600"
+                  className="editorial-btn inline-flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-gray-700"
                 >
                   <item.icon className="h-5 w-5" />
                   {item.label}

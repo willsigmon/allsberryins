@@ -32,6 +32,7 @@ const optionalMessageSchema = z
   .or(z.literal(""));
 
 const honeypotSchema = z.string().max(200).optional().or(z.literal(""));
+const turnstileTokenSchema = z.string().trim().max(4096).optional().or(z.literal(""));
 
 export function countPhoneDigits(value: string): number {
   return (value.match(/\d/g) ?? []).length;
@@ -206,6 +207,7 @@ export const leadsApiSchema = z
       type: z.literal("quote-request"),
       assignedAgentSlug: optionalTrackingFieldSchema,
       entryPoint: optionalTrackingFieldSchema,
+      turnstileToken: turnstileTokenSchema,
       ...leadAttributionSchema,
       ...quoteFormFieldsSchema.shape,
     }),
@@ -214,6 +216,7 @@ export const leadsApiSchema = z
       entryPoint: optionalTrackingFieldSchema,
       agentSlug: z.string().trim().min(1),
       agentName: z.string().trim().min(1),
+      turnstileToken: turnstileTokenSchema,
       ...leadAttributionSchema,
       ...agentContactSchema.shape,
     }),
@@ -222,6 +225,7 @@ export const leadsApiSchema = z
       assignedAgentSlug: optionalTrackingFieldSchema,
       audience: z.string().trim().optional(),
       entryPoint: optionalTrackingFieldSchema,
+      turnstileToken: turnstileTokenSchema,
       ...leadAttributionSchema,
       ...evidenceRequestSchema.shape,
     }),

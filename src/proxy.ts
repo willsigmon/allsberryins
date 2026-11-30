@@ -3,10 +3,12 @@ import { NextResponse } from "next/server";
 import createIntlMiddleware from "next-intl/middleware";
 
 import { routing } from "@/i18n/routing";
+import {
+  evaluateTeamAttributionAuth,
+  isTeamAttributionPath,
+} from "@/lib/team-attribution-auth";
 
 const CANONICAL_HOST = "allsberryagency.com";
-const TEAM_ATTRIBUTION_USERNAME = process.env.TEAM_ATTRIBUTION_USERNAME;
-const TEAM_ATTRIBUTION_PASSWORD = process.env.TEAM_ATTRIBUTION_PASSWORD;
 
 const intlMiddleware = createIntlMiddleware(routing);
 
@@ -33,10 +35,6 @@ function campaignRoutingResponse(request: NextRequest) {
   return response;
 }
 
-function isProtectionEnabled() {
-  return Boolean(TEAM_ATTRIBUTION_USERNAME && TEAM_ATTRIBUTION_PASSWORD);
-}
-
 function unauthorizedResponse() {
   return new NextResponse("Authentication required.", {
     status: 401,
@@ -47,34 +45,13 @@ function unauthorizedResponse() {
   });
 }
 
-function readBasicAuthCredentials(request: NextRequest) {
-  const authorizationHeader = request.headers.get("authorization");
-
-  if (!authorizationHeader) {
-    return null;
-  }
-
-  const [scheme, encodedCredentials] = authorizationHeader.split(" ");
-
-  if (scheme !== "Basic" || !encodedCredentials) {
-    return null;
-  }
-
-  try {
-    const decodedCredentials = atob(encodedCredentials);
-    const separatorIndex = decodedCredentials.indexOf(":");
-
-    if (separatorIndex === -1) {
-      return null;
-    }
-
-    return {
-      password: decodedCredentials.slice(separatorIndex + 1),
-      username: decodedCredentials.slice(0, separatorIndex),
-    };
-  } catch {
-    return null;
-  }
+function misconfiguredAuthResponse() {
+  return new NextResponse("Team attribution access is not configured.", {
+    status: 503,
+    headers: {
+      "Cache-Control": "private, no-store, max-age=0",
+    },
+  });
 }
 
 export function proxy(request: NextRequest) {
@@ -90,24 +67,29 @@ export function proxy(request: NextRequest) {
   const campaignResponse = campaignRoutingResponse(request);
   if (campaignResponse) return campaignResponse;
 
-  if (request.nextUrl.pathname.startsWith("/team-attribution")) {
-    if (!isProtectionEnabled()) {
-      return intlMiddleware(request);
+  if (isTeamAttributionPath(request.nextUrl.pathname)) {
+    const isProduction =
+      process.env.VERCEL_ENV === "production" || process.env.NODE_ENV === "production";
+    const decision = evaluateTeamAttributionAuth({
+      authorizationHeader: request.headers.get("authorization"),
+      username: process.env.TEAM_ATTRIBUTION_USERNAME,
+      password: process.env.TEAM_ATTRIBUTION_PASSWORD,
+      isProduction,
+    });
+
+    if (decision.status === "misconfigured") {
+      return misconfiguredAuthResponse();
     }
 
-    const credentials = readBasicAuthCredentials(request);
-
-    if (
-      !credentials ||
-      credentials.username !== TEAM_ATTRIBUTION_USERNAME ||
-      credentials.password !== TEAM_ATTRIBUTION_PASSWORD
-    ) {
+    if (decision.status === "unauthorized") {
       return unauthorizedResponse();
     }
 
     const response = intlMiddleware(request);
     response.headers.set("Cache-Control", "private, no-store, max-age=0");
-    response.headers.set("Vary", "Authorization");
+    if (decision.protected) {
+      response.headers.set("Vary", "Authorization");
+    }
     return response;
   }
 

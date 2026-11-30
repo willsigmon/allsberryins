@@ -18,11 +18,11 @@ function FaqItem({ faq, index }: { faq: { question: string; answer: string }; in
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.35, ease: "easeOut", delay: index * 0.06 }}
-      className="parallax-card hover-lift rounded-[1.8rem] border border-gray-100 bg-white/60 backdrop-blur-xl shadow-[0_8px_32px_-12px_rgba(0,32,92,0.1)] dark:bg-white/5"
+      transition={{ duration: 0.3, ease: "easeOut", delay: index * 0.05 }}
+      className="card-elevated rounded-[1.5rem] border border-gray-200/80"
     >
       <button
         type="button"
@@ -80,7 +80,7 @@ export function FaqSection() {
             ))}
           </div>
 
-          <div className="gradient-border rounded-[2rem] border border-blue/10 bg-white/50 p-8 backdrop-blur-xl shadow-[0_12px_40px_-16px_rgba(0,32,92,0.12)]">
+          <div className="surface-card-strong rounded-[1.75rem] border border-blue/15 p-8 shadow-card">
             <p className="text-sm font-semibold uppercase tracking-[0.22em] text-blue">
               {tSection("fastPathEyebrow")}
             </p>
@@ -93,17 +93,17 @@ export function FaqSection() {
             <div className="mt-8 grid gap-3">
               <Link
                 href="/quote?product=business"
-                className="glass-btn inline-flex items-center justify-between rounded-2xl px-5 py-4 text-sm font-bold text-gray-900"
+                className="editorial-btn inline-flex items-center justify-between rounded-2xl px-5 py-4 text-sm font-bold text-gray-900"
               >
                 {tSection("startQuoteCta")}
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/evidence-of-insurance"
-                className="glass-btn inline-flex items-center justify-between rounded-2xl px-5 py-4 text-sm font-bold text-gray-900"
+                className="editorial-btn inline-flex items-center justify-between rounded-2xl px-5 py-4 text-sm font-bold text-gray-900"
               >
                 {tSection("requestProofCta")}
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </div>

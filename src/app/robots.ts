@@ -5,7 +5,7 @@ import { siteUrl } from "@/lib/utils";
 export default function robots(): MetadataRoute.Robots {
   const defaultRule = {
     allow: "/",
-    disallow: ["/team-attribution", "/api"],
+    disallow: ["/team-attribution", "/en/team-attribution", "/es/team-attribution", "/api"],
   };
 
   // Crawlers we explicitly do not want training on or scraping the site.

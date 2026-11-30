@@ -8,6 +8,17 @@ export function clientIpFromForwardedFor(value: string | null | undefined): stri
   return firstHop || "unknown";
 }
 
+function pruneExpiredEntries(store: Map<string, RateLimitWindow>, now: number) {
+  if (store.size < 200) {
+    return;
+  }
+  for (const [key, entry] of store.entries()) {
+    if (now > entry.resetAt) {
+      store.delete(key);
+    }
+  }
+}
+
 export function allowRequest(options: {
   store: Map<string, RateLimitWindow>;
   key: string;
@@ -16,6 +27,7 @@ export function allowRequest(options: {
   now?: number;
 }): boolean {
   const now = options.now ?? Date.now();
+  pruneExpiredEntries(options.store, now);
   const record = options.store.get(options.key);
 
   if (!record || now > record.resetAt) {

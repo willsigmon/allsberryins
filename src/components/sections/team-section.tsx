@@ -51,14 +51,12 @@ export function TeamSection() {
 
         {ownerAgent && (
           <motion.article
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="parallax-card relative mt-12 overflow-hidden rounded-[2.5rem] bg-[linear-gradient(160deg,var(--navy)_0%,#0c2d6b_20%,#0f3a87_50%,var(--blue)_85%,#5da7df_100%)] p-8 text-white shadow-[0_32px_80px_-32px_rgba(0,32,92,0.7)] sm:p-10 lg:p-12"
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="hero-profile-shell relative mt-12 overflow-hidden rounded-[2rem] border border-white/14 p-8 text-white shadow-[0_28px_70px_-36px_rgba(0,32,92,0.65)] sm:p-10 lg:p-12"
           >
-            <div className="absolute -right-32 -top-32 h-72 w-72 rounded-full bg-white/5 blur-3xl" />
-            <div className="absolute -left-20 bottom-0 h-56 w-56 rounded-full bg-blue/8 blur-3xl" />
             <div className="brand-stripe absolute inset-x-0 top-0 h-1.5" />
 
             <div className="relative grid items-center gap-8 lg:grid-cols-[auto_1fr_auto]">
@@ -100,19 +98,19 @@ export function TeamSection() {
               <div className="flex flex-wrap justify-center gap-3 lg:flex-col">
                 <a
                   href={`mailto:${ownerAgent.email}`}
-                  className="glass-btn-dark inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-white"
+                  className="editorial-btn-dark inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-white"
                   onClick={tap}
                 >
-                  <Mail className="h-4 w-4" />
+                  <Mail className="h-4 w-4" aria-hidden="true" />
                   {t("emailAgent", { name: ownerAgent.firstName })}
                 </a>
                 <Link
                   href={buildTrackedHref(`/agents/${ownerAgent.slug}`, { agent: ownerAgent.slug, entry: "owner-team-card" })}
-                  className="cta-glow inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-gray-900 transition hover:bg-blue-light"
+                  className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-gray-900 transition-colors hover:bg-blue-light"
                   onClick={press}
                 >
                   {t("meetAgent", { name: ownerAgent.firstName })}
-                  <Handshake className="h-4 w-4" />
+                  <Handshake className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -150,13 +148,12 @@ function LeadershipCard({ agent, index }: { agent: Agent; index: number }) {
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 28 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.45, ease: "easeOut", delay: index * 0.08 }}
-      className="parallax-card relative overflow-hidden rounded-[2rem] bg-[linear-gradient(160deg,var(--navy)_0%,#0c2d6b_25%,#0f3a87_55%,var(--blue)_100%)] p-8 text-white shadow-[0_28px_70px_-32px_rgba(0,32,92,0.65),0_8px_20px_-8px_rgba(0,32,92,0.2)] lg:p-10"
+      transition={{ duration: 0.4, ease: "easeOut", delay: index * 0.08 }}
+      className="hero-profile-shell relative overflow-hidden rounded-[2rem] border border-white/14 p-8 text-white shadow-[0_24px_60px_-34px_rgba(0,32,92,0.6)] lg:p-10"
     >
-      <div className="absolute -right-24 -top-24 h-48 w-48 rounded-full bg-blue/10 blur-3xl" />
       <div className="brand-stripe absolute inset-x-0 top-0 h-1.5" />
       <div className="relative grid items-center gap-6 text-center sm:grid-cols-[auto_minmax(0,1fr)] sm:text-left lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-8">
         {agent.photo ? (
@@ -213,11 +210,11 @@ function LeadershipCard({ agent, index }: { agent: Agent; index: number }) {
         <div className="flex flex-wrap justify-center gap-3 sm:col-span-2 lg:col-span-1 lg:flex-col lg:items-stretch">
           <a
             href={`mailto:${agent.email}`}
-            className="glass-btn-dark inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-bold text-white"
+            className="editorial-btn-dark inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-bold text-white"
             aria-label={t("emailAgent", { name: agent.firstName })}
             onClick={tap}
           >
-            <Mail className="h-4 w-4" />
+            <Mail className="h-4 w-4" aria-hidden="true" />
             {t("emailAgent", { name: agent.firstName })}
           </a>
           <Link
@@ -225,11 +222,11 @@ function LeadershipCard({ agent, index }: { agent: Agent; index: number }) {
               agent: agent.slug,
               entry: "primary-producer-team-card",
             })}
-            className="cta-glow inline-flex items-center justify-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-gray-900 transition hover:bg-blue-light"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-gray-900 transition-colors hover:bg-blue-light"
             onClick={press}
           >
             {t("meetAgent", { name: agent.firstName })}
-            <Handshake className="h-4 w-4" />
+            <Handshake className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
       </div>
@@ -243,11 +240,11 @@ function TeamMemberCard({ agent, index }: { agent: Agent; index: number }) {
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 28 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.42, ease: "easeOut", delay: index * 0.06 }}
-      className="card-elevated parallax-card relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-gray-100 p-5"
+      transition={{ duration: 0.36, ease: "easeOut", delay: index * 0.05 }}
+      className="card-elevated relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-gray-200/80 p-5"
     >
       <div className="brand-stripe absolute inset-x-0 top-0 h-1" />
 

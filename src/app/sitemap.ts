@@ -17,9 +17,12 @@ function localizedUrl(locale: string, path: string) {
 
 function buildAlternates(path: string) {
   return {
-    languages: Object.fromEntries(
-      routing.locales.map((locale) => [locale, localizedUrl(locale, path)]),
-    ),
+    languages: {
+      ...Object.fromEntries(
+        routing.locales.map((locale) => [locale, localizedUrl(locale, path)]),
+      ),
+      "x-default": localizedUrl(routing.defaultLocale, path),
+    },
   } satisfies MetadataRoute.Sitemap[number]["alternates"];
 }
 

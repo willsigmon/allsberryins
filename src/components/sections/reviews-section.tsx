@@ -26,7 +26,7 @@ export function ReviewsSection() {
           description={t("description")}
           align="center"
         />
-        <div className="card-elevated surface-card-strong parallax-card mt-8 rounded-[2rem] border border-gray-100 p-6">
+        <div className="card-elevated surface-card-strong mt-8 rounded-[1.75rem] border border-gray-200/80 p-6">
           <div className="grid gap-6 md:grid-cols-[0.75fr_1.25fr] md:items-center">
             <div className="rounded-[1.5rem] bg-blue-light p-5 text-center md:text-left">
               <p className="text-sm font-semibold uppercase tracking-[0.28em] text-blue">{t("clientConfidence")}</p>
@@ -61,7 +61,7 @@ export function ReviewsSection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.4, ease: "easeOut", delay: index * 0.08 }}
-                  className="card-accent-strip card-elevated parallax-card relative flex h-full w-[18.5rem] snap-start flex-col rounded-[2rem] border border-gray-100 p-6 sm:w-auto"
+                  className="card-accent-strip card-elevated relative flex h-full w-[18.5rem] snap-start flex-col rounded-[1.75rem] border border-gray-200/80 p-6 sm:w-auto"
                 >
                   <span className="absolute -top-1 left-5 select-none font-serif text-6xl leading-none text-blue/8" aria-hidden="true">&ldquo;</span>
                   <p className="mt-6 flex-1 text-base leading-7 text-gray-600">&ldquo;{review.body}&rdquo;</p>

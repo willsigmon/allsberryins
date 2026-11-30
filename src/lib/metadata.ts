@@ -151,6 +151,8 @@ export function createPageMetadata(options: {
         "x-default": englishPath,
       };
 
+  const socialTitle = absoluteTitle ? title : `${title} | Allsberry Insurance Agency`;
+
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
@@ -160,7 +162,7 @@ export function createPageMetadata(options: {
       languages,
     },
     openGraph: {
-      title: `${title} | Allsberry Insurance Agency`,
+      title: socialTitle,
       description,
       url: absoluteUrl(canonical),
       locale: locale ? ogLocaleByLocale[locale] ?? "en_US" : "en_US",
@@ -179,7 +181,7 @@ export function createPageMetadata(options: {
       ],
     },
     twitter: {
-      title: `${title} | Allsberry Insurance Agency`,
+      title: socialTitle,
       description,
       images: [absoluteUrl("/twitter-image")],
     },

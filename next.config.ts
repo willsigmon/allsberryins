@@ -8,10 +8,29 @@ import type { NextConfig } from "next";
 //
 // Middleware + custom local dist dirs are still brittle on Next 16 in this repo,
 // so local middleware-enabled runs fall back to the default `.next` directory.
-const hasMiddleware = fs.existsSync("./middleware.ts") || fs.existsSync("./src/middleware.ts");
+const hasMiddleware =
+  fs.existsSync("./middleware.ts") ||
+  fs.existsSync("./src/middleware.ts") ||
+  fs.existsSync("./src/proxy.ts");
 const localDistDir = process.env.LOCAL_NEXT_DIST_DIR;
 
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "frame-ancestors 'none'",
+  "form-action 'self'",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://connect.facebook.net https://app.getstealthid.com https://challenges.cloudflare.com https://va.vercel-scripts.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.facebook.com https://app.getstealthid.com",
+  "font-src 'self' data:",
+  "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://connect.facebook.net https://www.facebook.com https://app.getstealthid.com https://challenges.cloudflare.com https://vitals.vercel-insights.com https://va.vercel-scripts.com",
+  "frame-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com",
+  "upgrade-insecure-requests",
+].join("; ");
+
 const securityHeaders = [
+  { key: "Content-Security-Policy", value: contentSecurityPolicy },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -33,7 +52,10 @@ const emailSignatureRedirects = [
   },
 ] as const;
 
-const productionConfig: NextConfig = {
+const sharedHeadersAndRedirects: Pick<NextConfig, "images" | "headers" | "redirects"> = {
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
   async headers() {
     return [
       { source: "/(.*)", headers: securityHeaders },
@@ -61,12 +83,10 @@ const localConfig: NextConfig = localDistDir
       };
 
 const nextConfig: NextConfig = process.env.VERCEL
-  ? productionConfig
+  ? sharedHeadersAndRedirects
   : {
       ...localConfig,
-      async redirects() {
-        return [...emailSignatureRedirects];
-      },
+      ...sharedHeadersAndRedirects,
     };
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
