@@ -85,3 +85,17 @@ npm run start
 - If you set both `TEAM_ATTRIBUTION_USERNAME` and `TEAM_ATTRIBUTION_PASSWORD`, middleware will
   protect `/team-attribution` with HTTP Basic Auth. If those vars are blank, the page stays open
   for local QA.
+
+## Error monitoring (Sentry)
+
+- Sentry project slug: `allsberry` (organization: `will-sigmon-media-company`, US region).
+- Environment variables:
+  - `NEXT_PUBLIC_SENTRY_DSN`: required for browser error reporting and used as fallback on server/edge.
+  - `SENTRY_DSN`: optional server and edge override DSN.
+  - `SENTRY_AUTH_TOKEN`: optional build-time token for uploading source maps and creating releases. Builds succeed without it.
+- Filtered noise:
+  - Browser events from `localhost`, `127.0.0.1`, and `*.local`, plus bot, crawler, lighthouse, pagespeed, headless chrome, and prerender user agents.
+  - Browser extensions and third-party analytics/ad script URLs (`googletagmanager.com`, `connect.facebook.net`, `static.cloudflareinsights.com`).
+  - Common browser and hydration noise (`ResizeObserver`, `Non-Error promise rejection captured`, `Script error`, React hydration errors, `AbortError`).
+  - Default PII collection is disabled (`dataCollection` turns off user info, cookies, HTTP headers, HTTP bodies, and URL query params), and session replay, profiling, and logs are disabled.
+- Alerts route to Cody, not email.
