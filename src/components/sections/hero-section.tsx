@@ -144,6 +144,20 @@ export function HeroSection({ initialProduct }: HeroSectionProps) {
           {t("guidanceSubtitle")}
         </p>
 
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <Link
+            href="/quote"
+            data-analytics-event="Quote Tap"
+            data-analytics-location="hero-primary-quote"
+            onClick={() => {
+              haptic("nudge");
+            }}
+            className="inline-flex min-h-12 items-center justify-center rounded-xl bg-red px-6 py-3 text-base font-bold text-on-red shadow-[0_12px_28px_-14px_rgba(218,41,28,0.65)] transition-colors duration-150 hover:bg-red-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-red focus-visible:ring-offset-2 focus-visible:ring-offset-red"
+          >
+            {t("getQuote")}
+          </Link>
+        </div>
+
         <div className="mt-6 grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
           <div>
             <div className="grid grid-cols-3 gap-2">
