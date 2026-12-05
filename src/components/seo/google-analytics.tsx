@@ -29,21 +29,30 @@ export function GoogleAnalytics() {
     .filter(Boolean)
     .join("\n");
 
-  const initScript = `window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-window.gtag = gtag;
-gtag('js', new Date());
-${configLines}`;
+  const queueInitScript = `if (navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1') {
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.gtag = gtag;
+  gtag('js', new Date());
+  ${configLines}
+}`;
 
-  return (
-    <Script id="gtag-consent-aware-loader" strategy="lazyOnload">
-      {`if (navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1') {
+  const loaderScript = `if (navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1') {
   var googleTagScript = document.createElement('script');
   googleTagScript.async = true;
   googleTagScript.src = ${JSON.stringify(loaderSrc)};
   document.head.appendChild(googleTagScript);
-  ${initScript}
-}`}
-    </Script>
+}`;
+
+  return (
+    <>
+      <script
+        id="gtag-queue-init"
+        dangerouslySetInnerHTML={{ __html: queueInitScript }}
+      />
+      <Script id="gtag-consent-aware-loader" strategy="lazyOnload">
+        {loaderScript}
+      </Script>
+    </>
   );
 }

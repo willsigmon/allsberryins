@@ -2,9 +2,17 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { CarrierLogosSection } from "@/components/sections/carrier-logos-section";
+import { CoverageEvaluationCta } from "@/components/sections/coverage-evaluation-cta";
+import { CtaBanner } from "@/components/sections/cta-banner";
 import { ExpertGuidesSection } from "@/components/sections/expert-guides-section";
+import { FaqSection } from "@/components/sections/faq-section";
 import { HeroSection } from "@/components/sections/hero-section";
-import { HomeBelowFold } from "@/components/sections/home-below-fold";
+import { ProductGridSection } from "@/components/sections/product-grid-section";
+import { ReviewTicker } from "@/components/sections/review-ticker";
+import { TeamSection } from "@/components/sections/team-section";
+import { TrustBar } from "@/components/sections/trust-bar";
+import { ValuePropsSection } from "@/components/sections/value-props-section";
 import { StructuredData } from "@/components/seo/structured-data";
 import { Link } from "@/i18n/navigation";
 import { createPageMetadata } from "@/lib/metadata";
@@ -205,7 +213,16 @@ export default async function Home({ params, searchParams }: HomePageProps) {
           </div>
         </div>
       ) : null}
-      <HomeBelowFold expertGuides={<ExpertGuidesSection />} />
+      <ReviewTicker />
+      <TrustBar />
+      <ValuePropsSection />
+      <FaqSection />
+      <ProductGridSection />
+      <ExpertGuidesSection />
+      <CoverageEvaluationCta />
+      <CarrierLogosSection />
+      <TeamSection />
+      <CtaBanner />
     </>
   );
 }
