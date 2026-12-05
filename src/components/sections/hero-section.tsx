@@ -152,7 +152,7 @@ export function HeroSection({ initialProduct }: HeroSectionProps) {
             onClick={() => {
               haptic("nudge");
             }}
-            className="inline-flex min-h-12 items-center justify-center rounded-xl bg-red px-6 py-3 text-base font-bold text-white shadow-[0_12px_28px_-14px_rgba(218,41,28,0.65)] transition-colors duration-150 hover:bg-red-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red focus-visible:ring-offset-2"
+            className="inline-flex min-h-12 items-center justify-center rounded-xl bg-red px-6 py-3 text-base font-bold text-on-red shadow-[0_12px_28px_-14px_rgba(218,41,28,0.65)] transition-colors duration-150 hover:bg-red-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-red focus-visible:ring-offset-2 focus-visible:ring-offset-red"
           >
             {t("getQuote")}
           </Link>
