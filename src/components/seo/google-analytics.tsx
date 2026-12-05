@@ -36,7 +36,7 @@ gtag('js', new Date());
 ${configLines}`;
 
   return (
-    <Script id="gtag-consent-aware-loader" strategy="afterInteractive">
+    <Script id="gtag-consent-aware-loader" strategy="lazyOnload">
       {`if (navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1') {
   var googleTagScript = document.createElement('script');
   googleTagScript.async = true;

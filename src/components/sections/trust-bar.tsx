@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import {
   listedCarrierCount,
@@ -11,16 +11,38 @@ import {
 } from "@/lib/site-data";
 
 function CountUp({ end, duration = 3.2 }: { end: number; duration?: number }) {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(end);
+  const [started, setStarted] = useState(false);
+  const spanRef = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
+    const node = spanRef.current;
+    if (!node || started) return;
+
     if (
-      typeof window !== "undefined" &&
+      typeof window === "undefined" ||
+      typeof IntersectionObserver === "undefined" ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
-      const reducedId = requestAnimationFrame(() => setCount(end));
-      return () => cancelAnimationFrame(reducedId);
+      return;
     }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setStarted(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [started]);
+
+  useEffect(() => {
+    if (!started) return;
 
     const startTime = performance.now();
     let frame: number;
@@ -42,9 +64,9 @@ function CountUp({ end, duration = 3.2 }: { end: number; duration?: number }) {
     };
     frame = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(frame);
-  }, [end, duration]);
+  }, [end, duration, started]);
 
-  return <span>{count}</span>;
+  return <span ref={spanRef}>{count}</span>;
 }
 
 export function TrustBar() {
