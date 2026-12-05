@@ -1,6 +1,5 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
 import { Check, ChevronDown, Globe } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
@@ -203,58 +202,51 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
         {t(localeLabelKey[locale])}
       </span>
 
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            key="panel"
-            role="dialog"
-            aria-label={t("label")}
-            initial={{ opacity: 0, y: -8, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.96 }}
-            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            ref={panelInnerRef}
-            style={mobilePos !== null ? { top: mobilePos.top } : undefined}
-            className={cn(
-              "z-50 origin-top rounded-[1.6rem] border border-white/12 bg-navy p-4 text-white shadow-[0_30px_70px_-34px_rgba(0,0,0,0.55)] backdrop-blur",
-              "max-md:fixed max-md:left-4 max-md:right-4",
-              "md:absolute md:top-[calc(100%+0.75rem)] md:right-0 md:w-[17rem] md:origin-top-right",
-            )}
-          >
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/55">
-              {t("sectionTitle")}
-            </p>
-            <div className="mt-3 grid gap-2">
-              {routing.locales.map((option) => {
-                const active = option === locale;
-                return (
-                  <button
-                    key={option}
-                    type="button"
-                    onClick={() => changeLocale(option)}
-                    className={cn(
-                      "flex items-start justify-between rounded-2xl border px-3.5 py-3 text-left transition",
-                      active
-                        ? "border-white/28 bg-white/12 text-white"
-                        : "border-white/10 bg-white/5 text-white/82 hover:border-white/22 hover:bg-white/9",
-                    )}
-                  >
-                    <span>
-                      <span className="block text-sm font-semibold">
-                        {t(localeLabelKey[option])}
-                      </span>
-                      <span className="mt-1 block text-[11px] leading-4 text-white/62">
-                        {t(localeHelperKey[option])}
-                      </span>
+      {open ? (
+        <div
+          role="dialog"
+          aria-label={t("label")}
+          ref={panelInnerRef}
+          style={mobilePos !== null ? { top: mobilePos.top } : undefined}
+          className={cn(
+            "z-50 origin-top rounded-[1.6rem] border border-white/12 bg-navy p-4 text-white shadow-[0_30px_70px_-34px_rgba(0,0,0,0.55)] backdrop-blur",
+            "max-md:fixed max-md:left-4 max-md:right-4",
+            "md:absolute md:top-[calc(100%+0.75rem)] md:right-0 md:w-[17rem] md:origin-top-right",
+          )}
+        >
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/55">
+            {t("sectionTitle")}
+          </p>
+          <div className="mt-3 grid gap-2">
+            {routing.locales.map((option) => {
+              const active = option === locale;
+              return (
+                <button
+                  key={option}
+                  type="button"
+                  onClick={() => changeLocale(option)}
+                  className={cn(
+                    "flex items-start justify-between rounded-2xl border px-3.5 py-3 text-left transition",
+                    active
+                      ? "border-white/28 bg-white/12 text-white"
+                      : "border-white/10 bg-white/5 text-white/82 hover:border-white/22 hover:bg-white/9",
+                  )}
+                >
+                  <span>
+                    <span className="block text-sm font-semibold">
+                      {t(localeLabelKey[option])}
                     </span>
-                    {active ? <Check className="mt-0.5 h-4 w-4 shrink-0" /> : null}
-                  </button>
-                );
-              })}
-            </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+                    <span className="mt-1 block text-[11px] leading-4 text-white/62">
+                      {t(localeHelperKey[option])}
+                    </span>
+                  </span>
+                  {active ? <Check className="mt-0.5 h-4 w-4 shrink-0" /> : null}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
