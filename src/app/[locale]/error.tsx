@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect } from "react";
+import * as Sentry from "@sentry/nextjs";
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
@@ -10,7 +12,11 @@ type LocaleErrorProps = {
   reset: () => void;
 };
 
-export default function LocaleError({ reset }: LocaleErrorProps) {
+export default function LocaleError({ error, reset }: LocaleErrorProps) {
+  useEffect(() => {
+    Sentry.captureException(error);
+  }, [error]);
+
   const t = useTranslations("errorPage");
 
   return (
