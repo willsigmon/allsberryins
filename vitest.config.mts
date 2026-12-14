@@ -11,6 +11,7 @@ export default defineConfig({
       "src/lib/lead-email.test.ts",
       "src/lib/lead-schemas.test.ts",
       "src/lib/locale-path.test.ts",
+      "src/lib/quote-address.test.ts",
       "src/lib/quote-routing.test.ts",
       "src/lib/request-rate-limit.test.ts",
       "src/lib/site-data.test.ts",

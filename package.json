@@ -22,6 +22,7 @@
     "test:home-query": "node --experimental-strip-types --test src/lib/home-leftover.test.ts",
     "test": "vitest run && npm run test:node && npm run test:forms && npm run test:query && npm run test:catalog && npm run test:missing && npm run test:home-query",
     "test:watch": "vitest",
+    "bench:rate-limit": "node --experimental-strip-types scripts/benchmark-rate-limit.mjs",
     "check": "npm run lint && npm run typecheck && npm run test",
     "seo:indexnow": "node ./scripts/submit-indexnow.mjs"
   },
