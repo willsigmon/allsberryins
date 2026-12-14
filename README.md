@@ -59,6 +59,18 @@ npm run build
 npm run start
 ```
 
+`npm run bench:rate-limit` times the in-memory limiter, not network requests or lead
+delivery. For a side-by-side comparison, give it the original TypeScript module:
+
+```bash
+baseline_dir=$(mktemp -d)
+git show main:src/lib/request-rate-limit.ts > "$baseline_dir/baseline.ts"
+npm run bench:rate-limit -- "$baseline_dir/baseline.ts"
+```
+
+Each row shows the median time for ten accepted requests and one rejected request
+per synthetic client. The 199- and 200-client rows bracket the cleanup threshold.
+
 ## Notes
 
 - Use Node `22.17.1` (`.nvmrc` is included).
