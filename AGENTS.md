@@ -34,6 +34,8 @@ Custom Next.js marketing + lead-capture site for Allsberry Insurance Agency (Cor
 - No console.log in committed code
 - Run `npm run check` (lint + typecheck) before committing
 - Use `npm run setup` first when running off external `/Volumes/...` drive
+- For local production checks, use the same `LOCAL_NEXT_DIST_DIR` for build and start, and bind `npm start -- -H localhost`. Binding Next to `127.0.0.1` can turn next-intl's English rewrite into a 307 loop.
+- When changing live quote validation, test an overlong address immediately followed by a valid one without waiting for a render. A pending validation must not put a stale error back.
 
 ## Do not touch
 - `src/proxy.ts` Basic Auth logic — env-driven by `TEAM_ATTRIBUTION_USERNAME`/`PASSWORD`

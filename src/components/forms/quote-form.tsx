@@ -25,6 +25,7 @@ import {
   resolveFormValidationCopy,
 } from "@/lib/form-copy";
 import { quoteFormSchema, type QuoteFormValues } from "@/lib/lead-schemas";
+import { registerQuoteAddress } from "@/lib/quote-address";
 import {
   defaultQuoteProductByInsuranceType,
   getQuoteInsuranceTypeForProduct,
@@ -100,18 +101,18 @@ export function QuoteForm({
     [initialInsuranceType, leftoverZip, normalizedInitialProduct],
   );
 
+  const form = useForm<QuoteFormValues>({
+    resolver: zodResolver(quoteFormSchema),
+    defaultValues,
+  });
   const {
     control,
     register,
     handleSubmit,
     reset,
     setValue,
-    watch,
     formState: { errors, isSubmitting },
-  } = useForm<QuoteFormValues>({
-    resolver: zodResolver(quoteFormSchema),
-    defaultValues,
-  });
+  } = form;
 
   const selectedProducts = useWatch({
     control,
@@ -438,8 +439,7 @@ export function QuoteForm({
           >
             <AddressAutocomplete
               id={`${formId}-address`}
-              value={watch("address") ?? ""}
-              onChange={(val) => setValue("address", val, { shouldValidate: true })}
+              {...registerQuoteAddress(form)}
               onSelect={(suggestion) => {
                 if (suggestion.postalCode) {
                   setValue("zipCode", suggestion.postalCode, { shouldValidate: true });

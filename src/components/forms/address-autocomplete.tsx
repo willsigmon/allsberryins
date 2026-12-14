@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { type Ref, useCallback, useEffect, useRef, useState } from "react";
 
 import { nextAddressLookupStatus, type AddressLookupStatus } from "@/lib/address-lookup";
 import { safeUUID } from "@/lib/uuid";
@@ -26,7 +26,8 @@ export type ParsedAddress = {
 
 type AddressAutocompleteProps = {
   id: string;
-  value: string;
+  name: string;
+  inputRef: Ref<HTMLInputElement>;
   onChange: (address: string) => void;
   onSelect?: (address: ParsedAddress) => void;
   placeholder?: string;
@@ -37,7 +38,8 @@ type AddressAutocompleteProps = {
 
 export function AddressAutocomplete({
   id,
-  value,
+  name,
+  inputRef,
   onChange,
   onSelect,
   placeholder,
@@ -207,8 +209,9 @@ export function AddressAutocomplete({
     <div ref={containerRef} className="relative">
       <input
         id={id}
+        name={name}
+        ref={inputRef}
         type="text"
-        value={value}
         onChange={handleChange}
         onKeyDown={handleKeyDown}
         placeholder={placeholder}
