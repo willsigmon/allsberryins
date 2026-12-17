@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { withSentryConfig } from "@sentry/nextjs/config";
 import createNextIntlPlugin from "next-intl/plugin";
 import type { NextConfig } from "next";
 
@@ -24,7 +25,7 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.facebook.com https://app.getstealthid.com",
   "font-src 'self' data:",
-  "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://connect.facebook.net https://www.facebook.com https://app.getstealthid.com https://challenges.cloudflare.com https://vitals.vercel-insights.com https://va.vercel-scripts.com",
+  "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://connect.facebook.net https://www.facebook.com https://app.getstealthid.com https://challenges.cloudflare.com https://vitals.vercel-insights.com https://va.vercel-scripts.com https://*.ingest.us.sentry.io",
   "frame-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com",
   "upgrade-insecure-requests",
 ].join("; ");
@@ -91,4 +92,20 @@ const nextConfig: NextConfig = process.env.VERCEL
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
-export default withNextIntl(nextConfig);
+export default withSentryConfig(withNextIntl(nextConfig), {
+  org: "will-sigmon-media-company",
+  project: "allsberry",
+  silent: !process.env.CI,
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+  sourcemaps: {
+    disable: !process.env.SENTRY_AUTH_TOKEN,
+  },
+  release: {
+    name: process.env.VERCEL_GIT_COMMIT_SHA,
+    create: Boolean(process.env.SENTRY_AUTH_TOKEN),
+  },
+  widenClientFileUpload: true,
+  bundleSizeOptimizations: {
+    excludeDebugStatements: true,
+  },
+});
