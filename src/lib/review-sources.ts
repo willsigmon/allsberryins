@@ -1,7 +1,6 @@
 export const reviewQuoteKeys = [
   "classicCars",
   "homeowner",
-  "restaurant",
   "auto",
 ] as const;
 
@@ -11,7 +10,6 @@ export type ReviewQuoteKey = (typeof reviewQuoteKeys)[number];
 export const reviewQuoteSources = {
   classicCars: "Yelp",
   homeowner: "Google",
-  restaurant: "Google",
   auto: "Yelp",
 } as const satisfies Record<ReviewQuoteKey, "Google" | "Yelp">;
 

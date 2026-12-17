@@ -24,12 +24,10 @@
 - `erin-allsberry.html` — Erin Allsberry (Agency Owner)
 - `alex-coria.html` — Alex Coria (Office Manager)
 - `vanessa-rios.html` — Vanessa Rios
-- `brahm-shank.html` — Brahm Shank (SVP of Sales Development)
 - `dakota-allsberry.html` — Dakota Allsberry
 - `jason-allsberry.html` — Jason Allsberry
 - `anna-gonzalez.html` — Anna Gonzalez
 - `heidi-melzer.html` — Heidi Melzer
-- `jenn-van-buskirk.html` — Jennifer Van Buskirk
 
 ## Notes
 
@@ -37,9 +35,9 @@
 - All signatures use inline CSS for maximum email client compatibility
 - The gradient brand stripe may render as solid navy in older Outlook versions
 - Production-safe defaults:
-  - Keep booking CTAs only on signatures for agents with a confirmed personal booking link (currently Erin and Brahm).
+  - Keep booking CTAs only on signatures for agents with a confirmed personal booking link (currently Erin).
   - Keep the personal LinkedIn cell only on signatures for agents with a confirmed personal profile (currently Erin).
-  - Use the main office phone for everyone except agents with a confirmed direct line (currently Brahm).
+  - Use the main office phone for everyone.
 - Review pill links to `/review` → Google Business Profile (shared across all signatures).
 - Brahm's business-card QR assets live at `/media/agents/qr/brahm-business-card.svg` and `/media/agents/qr/brahm-business-card.png`; both point to the homepage landing page at `https://allsberryagency.com/`.
 

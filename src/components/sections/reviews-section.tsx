@@ -53,7 +53,7 @@ export function ReviewsSection() {
 
         {reviews.length ? (
           <div className="mt-12 overflow-x-auto pb-2">
-            <div className="grid min-w-max gap-5 sm:grid-cols-2 xl:grid-cols-4 xl:min-w-0">
+            <div className="grid min-w-max gap-5 sm:grid-cols-2 xl:grid-cols-3 xl:min-w-0">
               {reviews.map((review, index) => (
                 <motion.article
                   key={review.name}
