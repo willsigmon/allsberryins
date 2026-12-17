@@ -15,7 +15,8 @@ const changedPaths = [
   "/blog/save-on-homeowners-insurance-california",
   "/blog/why-bundle-your-policies",
   "/agents/erin",
-  "/agents/brahm",
+  "/agents/piper",
+  "/agents/callie",
   "/agents/dakota",
 ];
 

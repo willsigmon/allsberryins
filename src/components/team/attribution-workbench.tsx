@@ -237,8 +237,7 @@ export function AttributionWorkbench({ agents }: AttributionWorkbenchProps) {
         </div>
         <p className="mt-3 max-w-3xl text-sm leading-7 text-gray-600">
           These are the clean URLs the team can use in texts, emails, QR codes, or print
-          materials. Agent profile QR links carry the agent plus a readable entry point; Brahm&apos;s
-          business-card QR intentionally opens the main landing page.
+          materials. Agent profile QR links carry the agent plus a readable entry point.
         </p>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-3">

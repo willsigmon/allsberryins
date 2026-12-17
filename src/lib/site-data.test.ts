@@ -31,7 +31,7 @@ describe("homepage product catalogs", () => {
 
 describe("site lookups", () => {
   it("resolves known agents and products without inventing extras", () => {
-    expect(getAgentBySlug(primaryProducerSlug)?.slug).toBe("brahm");
+    expect(getAgentBySlug(primaryProducerSlug)?.slug).toBe("dakota");
     expect(getAgentBySlug("missing")).toBeUndefined();
     expect(getProductBySlug("home")?.name).toBe("Home Insurance");
   });

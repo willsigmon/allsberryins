@@ -48,16 +48,16 @@ export type IconName =
 
 export type AgentSlug =
   | "erin"
-  | "brahm"
+  | "piper"
+  | "callie"
   | "dakota"
   | "alex"
   | "vanessa"
   | "heidi"
-  | "jenn"
   | "jason"
   | "anna";
 
-export const primaryProducerSlug = "brahm" satisfies AgentSlug;
+export const primaryProducerSlug = "dakota" satisfies AgentSlug;
 
 export type AgentAccent =
   | "blue"
@@ -138,7 +138,7 @@ export const agency = {
   licenses: "CA #0E91043, Agency #6001414",
   ownerLicense: "CA License #0E91043",
   agencyLicense: "Agency #6001414",
-  calendlyUrl: "https://calendly.com/brahm-allsberryagency/30min",
+  calendlyUrl: "https://calendly.com/erin-j8k/15-minute-quick-call-with-erin",
   googleReviewUrl: "https://g.page/r/CbP-IAAlXWkLEAI/review",
   socials: {
     facebook: "https://facebook.com/AllsberryInsuranceagency",
@@ -587,47 +587,22 @@ export const agents: Agent[] = [
     },
   },
   {
-    slug: "brahm",
-    name: "Brahm Shank",
-    firstName: "Brahm",
-    title: "SVP of Sales Development",
-    phone: "(951) 266-2019",
-    phoneHref: "tel:+19512662019",
-    email: "brahm@allsberryagency.com",
-    bio: "Brahm is a trusted advisor who brings a combination of technical fluency and a genuine client-first approach to insurance. Known for translating complex coverage into clear, actionable guidance, he helps clients make confident, informed decisions from the very first conversation. His approach is defined by precision — built on clarity, responsiveness, and trust.",
-    initials: "BS",
-    accent: "navy",
-    specialties: [
-      "Home Insurance",
-      "Auto Insurance",
-      "Life Insurance",
-      "Commercial Insurance",
-      "Financial Planning",
-    ],
-    license: "CA #4434320",
-    calendlyUrl: "https://calendly.com/brahm-allsberryagency/quick-call",
-    photo: {
-      src: "/media/agents/brahm-shank-new.png",
-      alt: "Brahm Shank, SVP of Sales Development at Allsberry Insurance Agency",
-    },
-  },
-  {
     slug: "dakota",
     name: "Dakota Allsberry",
     firstName: "Dakota",
-    title: "Licensed Insurance Agent",
+    title: "Licensed Insurance Agent & Team Lead",
     phone: agency.phone,
     phoneHref: agency.phoneHref,
     email: "dakota@allsberryagency.com",
-    bio: "Dakota brings energy and dedication to every client interaction, ensuring a smooth and personalized insurance experience. Whether you need home, auto, or business coverage, Dakota is here to help.",
+    bio: "Dakota is transitioning into an exciting new leadership role within our agency, where she will be training, mentoring, and supporting our newest insurance agents. With her experience and extensive insurance knowledge, she is helping our team grow while maintaining the high level of service our clients have come to expect. Dakota remains available to assist you with all of your insurance needs. Give her a call today!",
     initials: "DA",
     accent: "red",
     specialties: ["Home Insurance", "Auto Insurance", "Business Insurance"],
-    license: "CA #4322549",
+    license: "Licensed in CA, NV & AZ / License # 4322549",
     calendlyUrl: "https://calendly.com/dakota-kany/quick-call",
     photo: {
       src: "/media/agents/dakota-allsberry-new.png",
-      alt: "Dakota Allsberry, Licensed Insurance Agent at Allsberry Insurance Agency",
+      alt: "Dakota Allsberry, Licensed Insurance Agent & Team Lead at Allsberry Insurance Agency",
     },
   },
   {
@@ -690,27 +665,31 @@ export const agents: Agent[] = [
     },
   },
   {
-    slug: "jenn",
-    name: "Jennifer Van Buskirk",
-    firstName: "Jenn",
-    title: "Business Insurance Account Manager",
+    slug: "piper",
+    name: "Piper Swerczek",
+    firstName: "Piper",
+    title: "Licensed Insurance Agent",
     phone: agency.phone,
     phoneHref: agency.phoneHref,
-    email: "jenn@allsberryagency.com",
-    bio: "Jenn leads the commercial department with a strong focus on organization, compliance, and client communication. She ensures renewals are handled on time, reports are accurate, and opportunities to connect with business owners are never missed. Her attention to detail and proactive approach make her an essential partner for commercial clients navigating their insurance needs.",
-    initials: "J",
-    accent: "emerald",
-    specialties: [
-      "Commercial Insurance",
-      "Renewals & Compliance",
-      "Business Accounts",
-    ],
-    license: "CA #0K33979",
-    calendlyUrl: "https://calendly.com/jenn-allsberryagency/quick-call",
-    photo: {
-      src: "/media/agents/jenn.png",
-      alt: "Jennifer Van Buskirk, Business Insurance Account Manager at Allsberry Insurance Agency",
-    },
+    email: agency.email,
+    bio: "Piper is our newest licensed insurance agent and is already making a wonderful impression on our clients! She is quickly gaining experience in workers' compensation, homeowners, and auto insurance. Her enthusiasm, attention to detail, and commitment to helping others make her a wonderful addition to our team.",
+    initials: "PS",
+    accent: "rose",
+    specialties: ["Workers Compensation", "Home Insurance", "Auto Insurance"],
+    license: "CA License #: 4602593",
+  },
+  {
+    slug: "callie",
+    name: "Callie Reeves",
+    firstName: "Callie",
+    title: "Future Insurance Agent",
+    phone: agency.phone,
+    phoneHref: agency.phoneHref,
+    email: agency.email,
+    bio: "Callie is currently working toward obtaining her insurance license and is already off to a fantastic start! She is actively building relationships with prospective clients, developing her sales pipeline, and expanding her insurance knowledge through our agency's training program. Her enthusiasm, dedication, and eagerness to learn make her a wonderful addition to our team. We are excited to watch her grow into a successful insurance agent!",
+    initials: "CR",
+    accent: "amber",
+    specialties: [],
   },
 ];
 
@@ -785,7 +764,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: "4 min read",
     tags: ["Umbrella Insurance", "Coverage Guide"],
     category: "guides",
-    author: "Brahm Shank",
+    author: "Erin Allsberry",
     relatedSeoPageSlugs: ["california-home-insurance", "insurance-agency-corona-ca"],
     intro:
       "An umbrella policy adds extra protection on top of your home and auto coverage. Here is how it works and who it helps the most.",
@@ -866,7 +845,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: "5 min read",
     tags: ["Business Insurance", "Commercial Insurance"],
     category: "guides",
-    author: "Brahm Shank",
+    author: "Erin Allsberry",
     relatedSeoPageSlugs: ["insurance-agency-corona-ca"],
     intro:
       "Business insurance isn't just one thing. It's a group of plans that work together to protect your business, your team, your property, and your name.",
