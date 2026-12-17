@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { agency, agents, blogPosts, carrierPartners, products } from "@/lib/site-data";
+import { formatAgentLicense } from "@/lib/agent-license";
 import { absoluteUrl } from "@/lib/utils";
 
 export const dynamic = "force-static";
@@ -19,7 +20,7 @@ export function GET() {
   const agentLines = agents
     .filter((a) => a.slug !== "jason")
     .map((a) => {
-      const licenseNote = a.license ? ` (License ${a.license})` : "";
+      const licenseNote = a.license ? ` (${formatAgentLicense(a.license)})` : "";
       const langNote = a.languages && a.languages.length > 1 ? " — bilingual EN/ES" : "";
       return `- ${a.name}, ${a.title}${licenseNote}${langNote}`;
     })

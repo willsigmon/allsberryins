@@ -440,11 +440,6 @@ export const reviews = [
     source: "Google",
   },
   {
-    name: "Local restaurant owner",
-    body: "Brahm handled our business coverage from day one. He was organized, answered every question, and helped us figure out what we actually needed versus what we could skip. Highly recommend.",
-    source: "Google",
-  },
-  {
     name: "Auto insurance client",
     body: "First time I ever felt like someone actually looked at my auto policy instead of just renewing it. The advice was practical and I ended up with better coverage for less.",
     source: "Yelp",

@@ -45,7 +45,7 @@ type QuoteOption = (typeof allsberryCampaign.quoteOptions)[number] & {
   readonly badge?: string;
 };
 
-const campaignReviews = reviews.filter((review) => review.name !== "Local restaurant owner");
+const campaignReviews = reviews;
 const heroDustMotes = Array.from({ length: 12 }, (_, index) => index);
 
 function allowsCampaignTracking() {

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { formatAgentLicense } from "@/lib/agent-license";
 import { bilingualAgentFirstNames } from "@/lib/bilingual-agents";
 import { seoPages } from "@/lib/seo-content";
 import { agency, agents, blogPosts, carrierPartners, products } from "@/lib/site-data";
@@ -22,7 +23,7 @@ export function GET() {
   // 2. Agents Bios
   const agentProfiles = agents
     .map((a) => {
-      const license = a.license ? ` (License: ${a.license})` : "";
+      const license = a.license ? ` (${formatAgentLicense(a.license, "License:")})` : "";
       const languages = a.languages && a.languages.length > 0 ? `\n- **Languages**: ${a.languages.join(", ")}` : "";
       const specialties = a.specialties && a.specialties.length > 0 ? `\n- **Specialties**: ${a.specialties.join(", ")}` : "";
       const calendly = a.calendlyUrl ? `\n- **Booking Link**: ${a.calendlyUrl}` : "";

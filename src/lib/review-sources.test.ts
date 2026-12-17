@@ -4,8 +4,8 @@ import { describe, it } from "node:test";
 import { reviewQuoteKeys, reviewQuoteSources, sourcesMatchReviewRecords } from "./review-sources.ts";
 
 describe("review source labels", () => {
-  it("keeps four sourced quotes and no invented rating", () => {
-    assert.equal(reviewQuoteKeys.length, 4);
+  it("keeps three sourced quotes and no invented rating", () => {
+    assert.equal(reviewQuoteKeys.length, 3);
     assert.equal(reviewQuoteSources.classicCars, "Yelp");
     assert.equal(reviewQuoteSources.homeowner, "Google");
   });
@@ -13,7 +13,6 @@ describe("review source labels", () => {
   it("matches site-data review order when records are passed in", () => {
     const records = [
       { source: "Yelp" },
-      { source: "Google" },
       { source: "Google" },
       { source: "Yelp" },
     ];
