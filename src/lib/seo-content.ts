@@ -185,7 +185,7 @@ export const seoPages: SeoPage[] = [
       "save-on-homeowners-insurance-california",
       "why-bundle-your-policies",
     ],
-    relatedAgentSlugs: ["erin", "brahm"],
+    relatedAgentSlugs: ["erin", "dakota"],
   },
   {
     slug: "wildfire-home-insurance-california",
@@ -411,7 +411,7 @@ export const seoPages: SeoPage[] = [
       "california-home-insurance",
     ],
     relatedBlogSlugs: ["save-on-homeowners-insurance-california"],
-    relatedAgentSlugs: ["erin", "brahm"],
+    relatedAgentSlugs: ["erin", "dakota"],
   },
   {
     slug: "difference-in-conditions-insurance-california",
@@ -522,7 +522,7 @@ export const seoPages: SeoPage[] = [
       "california-home-insurance",
     ],
     relatedBlogSlugs: ["save-on-homeowners-insurance-california"],
-    relatedAgentSlugs: ["erin", "brahm"],
+    relatedAgentSlugs: ["erin", "dakota"],
   },
   {
     slug: "home-insurance-in-a-fire-zone-california",
@@ -729,7 +729,7 @@ export const seoPages: SeoPage[] = [
       "understanding-commercial-insurance-small-businesses",
       "why-bundle-your-policies",
     ],
-    relatedAgentSlugs: ["erin", "brahm", "dakota"],
+    relatedAgentSlugs: ["erin", "dakota"],
   },
 ];
 
@@ -760,12 +760,6 @@ const seoPagesByAgentSlug: Partial<Record<AgentSlug, string[]>> = {
     "ca-fair-plan-guide",
     "difference-in-conditions-insurance-california",
     "home-insurance-in-a-fire-zone-california",
-    "insurance-agency-corona-ca",
-  ],
-  brahm: [
-    "california-home-insurance",
-    "ca-fair-plan-guide",
-    "difference-in-conditions-insurance-california",
     "insurance-agency-corona-ca",
   ],
   dakota: ["insurance-agency-corona-ca", "california-home-insurance"],

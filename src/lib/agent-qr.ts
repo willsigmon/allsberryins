@@ -9,7 +9,7 @@ export type AgentQrDestination = {
   isMainLandingPage: boolean;
 };
 
-const mainLandingQrAgents = new Set<AgentSlug>(["brahm"]);
+const mainLandingQrAgents = new Set<AgentSlug>([]);
 
 export function getAgentQrDestination(agentSlug: AgentSlug): AgentQrDestination {
   const isMainLandingPage = mainLandingQrAgents.has(agentSlug);

@@ -68,7 +68,14 @@ const sharedHeadersAndRedirects: Pick<NextConfig, "images" | "headers" | "redire
     ];
   },
   async redirects() {
-    return [...emailSignatureRedirects];
+    return [
+      ...emailSignatureRedirects,
+      // Former team members removed Dec 2026: send old profile links to the team directory.
+      { source: "/agents/brahm", destination: "/agents", permanent: true },
+      { source: "/agents/jenn", destination: "/agents", permanent: true },
+      { source: "/es/agents/brahm", destination: "/es/agents", permanent: true },
+      { source: "/es/agents/jenn", destination: "/es/agents", permanent: true },
+    ];
   },
 };
 

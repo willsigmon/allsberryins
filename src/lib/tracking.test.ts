@@ -57,10 +57,10 @@ describe("mergeTeamTrackingContext", () => {
   it("keeps a stored agent when the next page has none", () => {
     const merged = mergeTeamTrackingContext(
       createTeamTrackingContext("/quote"),
-      createTeamTrackingContext("/agents/brahm", "entry=qr-profile"),
+      createTeamTrackingContext("/agents/dakota", "entry=qr-profile"),
     );
 
-    expect(merged.agentSlug).toBe("brahm");
+    expect(merged.agentSlug).toBe("dakota");
     expect(merged.entryPoint).toBe("qr-profile");
     expect(merged.pageType).toBe("quote");
   });
