@@ -35,6 +35,8 @@ Custom Next.js marketing + lead-capture site for Allsberry Insurance Agency (Cor
 - Run `npm run check` (lint + typecheck) before committing
 - Use `npm run setup` first when running off external `/Volumes/...` drive
 - For local production checks, use the same `LOCAL_NEXT_DIST_DIR` for build and start, and bind `npm start -- -H localhost`. Binding Next to `127.0.0.1` can turn next-intl's English rewrite into a 307 loop.
+- When checking locale links, use a fresh browser context per locale: a locale cookie can hide an English-only CTA. Compare HTTP Link headers with rendered hreflang, JSON-LD URLs and the sitemap.
+- Confirm the stylesheet loaded before measuring reflow: WebKit can upgrade localhost subresources to HTTPS on an HTTP-only build.
 - When changing live quote validation, test an overlong address immediately followed by a valid one without waiting for a render. A pending validation must not put a stale error back.
 
 ## Do not touch
