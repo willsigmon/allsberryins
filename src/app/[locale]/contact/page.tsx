@@ -6,11 +6,11 @@ import { PageFaqSection } from "@/components/sections/page-faq-section";
 import { StructuredData } from "@/components/seo/structured-data";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Link } from "@/i18n/navigation";
+import { localizedPath, localizedUrl } from "@/lib/locale-path";
 import { createPageMetadata } from "@/lib/metadata";
 import { agency } from "@/lib/site-data";
 import { createBreadcrumbSchema, organizationSchema } from "@/lib/seo";
 import { buildTrackedHref } from "@/lib/tracking";
-import { absoluteUrl } from "@/lib/utils";
 
 type ContactPageProps = {
   params: Promise<{ locale: string }>;
@@ -62,14 +62,14 @@ export default async function ContactPage({ params, searchParams }: ContactPageP
   ];
 
   const breadcrumbSchema = createBreadcrumbSchema([
-    { name: tNav("home"), path: "/" },
-    { name: tNav("contact"), path: "/contact" },
+    { name: tNav("home"), path: localizedPath(locale) },
+    { name: tNav("contact"), path: localizedPath(locale, "/contact") },
   ]);
   const contactPageSchema = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     name: t("heading"),
-    url: absoluteUrl("/contact"),
+    url: localizedUrl(locale, "/contact"),
     description: t("metaDescription"),
     mainEntity: {
       "@id": organizationSchema["@id"],

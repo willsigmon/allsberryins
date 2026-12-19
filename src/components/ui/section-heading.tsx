@@ -1,7 +1,9 @@
+import type { ReactNode } from "react";
+
 import { cn } from "@/lib/utils";
 
 type SectionHeadingProps = {
-  eyebrow?: string;
+  eyebrow?: ReactNode;
   title: string;
   description?: string;
   align?: "left" | "center";

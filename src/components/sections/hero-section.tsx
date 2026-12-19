@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import {
   ArrowRight,
   MapPin,
@@ -9,12 +8,12 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useId, useState } from "react";
 
 import { getIcon } from "@/components/ui/icon-registry";
 import { LeftoverNotice } from "@/components/ui/leftover-notice";
 import { SaveContactButton } from "@/components/ui/save-contact-button";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { heroZipForQuote, parseHeroZip } from "@/lib/hero-zip";
 import {
   buildHeroProductPreferenceCookie,
@@ -88,6 +87,7 @@ export function HeroSection({ initialProduct }: HeroSectionProps) {
   );
   const [zipCode, setZipCode] = useState("");
   const [zipLeftover, setZipLeftover] = useState(false);
+  const zipErrorId = useId();
 
   const helpSlug: ProductSlug = heroHelpSlugs.includes(selectedProduct) ? selectedProduct : "home";
   const helpHeadline = tHeroHelp(`${helpSlug}.headline` as never);
@@ -158,7 +158,7 @@ export function HeroSection({ initialProduct }: HeroSectionProps) {
           </Link>
         </div>
 
-        <div className="mt-6 grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
           <div>
             <div className="grid grid-cols-3 gap-2">
               {heroProducts
@@ -176,7 +176,7 @@ export function HeroSection({ initialProduct }: HeroSectionProps) {
                         handleProductSelect(product.slug);
                       }}
                       className={cn(
-                        "inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-bold transition-[background-color,border-color,color,box-shadow] duration-150",
+                        "inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border px-2 py-3 text-sm font-bold transition-[background-color,border-color,color,box-shadow] duration-150 sm:px-4",
                         isActive
                           ? "border-navy bg-navy text-white shadow-[0_10px_24px_-12px_rgba(0,32,92,0.5)]"
                           : "border-gray-200 bg-white text-gray-700 hover:border-blue hover:text-blue",
@@ -204,7 +204,7 @@ export function HeroSection({ initialProduct }: HeroSectionProps) {
                         handleProductSelect(product.slug);
                       }}
                       className={cn(
-                        "inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full border px-2 py-2 text-[12px] font-semibold whitespace-nowrap transition-[background-color,border-color,color] duration-150 sm:text-[13px]",
+                        "inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border px-2 py-2 text-[12px] font-semibold whitespace-nowrap transition-[background-color,border-color,color] duration-150 sm:text-[13px]",
                         isActive
                           ? "border-navy bg-navy text-white"
                           : "border-gray-200 bg-white text-gray-700 hover:border-blue hover:text-blue",
@@ -330,7 +330,7 @@ export function HeroSection({ initialProduct }: HeroSectionProps) {
                       className="h-full w-full object-cover object-top"
                     />
                   </div>
-                  <div className="flex flex-1 items-start justify-between gap-3">
+                  <div className="flex min-w-0 flex-1 flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="font-display text-xl font-extrabold text-white">
                         Erin Allsberry
@@ -411,7 +411,7 @@ export function HeroSection({ initialProduct }: HeroSectionProps) {
                     onClick={() => {
                       tap();
                     }}
-                    className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-bold text-gray-900 transition-colors hover:bg-blue-light"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-bold text-gray-900 transition-colors hover:bg-blue-light"
                   >
                     {t("meetErin")}
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -421,7 +421,8 @@ export function HeroSection({ initialProduct }: HeroSectionProps) {
                     onClick={() => {
                       tap();
                     }}
-                    className="hero-profile-glass inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-white/15"
+                    aria-label={`${t("contactLabel")}: ${agency.phone}`}
+                    className="hero-profile-glass inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-white/15"
                   >
                     <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                     {t("contactLabel")}
@@ -438,11 +439,12 @@ export function HeroSection({ initialProduct }: HeroSectionProps) {
             </div>
 
             <div className="surface-card mt-4 rounded-2xl border border-gray-200/90 p-3 shadow-[0_12px_32px_-24px_rgba(0,32,92,0.34)]">
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <input
                   aria-invalid={zipLeftover}
+                  aria-describedby={zipLeftover ? zipErrorId : undefined}
                   aria-label={t("zipLabel")}
-                  className="h-11 flex-1 rounded-xl border border-gray-200 bg-white px-4 text-sm text-gray-900 outline-none transition-[border-color,box-shadow] placeholder:text-gray-500 focus:border-blue focus:ring-4 focus:ring-blue/10"
+                  className="h-11 min-w-36 flex-1 rounded-xl border border-gray-200 bg-white px-4 text-base text-gray-900 outline-none transition-[border-color,box-shadow] placeholder:text-gray-500 focus:border-blue focus:ring-4 focus:ring-blue/10"
                   inputMode="numeric"
                   onChange={(event) => {
                     setZipCode(event.target.value);
@@ -468,7 +470,9 @@ export function HeroSection({ initialProduct }: HeroSectionProps) {
                 </button>
               </div>
               {zipLeftover ? (
-                <LeftoverNotice className="mt-3">{t("zipLeftover")}</LeftoverNotice>
+                <LeftoverNotice className="mt-3">
+                  <span id={zipErrorId}>{t("zipLeftover")}</span>
+                </LeftoverNotice>
               ) : null}
             </div>
           </div>

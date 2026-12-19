@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { routing } from "@/i18n/routing";
+import { languageAlternates, localizedUrl } from "@/lib/locale-path";
 import { absoluteUrl, siteUrl } from "@/lib/utils";
 
 const googleSiteVerification =
@@ -117,23 +118,13 @@ const ogLocaleByLocale: Record<string, string> = {
   es: "es_US",
 };
 
-function localizedPath(locale: string | undefined, path: string): string {
-  const normalized = path.startsWith("/") ? path : `/${path}`;
-  if (!locale || locale === routing.defaultLocale) {
-    return normalized;
-  }
-  if (normalized === "/") {
-    return `/${locale}`;
-  }
-  return `/${locale}${normalized}`;
-}
-
 export function createPageMetadata(options: {
   title: string;
   description: string;
   path: string;
   keywords?: string[];
   locale?: string;
+  type?: "website" | "article";
   /**
    * Use the title verbatim (skip the `| Allsberry Insurance Agency`
    * template append). For pages whose title is already brand-complete
@@ -156,19 +147,8 @@ export function createPageMetadata(options: {
     absoluteTitle,
     localizeAlternates = true,
   } = options;
-  const englishPath = localizedPath("en", path);
-  const spanishPath = localizedPath("es", path);
-  const canonical = localizeAlternates ? localizedPath(locale, path) : englishPath;
-  const languages = localizeAlternates
-    ? {
-        en: englishPath,
-        es: spanishPath,
-        "x-default": englishPath,
-      }
-    : {
-        en: englishPath,
-        "x-default": englishPath,
-      };
+  const contentLocale = localizeAlternates && locale ? locale : routing.defaultLocale;
+  const canonical = localizedUrl(contentLocale, path);
 
   const socialTitle = absoluteTitle ? title : `${title} | Allsberry Insurance Agency`;
 
@@ -178,16 +158,18 @@ export function createPageMetadata(options: {
     keywords: keywords ?? defaultKeywords,
     alternates: {
       canonical,
-      languages,
+      languages: languageAlternates(path, localizeAlternates),
     },
     openGraph: {
       title: socialTitle,
       description,
-      url: absoluteUrl(canonical),
-      locale: locale ? ogLocaleByLocale[locale] ?? "en_US" : "en_US",
+      type: options.type ?? "website",
+      siteName: sharedMetadata.openGraph?.siteName,
+      url: canonical,
+      locale: ogLocaleByLocale[contentLocale],
       alternateLocale: localizeAlternates
         ? Object.entries(ogLocaleByLocale)
-            .filter(([code]) => code !== (locale ?? "en"))
+            .filter(([code]) => code !== contentLocale)
             .map(([, ogLocale]) => ogLocale)
         : undefined,
       images: shareImages,

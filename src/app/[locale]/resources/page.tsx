@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { StructuredData } from "@/components/seo/structured-data";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { SeoPageCard } from "@/components/ui/seo-page-card";
+import { localizedPath, localizedUrl } from "@/lib/locale-path";
 import { createPageMetadata } from "@/lib/metadata";
 import { createBreadcrumbSchema } from "@/lib/seo";
 import { seoPages } from "@/lib/seo-content";
@@ -33,17 +34,18 @@ export async function generateMetadata({ params }: ResourcesPageProps): Promise<
 export default async function ResourcesPage({ params }: ResourcesPageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const tNav = await getTranslations("nav");
   const t = await getTranslations("resources");
 
   const breadcrumbSchema = createBreadcrumbSchema([
-    { name: "Home", path: "/" },
-    { name: "Resources", path: "/resources" },
+    { name: tNav("home"), path: localizedPath(locale) },
+    { name: tNav("resources"), path: localizedPath(locale, "/resources") },
   ]);
   const collectionSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "California insurance resources",
-    url: absoluteUrl("/resources"),
+    name: t("heading"),
+    url: localizedUrl(locale, "/resources"),
     hasPart: seoPages.map((page) => ({
       "@type": page.pageType === "location" ? "WebPage" : "Article",
       name: page.title,
@@ -66,7 +68,7 @@ export default async function ResourcesPage({ params }: ResourcesPageProps) {
         {seoPages.length ? (
           <div className="mt-12 grid gap-6 lg:grid-cols-2 xl:grid-cols-3">
             {seoPages.map((page) => (
-              <SeoPageCard key={page.slug} page={page} />
+              <SeoPageCard key={page.slug} page={page} as="h2" />
             ))}
           </div>
         ) : (

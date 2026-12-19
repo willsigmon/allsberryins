@@ -1,4 +1,24 @@
 import { routing, type AppLocale } from "@/i18n/routing";
+import { absoluteUrl } from "@/lib/utils";
+
+/** Canonical paths use the configured locale prefix, including /es (not /es/). */
+export function localizedPath(locale: string | undefined, path = "/") {
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  if (!locale || locale === routing.defaultLocale) return normalized;
+  return normalized === "/" ? `/${locale}` : `/${locale}${normalized}`;
+}
+
+export function localizedUrl(locale: string | undefined, path = "/") {
+  return absoluteUrl(localizedPath(locale, path));
+}
+
+export function languageAlternates(path: string, localized = true) {
+  const locales = localized ? routing.locales : [routing.defaultLocale];
+  return {
+    ...Object.fromEntries(locales.map((locale) => [locale, localizedUrl(locale, path)])),
+    "x-default": localizedUrl(routing.defaultLocale, path),
+  };
+}
 
 export function isAppLocale(value: string): value is AppLocale {
   return (routing.locales as readonly string[]).includes(value);

@@ -7,11 +7,11 @@ import { CtaBanner } from "@/components/sections/cta-banner";
 import { StructuredData } from "@/components/seo/structured-data";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Link } from "@/i18n/navigation";
+import { localizedPath, localizedUrl } from "@/lib/locale-path";
 import { createPageMetadata } from "@/lib/metadata";
 import { createBreadcrumbSchema, organizationSchema } from "@/lib/seo";
 import { agency, publicAgentRoster } from "@/lib/site-data";
 import { buildTrackedHref } from "@/lib/tracking";
-import { absoluteUrl } from "@/lib/utils";
 
 const path = "/agents";
 
@@ -44,16 +44,16 @@ export default async function AgentsIndexPage({ params }: AgentsIndexPageProps) 
   const tBio = await getTranslations("agents.bios");
 
   const breadcrumbSchema = createBreadcrumbSchema([
-    { name: tNav("home"), path: "/" },
-    { name: tNav("agents"), path },
+    { name: tNav("home"), path: localizedPath(locale) },
+    { name: tNav("agents"), path: localizedPath(locale, path) },
   ]);
   const collectionSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: t("listHeading"),
     description: t("metaDescription"),
-    url: absoluteUrl(path),
-    isPartOf: {
+    url: localizedUrl(locale, path),
+    publisher: {
       "@id": organizationSchema["@id"],
     },
     mainEntity: {
@@ -62,7 +62,7 @@ export default async function AgentsIndexPage({ params }: AgentsIndexPageProps) 
         "@type": "ListItem",
         position: index + 1,
         name: agent.name,
-        url: absoluteUrl(`/agents/${agent.slug}`),
+        url: localizedUrl(locale, `/agents/${agent.slug}`),
       })),
     },
   };
@@ -105,7 +105,7 @@ export default async function AgentsIndexPage({ params }: AgentsIndexPageProps) 
                 )}
                 <div>
                   <h2 className="font-display text-xl font-bold text-gray-900">{agent.name}</h2>
-                  <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue">
+                  <p lang="en" className="text-xs font-semibold uppercase tracking-[0.24em] text-blue">
                     {agent.title}
                   </p>
                   {agent.languages && agent.languages.length > 1 ? (

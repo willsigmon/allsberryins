@@ -21,7 +21,7 @@ export async function ExpertGuidesSection() {
           />
           <Link
             href="/resources"
-            className="inline-flex items-center gap-2 self-start text-sm font-bold text-blue transition hover:text-navy"
+            className="inline-flex min-h-11 items-center gap-2 self-start text-sm font-bold text-blue transition hover:text-navy"
           >
             {t("browseAll")}
             <ArrowRight className="h-4 w-4" />

@@ -98,7 +98,7 @@ export function TeamSection() {
               <div className="flex flex-wrap justify-center gap-3 lg:flex-col">
                 <a
                   href={`mailto:${ownerAgent.email}`}
-                  className="editorial-btn-dark inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-white"
+                  className="editorial-btn-dark inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-white"
                   onClick={tap}
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
@@ -106,7 +106,7 @@ export function TeamSection() {
                 </a>
                 <Link
                   href={buildTrackedHref(`/agents/${ownerAgent.slug}`, { agent: ownerAgent.slug, entry: "owner-team-card" })}
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-gray-900 transition-colors hover:bg-blue-light"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-gray-900 transition-colors hover:bg-blue-light"
                   onClick={press}
                 >
                   {t("meetAgent", { name: ownerAgent.firstName })}
@@ -210,7 +210,7 @@ function LeadershipCard({ agent, index }: { agent: Agent; index: number }) {
         <div className="flex flex-wrap justify-center gap-3 sm:col-span-2 lg:col-span-1 lg:flex-col lg:items-stretch">
           <a
             href={`mailto:${agent.email}`}
-            className="editorial-btn-dark inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-bold text-white"
+            className="editorial-btn-dark inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-bold text-white"
             aria-label={t("emailAgent", { name: agent.firstName })}
             onClick={tap}
           >
@@ -222,7 +222,7 @@ function LeadershipCard({ agent, index }: { agent: Agent; index: number }) {
               agent: agent.slug,
               entry: "primary-producer-team-card",
             })}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-gray-900 transition-colors hover:bg-blue-light"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-gray-900 transition-colors hover:bg-blue-light"
             onClick={press}
           >
             {t("meetAgent", { name: agent.firstName })}
@@ -271,7 +271,7 @@ function TeamMemberCard({ agent, index }: { agent: Agent; index: number }) {
         )}
         <div className="min-w-0">
           <h3 className="font-display text-lg font-bold text-gray-900">{agent.name}</h3>
-          <p className="text-[11px] font-semibold text-blue">
+          <p lang="en" className="text-[11px] font-semibold text-blue">
             {agent.title}
           </p>
           {agent.languages && agent.languages.length > 1 && (
@@ -292,27 +292,27 @@ function TeamMemberCard({ agent, index }: { agent: Agent; index: number }) {
           agent: agent.slug,
           entry: "team-card-learn-more",
         })}
-        className="mt-2 text-sm font-semibold text-blue transition hover:text-gray-900"
+        className="inline-flex min-h-11 items-center text-sm font-semibold text-blue transition hover:text-gray-900"
         onClick={tap}
       >
-        {t("learnMore")} &rarr;
+        {t("learnMore")} <span className="sr-only">: {agent.name}</span>&rarr;
       </Link>
 
       <div className="mt-4 flex flex-wrap gap-3">
         <a
           href={`mailto:${agent.email}`}
-          className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-600 transition hover:border-blue hover:text-blue"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-600 transition hover:border-blue hover:text-blue"
           onClick={tap}
         >
           <Mail className="h-3.5 w-3.5" />
-          {t("emailShort")}
+          {t("emailShort")}<span className="sr-only">: {agent.name}</span>
         </a>
         <Link
           href={buildTrackedHref(`/agents/${agent.slug}`, {
             agent: agent.slug,
             entry: "team-card",
           })}
-          className="inline-flex items-center gap-1.5 rounded-full bg-navy px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-blue"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-navy px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-blue"
           onClick={press}
         >
           <Handshake className="h-3.5 w-3.5" />

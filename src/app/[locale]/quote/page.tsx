@@ -5,12 +5,13 @@ import { QuoteForm } from "@/components/forms/quote-form";
 import { PageFaqSection } from "@/components/sections/page-faq-section";
 import { StructuredData } from "@/components/seo/structured-data";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { Link } from "@/i18n/navigation";
+import { localizedPath, localizedUrl } from "@/lib/locale-path";
 import { createPageMetadata } from "@/lib/metadata";
 import { resolveQuoteEntryNotices, type QuoteEntryNotice } from "@/lib/quote-entry";
 import { agency, agents, carrierPartners, getAgentBySlug, productSelectionOptions } from "@/lib/site-data";
 import { buildTrackedHref, normalizeAgentSlug } from "@/lib/tracking";
 import { createBreadcrumbSchema, organizationSchema } from "@/lib/seo";
-import { absoluteUrl } from "@/lib/utils";
 
 type QuotePageProps = {
   params: Promise<{ locale: string }>;
@@ -31,6 +32,7 @@ export async function generateMetadata({ params }: QuotePageProps): Promise<Meta
 export default async function QuotePage({ params, searchParams }: QuotePageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const tNav = await getTranslations("nav");
   const t = await getTranslations("quote");
   const searchParamsValue = await searchParams;
   const product = typeof searchParamsValue.product === "string" ? searchParamsValue.product : undefined;
@@ -67,22 +69,22 @@ export default async function QuotePage({ params, searchParams }: QuotePageProps
     })),
   };
   const breadcrumbSchema = createBreadcrumbSchema([
-    { name: "Home", path: "/" },
-    { name: "Get a Quote", path: "/quote" },
+    { name: tNav("home"), path: localizedPath(locale) },
+    { name: t("metaTitle"), path: localizedPath(locale, "/quote") },
   ]);
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "Insurance Quote Request",
-    serviceType: "Insurance quote request",
+    name: t("metaTitle"),
+    serviceType: t("eyebrow"),
     provider: {
       "@id": organizationSchema["@id"],
     },
     areaServed: organizationSchema.areaServed,
     availableChannel: {
       "@type": "ServiceChannel",
-      serviceUrl: absoluteUrl("/quote"),
-      servicePhone: agency.phoneHref.replace("tel:", ""),
+      serviceUrl: localizedUrl(locale, "/quote"),
+      servicePhone: { "@type": "ContactPoint", telephone: agency.phoneHref.replace("tel:", "") },
     },
   };
 
@@ -130,7 +132,7 @@ export default async function QuotePage({ params, searchParams }: QuotePageProps
               ) : null}
               <p className="mt-5 text-sm leading-7 text-gray-600">
                 {t("needProofIntro")}{" "}
-                <a
+                <Link
                   className="font-semibold text-blue hover:text-gray-900"
                   href={buildTrackedHref("/evidence-of-insurance", {
                     agent: assignedAgentSlug,
@@ -138,7 +140,7 @@ export default async function QuotePage({ params, searchParams }: QuotePageProps
                   })}
                 >
                   {t("needProofLink")}
-                </a>
+                </Link>
                 .
               </p>
             </div>

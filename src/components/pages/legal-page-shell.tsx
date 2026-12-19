@@ -10,7 +10,7 @@ type LegalPageShellProps = {
 
 export function LegalPageShell({ title, updatedOn, children }: LegalPageShellProps) {
   return (
-    <div className="bg-white pt-32">
+    <div lang="en" className="bg-white pt-32">
       <div className="mx-auto max-w-3xl px-4 pb-24 sm:px-6 lg:px-8">
         <Link href="/" className="text-sm font-semibold text-blue hover:text-navy">
           &larr; Back

@@ -624,4 +624,4 @@ function Field({
 }
 
 const inputClassName =
-  "h-13 rounded-2xl border border-gray-200 bg-white px-4 text-base font-medium text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue focus:ring-4 focus:ring-blue/10";
+  "h-13 w-full min-w-0 rounded-2xl border border-gray-200 bg-white px-4 text-base font-medium text-gray-900 outline-none transition text-ellipsis placeholder:text-gray-500 focus:border-blue focus:ring-4 focus:ring-blue/10";

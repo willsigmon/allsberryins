@@ -43,7 +43,7 @@ export function SmsConsentFields<T extends SmsConsentFormValues>({
           }`}
           className="mt-0.5 h-4 w-4 shrink-0 rounded border-gray-300 text-blue focus:ring-blue/30"
         />
-        <p>
+        <p lang="en">
           <label htmlFor={marketingId}>{smsConsentCheckboxLabels.marketing}</label>{" "}
           <span id={marketingPolicyId}>
             For more information, please review our{" "}

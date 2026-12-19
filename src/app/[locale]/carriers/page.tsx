@@ -15,6 +15,7 @@ import {
   firstQueryValue,
   resolveCarrierCatalogLeftover,
 } from "@/lib/catalog-leftover";
+import { localizedPath } from "@/lib/locale-path";
 import { createPageMetadata } from "@/lib/metadata";
 import { createBreadcrumbSchema } from "@/lib/seo";
 import { carrierPartners } from "@/lib/site-data";
@@ -46,6 +47,7 @@ export async function generateMetadata({ params }: CarriersPageProps): Promise<M
 export default async function CarriersIndexPage({ params, searchParams }: CarriersPageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const tNav = await getTranslations("nav");
   const query = await searchParams;
   const t = await getTranslations("carriersPage");
   const tLeftover = await getTranslations("leftoverCatalog");
@@ -65,8 +67,8 @@ export default async function CarriersIndexPage({ params, searchParams }: Carrie
     ? visibleCarriers[0]
     : undefined;
   const breadcrumb = createBreadcrumbSchema([
-    { name: "Home", path: "/" },
-    { name: "Carriers", path },
+    { name: tNav("home"), path: localizedPath(locale) },
+    { name: tNav("carriers"), path: localizedPath(locale, path) },
   ]);
 
   return (
@@ -130,7 +132,7 @@ export default async function CarriersIndexPage({ params, searchParams }: Carrie
                 <span className="flex h-14 w-20 shrink-0 items-center justify-center rounded-2xl bg-gray-50 p-2">
                   <Image
                     src={carrier.logoSrc}
-                    alt={`${carrier.name} logo`}
+                    alt=""
                     width={72}
                     height={40}
                     className="h-8 w-auto object-contain"

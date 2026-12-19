@@ -7,11 +7,11 @@ import { StructuredData } from "@/components/seo/structured-data";
 import { LeftoverNotice } from "@/components/ui/leftover-notice";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { resolveEvidenceAgent } from "@/lib/evidence-entry";
+import { localizedPath, localizedUrl } from "@/lib/locale-path";
 import { createPageMetadata } from "@/lib/metadata";
 import { createBreadcrumbSchema, organizationSchema } from "@/lib/seo";
 import { agency, agents, primaryProducerSlug } from "@/lib/site-data";
 import { buildTrackedHref } from "@/lib/tracking";
-import { absoluteUrl } from "@/lib/utils";
 
 type EvidencePageProps = {
   params: Promise<{ locale: string }>;
@@ -39,6 +39,7 @@ export async function generateMetadata({ params }: EvidencePageProps): Promise<M
 export default async function EvidenceOfInsurancePage({ params, searchParams }: EvidencePageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const tNav = await getTranslations("nav");
   const t = await getTranslations("evidenceOfInsurance");
   const sp = await searchParams;
 
@@ -71,22 +72,22 @@ export default async function EvidenceOfInsurancePage({ params, searchParams }: 
     })),
   };
   const breadcrumbSchema = createBreadcrumbSchema([
-    { name: "Home", path: "/" },
-    { name: "Proof of Insurance", path: "/evidence-of-insurance" },
+    { name: tNav("home"), path: localizedPath(locale) },
+    { name: t("metaTitle"), path: localizedPath(locale, "/evidence-of-insurance") },
   ]);
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "Proof of Insurance Request",
-    serviceType: "Evidence of insurance and COI request",
+    name: t("metaTitle"),
+    serviceType: t("eyebrow"),
     provider: {
       "@id": organizationSchema["@id"],
     },
     areaServed: organizationSchema.areaServed,
     availableChannel: {
       "@type": "ServiceChannel",
-      serviceUrl: absoluteUrl("/evidence-of-insurance"),
-      servicePhone: agency.phoneHref.replace("tel:", ""),
+      serviceUrl: localizedUrl(locale, "/evidence-of-insurance"),
+      servicePhone: { "@type": "ContactPoint", telephone: agency.phoneHref.replace("tel:", "") },
     },
   };
 
@@ -122,7 +123,9 @@ export default async function EvidenceOfInsurancePage({ params, searchParams }: 
                 </LeftoverNotice>
               ) : null}
               <p className="mt-5 text-sm font-semibold text-gray-900">
-                {t("callInstead", { phone: agency.phone })}
+                <a href={agency.phoneHref} className="inline-flex min-h-11 items-center underline underline-offset-4">
+                  {t("callInstead", { phone: agency.phone })}
+                </a>
               </p>
             </div>
           </div>

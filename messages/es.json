@@ -66,6 +66,7 @@
     "licenseLine": "{ownerLicense} • {agencyLicense}"
   },
   "header": {
+    "navigation": "Principal",
     "agencyHome": "Página principal de Allsberry Insurance Agency",
     "logoAlt": "Logotipo de Allsberry Insurance Agency",
     "openMenu": "Abrir menú",
@@ -146,6 +147,8 @@
       "title": "Una Muestra de los Mercados Que Podemos Comparar",
       "description": "Estos logotipos son las {count} aseguradoras asociadas que aparecen en este sitio — el mismo listado de la página de aseguradoras.",
       "carrierLogoAlt": "Logotipo de {carrier}",
+      "showAll": "Ver las {count} aseguradoras",
+      "showTop": "Ver las primeras {count} aseguradoras",
       "carrierLearnMore": "Seguros {carrier} — más información",
       "seeAllCta": "Ver todas las aseguradoras"
     },
@@ -179,6 +182,8 @@
       "reset": "Ver la página de inicio habitual"
     },
     "reviewsSection": {
+      "previous": "Reseña anterior",
+      "next": "Reseña siguiente",
       "eyebrow": "Testimonios",
       "title": "Lo Que Dicen Nuestros Clientes",
       "description": "Comentarios reales de clientes reales en todo el Sur de California.",
@@ -406,7 +411,7 @@
     }
   },
   "blog": {
-    "metaTitle": "Blog",
+    "metaTitle": "Artículos de seguros",
     "metaDescription": "Artículos útiles de Allsberry Insurance Agency sobre temas de seguros de casa, auto, negocio y vida para clientes del Sur de California.",
     "eyebrow": "Información",
     "heading": "Artículos de seguros y respuestas prácticas",
@@ -433,7 +438,7 @@
   },
   "agents": {
     "metaTitle": "Nuestros Agentes",
-    "metaDescription": "Conozca al equipo licenciado de Allsberry Insurance Agency en Corona, California. Llame, escriba o empiece una cotización con un agente local.",
+    "metaDescription": "Conozca al equipo de Allsberry Insurance Agency en Corona, California. Llame, escriba o empiece una cotización con un agente local.",
     "eyebrow": "Nuestro equipo",
     "listHeading": "Nuestros agentes",
     "listSubheading": "Licenciados, locales y fáciles de contactar.",
@@ -736,6 +741,8 @@
     }
   },
   "carrierDetail": {
+    "metaTitle": "Seguros de {carrier} en Corona, CA",
+    "metaDescription": "Hable con Allsberry Insurance Agency en Corona sobre {carrier} y compare opciones de cobertura con otras aseguradoras del Sur de California.",
     "breadcrumbLabel": "Ruta de navegación",
     "logoAlt": "Logotipo de {carrier}",
     "eyebrow": "Aseguradora asociada",

@@ -25,18 +25,20 @@ export function ReviewTicker() {
     if (!container) return;
     container.scrollBy({
       left: direction * Math.max(280, Math.round(container.clientWidth * 0.85)),
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
     });
   };
 
   return (
     <section
-      aria-label={tSection("eyebrow")}
       className="scene-band-seam border-b border-gray-200/80 bg-white py-6"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
           ref={scrollerRef}
+          role="region"
+          aria-label={tSection("title")}
+          tabIndex={0}
           className="snap-x-mandatory flex gap-4 overflow-x-auto pb-1 md:grid md:grid-cols-3 md:overflow-visible md:pb-0"
         >
           {reviews.map((review) => (
@@ -61,7 +63,7 @@ export function ReviewTicker() {
           <button
             type="button"
             onClick={() => scrollStrip(-1)}
-            aria-label="Previous client review"
+            aria-label={tSection("previous")}
             className="editorial-btn inline-flex h-11 w-11 items-center justify-center rounded-full text-navy"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
@@ -69,7 +71,7 @@ export function ReviewTicker() {
           <button
             type="button"
             onClick={() => scrollStrip(1)}
-            aria-label="Next client review"
+            aria-label={tSection("next")}
             className="editorial-btn inline-flex h-11 w-11 items-center justify-center rounded-full text-navy"
           >
             <ChevronRight className="h-4 w-4" aria-hidden="true" />

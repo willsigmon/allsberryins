@@ -17,11 +17,12 @@ import {
   firstQueryValue,
   resolveAboutRosterLeftover,
 } from "@/lib/catalog-leftover";
+import { localizedPath, localizedUrl } from "@/lib/locale-path";
 import { createPageMetadata } from "@/lib/metadata";
 import { agency, officialProfile, publicAgentRoster } from "@/lib/site-data";
 import { createBreadcrumbSchema, erinPersonSchema, organizationSchema } from "@/lib/seo";
 import { buildTrackedHref } from "@/lib/tracking";
-import { absoluteUrl, cn } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 type AboutPageProps = {
   params: Promise<{ locale: string }>;
@@ -42,6 +43,7 @@ export async function generateMetadata({ params }: AboutPageProps): Promise<Meta
 export default async function AboutPage({ params, searchParams }: AboutPageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const tNav = await getTranslations("nav");
   const query = await searchParams;
   const t = await getTranslations("about");
   const tTeam = await getTranslations("home.team");
@@ -63,14 +65,14 @@ export default async function AboutPage({ params, searchParams }: AboutPageProps
   ];
 
   const breadcrumbSchema = createBreadcrumbSchema([
-    { name: "Home", path: "/" },
-    { name: "About", path: "/about" },
+    { name: tNav("home"), path: localizedPath(locale) },
+    { name: tNav("about"), path: localizedPath(locale, "/about") },
   ]);
   const aboutPageSchema = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    name: "About Allsberry Insurance Agency",
-    url: absoluteUrl("/about"),
+    name: t("heading"),
+    url: localizedUrl(locale, "/about"),
     description: t("metaDescription"),
     inLanguage: locale === "es" ? "es" : "en",
     about: {
@@ -106,7 +108,7 @@ export default async function AboutPage({ params, searchParams }: AboutPageProps
         ]}
       />
       <section className="mx-auto max-w-7xl px-4 pb-18 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-[1fr_0.96fr] lg:items-center">
+        <div className="grid gap-10 wrap-anywhere lg:grid-cols-[1fr_0.96fr] lg:items-center">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.28em] text-blue">
               {t("eyebrow")}
@@ -172,10 +174,10 @@ export default async function AboutPage({ params, searchParams }: AboutPageProps
           </div>
 
           <div
-            className="rounded-card-lg border border-gray-100 p-8 shadow-[0_25px_70px_-52px_rgba(0,32,92,0.5)]"
+            className="rounded-card-lg border border-gray-100 p-4 shadow-[0_25px_70px_-52px_rgba(0,32,92,0.5)] sm:p-8"
             style={{ backgroundImage: "var(--elevated-shell-gradient)" }}
           >
-            <div className="grid gap-6 rounded-card bg-white p-6">
+            <div className="grid gap-6 rounded-card bg-white p-4 sm:p-6">
               <div className="flex items-center gap-5">
                 <div className="relative h-24 w-24 overflow-hidden rounded-full border-4 border-white shadow-lg">
                   <Image
