@@ -10,6 +10,7 @@ import {
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 
+import { headerPopoverClass, useHeaderPopover } from "@/components/layout/use-header-popover";
 import {
   agencyThemeFallbackCoordinates,
   defaultTextScale,
@@ -201,11 +202,10 @@ async function fetchSolarTimes(latitude: number, longitude: number) {
 export function ThemeToggle({ className }: ThemeToggleProps) {
   const t = useTranslations("themeToggle");
   const helperId = useId();
-  const panelRef = useRef<HTMLDivElement | null>(null);
+  const { open, setOpen, wrapperRef, buttonRef, panelRef } = useHeaderPopover();
   const shouldPromptOnAutoRef = useRef(false);
   const [mode, setMode] = useState<ThemeMode>(defaultThemeMode);
   const [textScale, setTextScale] = useState<TextScale>(defaultTextScale);
-  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const syncFromDom = () => {
@@ -220,28 +220,6 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
     return () => {
       window.removeEventListener("themechange", syncFromDom as EventListener);
       window.removeEventListener("textscalechange", syncFromDom as EventListener);
-    };
-  }, []);
-
-  useEffect(() => {
-    const handlePointerDown = (event: MouseEvent) => {
-      if (!panelRef.current?.contains(event.target as Node)) {
-        setOpen(false);
-      }
-    };
-
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handlePointerDown);
-    document.addEventListener("keydown", handleEscape);
-
-    return () => {
-      document.removeEventListener("mousedown", handlePointerDown);
-      document.removeEventListener("keydown", handleEscape);
     };
   }, []);
 
@@ -383,12 +361,13 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
   };
 
   return (
-    <div ref={panelRef} className="relative">
+    <div ref={wrapperRef} className="relative">
       <button
+        ref={buttonRef}
         type="button"
         onClick={() => setOpen((value) => !value)}
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-full border border-white/28 bg-white/8 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:border-white/45 hover:bg-white/14 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-navy",
+          "inline-flex min-h-11 items-center gap-1.5 rounded-full border border-white/28 bg-white/8 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:border-white/45 hover:bg-white/14 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-navy",
           className,
         )}
         title={t("displaySettings")}
@@ -411,9 +390,10 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
 
       {open ? (
         <div
+          ref={panelRef}
           role="dialog"
           aria-label={t("displaySettings")}
-          className="absolute right-0 top-[calc(100%+0.75rem)] z-50 w-[19rem] rounded-[1.6rem] border border-white/12 bg-navy p-4 text-white shadow-[0_30px_70px_-34px_rgba(0,0,0,0.55)] backdrop-blur"
+          className={cn(headerPopoverClass, "max-w-sm min-[1180px]:w-[19rem]")}
         >
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/55">
@@ -428,6 +408,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
                   <button
                     key={option.id}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => setThemeMode(option.id)}
                     className={cn(
                       "flex items-start justify-between rounded-2xl border px-3.5 py-3 text-left transition",
@@ -456,7 +437,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/55">
               {t("textSizeLabel")}
             </p>
-            <div className="mt-3 grid grid-cols-3 gap-2">
+            <div role="group" aria-label={t("textSizeLabel")} className="mt-3 grid grid-cols-3 gap-2">
               {textScaleOptions.map((option) => {
                 const active = textScale === option.id;
                 const previewClassName =
@@ -478,9 +459,9 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
                         : "border-white/10 bg-white/5 text-white/82 hover:border-white/22 hover:bg-white/9",
                     )}
                     aria-pressed={active}
-                    aria-label={t("scaleAriaLabel", { size: t(`scaleLabel.${option.id}`) })}
+                    title={t("scaleAriaLabel", { size: t(`scaleLabel.${option.id}`) })}
                   >
-                    <span className={cn("block font-bold", previewClassName)}>{option.preview}</span>
+                    <span aria-hidden="true" className={cn("block font-bold", previewClassName)}>{option.preview}</span>
                     <span className="mt-1 block text-[11px] font-semibold text-white/62">
                       {t(`scaleLabel.${option.id}`)}
                     </span>

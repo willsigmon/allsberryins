@@ -68,6 +68,9 @@ export function SiteHeader() {
 
   return (
     <header
+      onBlur={({ currentTarget, relatedTarget }) => {
+        if (relatedTarget && !currentTarget.contains(relatedTarget)) setMenuOpen(false);
+      }}
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-navy/98 transition-[box-shadow,background-color] duration-200",
         elevatedHeader
@@ -76,20 +79,20 @@ export function SiteHeader() {
       )}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center" aria-label={tHeader("agencyHome")}>
+        <Link href="/" className="flex shrink-0 items-center" aria-label={tHeader("agencyHome")}>
           <Image
             src="/media/brand/logos/allsberry-starlight.png"
             alt={tHeader("logoAlt")}
-            width={260}
-            height={86}
+            width={112}
+            height={64}
             priority
             className="h-12 w-auto sm:h-14 xl:h-16"
           />
         </Link>
 
         <nav
-          aria-label="Primary"
-          className="hidden items-center gap-5 lg:gap-6 xl:gap-7 min-[1180px]:flex"
+          aria-label={tHeader("navigation")}
+          className="hidden items-center gap-3.5 min-[1280px]:gap-5 min-[1340px]:gap-7 min-[1180px]:flex"
         >
           {navigation.map((item) => {
             const active = isActive(item.match);
@@ -102,8 +105,8 @@ export function SiteHeader() {
                   tap();
                 }}
                 className={cn(
-                  "relative whitespace-nowrap rounded-sm text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy",
-                  "after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:rounded-full after:transition-[width] after:duration-200 after:content-['']",
+                  "relative inline-flex min-h-11 items-center whitespace-nowrap rounded-sm text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy",
+                  "after:absolute after:bottom-1.5 after:left-0 after:h-0.5 after:rounded-full after:transition-[width] after:duration-200 after:content-['']",
                   active
                     ? "text-white after:w-full after:bg-gold"
                     : "text-white/85 hover:text-white after:w-0 after:bg-white/70 hover:after:w-full",
@@ -124,7 +127,7 @@ export function SiteHeader() {
               press();
             }}
             className={cn(
-              "inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-3.5 py-2 text-[13px] font-semibold transition-colors xl:px-4 xl:text-sm",
+              "inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-3.5 py-2 text-[13px] font-semibold transition-colors xl:px-4 xl:text-sm",
               "border-white/20 text-white hover:border-white/40 hover:bg-white/10",
             )}
           >
@@ -136,7 +139,7 @@ export function SiteHeader() {
             onClick={() => {
               haptic("nudge");
             }}
-            className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-red px-4 py-2.5 text-[13px] font-bold text-white transition-colors hover:bg-red-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-red xl:px-5 xl:text-sm"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-red px-4 py-2.5 text-[13px] font-bold text-white transition-colors hover:bg-red-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-red xl:px-5 xl:text-sm"
           >
             {tCta("getQuote")}
           </Link>
@@ -147,7 +150,7 @@ export function SiteHeader() {
           type="button"
           className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white min-[1180px]:hidden"
           aria-expanded={menuOpen}
-          aria-controls="mobile-nav"
+          aria-controls={menuOpen ? "mobile-nav" : undefined}
           aria-label={menuOpen ? tHeader("closeMenu") : tHeader("openMenu")}
           onClick={() => {
             press();
@@ -161,13 +164,14 @@ export function SiteHeader() {
       {menuOpen ? (
         <div
           id="mobile-nav"
-          className="border-t border-white/12 bg-navy px-4 pb-6 pt-4 shadow-xl min-[1180px]:hidden"
+          className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-white/12 bg-navy px-4 pb-6 pt-4 shadow-xl sm:max-h-[calc(100dvh-5.5rem)] min-[1180px]:hidden"
         >
-          <nav aria-label="Mobile" className="mx-auto flex max-w-7xl flex-col gap-2">
+          <nav aria-label={tHeader("navigation")} className="mx-auto flex max-w-7xl flex-col gap-2">
             {navigation.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
+                aria-current={isActive(item.match) ? "page" : undefined}
                 onClick={() => {
                   tap();
                   setMenuOpen(false);
@@ -184,7 +188,7 @@ export function SiteHeader() {
                   tap();
                   setMenuOpen(false);
                 }}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-white/90"
+                className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white/90"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 {agency.phone}

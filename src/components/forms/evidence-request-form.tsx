@@ -133,7 +133,7 @@ export function EvidenceRequestForm({
   });
 
   return (
-    <div className="rounded-[2rem] border border-gray-100 bg-white p-6 shadow-[0_28px_70px_-50px_rgba(0,32,92,0.5)] sm:p-8">
+    <div className="rounded-[2rem] border border-gray-100 bg-white px-4 py-6 shadow-[0_28px_70px_-50px_rgba(0,32,92,0.5)] sm:p-8">
       <form className="grid gap-6" onSubmit={onSubmit} noValidate>
         {leftoverAudience.kind === "known" ? (
           <div className="rounded-2xl border border-blue/12 bg-blue-light px-4 py-3 text-sm font-semibold text-gray-900">
@@ -238,7 +238,7 @@ export function EvidenceRequestForm({
                 errors.requestType ? `${formId}-request-type-error` : undefined
               }
               aria-invalid={Boolean(errors.requestType)}
-              className={inputClassName}
+              className={cn(inputClassName, "max-sm:px-2")}
             >
               {evidenceRequestTypes.map((option) => (
                 <option key={option} value={option}>
@@ -362,7 +362,7 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <div className="grid gap-2 text-sm font-semibold text-gray-900">
+    <div className="grid min-w-0 gap-2 text-sm font-semibold text-gray-900">
       <label htmlFor={inputId}>{label}</label>
       {children}
       {error ? (
@@ -375,4 +375,4 @@ function Field({
 }
 
 const inputClassName =
-  "h-13 rounded-2xl border border-gray-200 bg-white px-4 text-base font-medium text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue focus:ring-4 focus:ring-blue/10";
+  "h-13 w-full min-w-0 rounded-2xl border border-gray-200 bg-white px-4 text-base font-medium text-gray-900 outline-none transition text-ellipsis placeholder:text-gray-500 focus:border-blue focus:ring-4 focus:ring-blue/10";

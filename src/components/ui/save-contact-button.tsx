@@ -1,6 +1,7 @@
 "use client";
 
 import { UserPlus } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
 
@@ -53,6 +54,7 @@ export function SaveContactButton({
   className,
   variant = "dark",
 }: SaveContactButtonProps) {
+  const t = useTranslations("agents");
   const handleDownload = () => {
     const vcard = generateVCard({ name, phone, email, title, org, address });
     const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
@@ -69,7 +71,7 @@ export function SaveContactButton({
       type="button"
       onClick={handleDownload}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold transition",
+        "inline-flex min-h-11 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold transition",
         variant === "dark"
           ? "border border-white/24 text-white hover:bg-white/10"
           : "border border-gray-200 text-gray-600 hover:border-blue hover:text-blue",
@@ -77,7 +79,7 @@ export function SaveContactButton({
       )}
     >
       <UserPlus className="h-4 w-4" />
-      Save Contact
+      {t("saveContact")}
     </button>
   );
 }

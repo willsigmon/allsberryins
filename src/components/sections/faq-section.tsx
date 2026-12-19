@@ -24,21 +24,23 @@ function FaqItem({ faq, index }: { faq: { question: string; answer: string }; in
       transition={{ duration: 0.3, ease: "easeOut", delay: index * 0.05 }}
       className="card-elevated rounded-[1.5rem] border border-gray-200/80"
     >
-      <button
-        type="button"
-        onClick={() => { press(); setOpen((prev) => !prev); }}
-        className="flex w-full items-center justify-between gap-4 p-6 text-left"
-        aria-expanded={open}
-        aria-controls={panelId}
-      >
-        <h3 className="min-w-0 font-display text-xl font-bold text-gray-900">{faq.question}</h3>
-        <ChevronDown
-          className={cn(
-            "h-5 w-5 shrink-0 text-blue transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-            open && "rotate-180",
-          )}
-        />
-      </button>
+      <h3>
+        <button
+          type="button"
+          onClick={() => { press(); setOpen((prev) => !prev); }}
+          className="flex w-full items-center justify-between gap-4 p-6 text-left"
+          aria-expanded={open}
+          aria-controls={panelId}
+        >
+          <span className="min-w-0 font-display text-xl font-bold text-gray-900">{faq.question}</span>
+          <ChevronDown
+            className={cn(
+              "h-5 w-5 shrink-0 text-blue transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+              open && "rotate-180",
+            )}
+          />
+        </button>
+      </h3>
       <div
         id={panelId}
         inert={!open}

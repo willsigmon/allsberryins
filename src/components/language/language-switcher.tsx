@@ -2,8 +2,9 @@
 
 import { Check, ChevronDown, Globe } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useId, useRef, useState } from "react";
+import { useId } from "react";
 
+import { headerPopoverClass, useHeaderPopover } from "@/components/layout/use-header-popover";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { routing } from "@/i18n/routing";
@@ -76,79 +77,16 @@ function spawnLocaleOverlay({
 
 export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
   const helperId = useId();
-  const panelRef = useRef<HTMLDivElement | null>(null);
-  const buttonRef = useRef<HTMLButtonElement | null>(null);
-  const panelInnerRef = useRef<HTMLDivElement | null>(null);
-  const [open, setOpen] = useState(false);
-  const [mobilePos, setMobilePos] = useState<{ top: number } | null>(null);
+  const { open, setOpen, wrapperRef, buttonRef, panelRef } = useHeaderPopover();
 
   const t = useTranslations("languageSwitcher");
   const locale = useLocale() as AppLocale;
   const router = useRouter();
   const pathname = usePathname();
 
-  useEffect(() => {
-    const handlePointerDown = (event: MouseEvent) => {
-      if (!panelRef.current?.contains(event.target as Node)) {
-        setOpen(false);
-        setMobilePos(null);
-      }
-    };
-
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-        setMobilePos(null);
-      }
-    };
-
-    document.addEventListener("mousedown", handlePointerDown);
-    document.addEventListener("keydown", handleEscape);
-
-    return () => {
-      document.removeEventListener("mousedown", handlePointerDown);
-      document.removeEventListener("keydown", handleEscape);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!open) {
-      return;
-    }
-    const update = () => {
-      const btn = buttonRef.current;
-      const panel = panelInnerRef.current;
-      const isMobile =
-        typeof window !== "undefined" &&
-        window.matchMedia("(max-width: 767px)").matches;
-      if (!isMobile || !btn) {
-        setMobilePos(null);
-        return;
-      }
-      const btnRect = btn.getBoundingClientRect();
-      const panelHeight = panel?.offsetHeight ?? 202;
-      const margin = 16;
-      const belowTop = btnRect.bottom + 12;
-      const fitsBelow = belowTop + panelHeight + margin <= window.innerHeight;
-      const top = fitsBelow
-        ? belowTop
-        : Math.max(margin, btnRect.top - panelHeight - 12);
-      setMobilePos({ top });
-    };
-    // Rerun once after the panel mounts so we know its real height.
-    const raf = requestAnimationFrame(update);
-    window.addEventListener("resize", update);
-    window.addEventListener("scroll", update, true);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("resize", update);
-      window.removeEventListener("scroll", update, true);
-    };
-  }, [open]);
-
   const changeLocale = (next: AppLocale) => {
     setOpen(false);
-    setMobilePos(null);
+    buttonRef.current?.focus();
     if (next === locale) {
       return;
     }
@@ -167,24 +105,17 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
   if (pathname === "/allsberry-agency") return null;
 
   return (
-    <div ref={panelRef} className="relative">
+    <div ref={wrapperRef} className="relative">
       <button
         ref={buttonRef}
         type="button"
-        onClick={() => {
-          setOpen((value) => {
-            if (value) {
-              setMobilePos(null);
-            }
-            return !value;
-          });
-        }}
+        onClick={() => setOpen((value) => !value)}
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-full border border-white/28 bg-white/8 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:border-white/45 hover:bg-white/14 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-navy",
+          "inline-flex min-h-11 items-center gap-1.5 rounded-full border border-white/28 bg-white/8 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:border-white/45 hover:bg-white/14 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-navy",
           className,
         )}
         title={t("label")}
-        aria-label={t("label")}
+        aria-label={`${shortCode[locale]}: ${t("label")}`}
         aria-describedby={helperId}
         aria-expanded={open}
         aria-haspopup="dialog"
@@ -206,13 +137,8 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
         <div
           role="dialog"
           aria-label={t("label")}
-          ref={panelInnerRef}
-          style={mobilePos !== null ? { top: mobilePos.top } : undefined}
-          className={cn(
-            "z-50 origin-top rounded-[1.6rem] border border-white/12 bg-navy p-4 text-white shadow-[0_30px_70px_-34px_rgba(0,0,0,0.55)] backdrop-blur",
-            "max-md:fixed max-md:left-4 max-md:right-4",
-            "md:absolute md:top-[calc(100%+0.75rem)] md:right-0 md:w-[17rem] md:origin-top-right",
-          )}
+          ref={panelRef}
+          className={cn(headerPopoverClass, "max-w-sm min-[1180px]:w-[17rem]")}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/55">
             {t("sectionTitle")}
@@ -224,6 +150,7 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
                 <button
                   key={option}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => changeLocale(option)}
                   className={cn(
                     "flex items-start justify-between rounded-2xl border px-3.5 py-3 text-left transition",

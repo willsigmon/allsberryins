@@ -96,7 +96,6 @@ function CallAction({
         if (event.target === event.currentTarget) setIsPopping(false);
       }}
       className={className}
-      aria-label={"Call Allsberry Insurance Agency at " + allsberryCampaign.phone}
     >
       <Phone className={styles.ctaIcon} aria-hidden="true" />
       <span className={styles.ctaText}>
@@ -292,7 +291,7 @@ export function AllsberryAgencyCampaign({
           data-cta="header"
           onClick={() => reportCallIntent("header", googleAdsSendTo)}
           className={styles.headerCall}
-          aria-label={"Call Allsberry Insurance Agency at " + allsberryCampaign.phone}
+          aria-label={"Call an agent at Allsberry Insurance Agency: " + allsberryCampaign.phone}
         >
           <Phone className={styles.headerCallIcon} size={15} aria-hidden="true" />
           <span className={styles.headerCallFull}>Call an agent</span>
@@ -327,7 +326,7 @@ export function AllsberryAgencyCampaign({
 
               <p className={styles.heroTrust}>Licensed California agent · No forms, no spam</p>
 
-              <div className={styles.note} aria-label="Campaign savings note">
+              <div className={styles.note} role="note" aria-label="Campaign savings note">
                 <span className={styles.notePin} aria-hidden="true" />
                 <p className={styles.noteText}>{allsberryCampaign.heroNote}</p>
               </div>
@@ -432,7 +431,7 @@ export function AllsberryAgencyCampaign({
           </div>
         </section>
 
-        <div className={styles.band} aria-label="Allsberry campaign trust signals">
+        <div className={styles.band} role="group" aria-label="Allsberry campaign trust signals">
           <div className={styles.bandInner}>
             <span className={styles.bandItem}>
               <MapPin size={15} aria-hidden="true" />
@@ -510,7 +509,7 @@ export function AllsberryAgencyCampaign({
                     transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: "easeOut" }}
                     className={styles.testimonialCard}
                   >
-                    <div className={styles.stars} aria-label="5 out of 5 stars">★★★★★</div>
+                    <div className={styles.stars} role="img" aria-label="5 out of 5 stars">★★★★★</div>
                     <p className={styles.testimonialQuote}>&quot;{activeReview.body}&quot;</p>
                     <div className={styles.whoRow}>
                       <span className={styles.avatar} aria-hidden="true">{activeReview.name.charAt(0)}</span>
@@ -532,7 +531,7 @@ export function AllsberryAgencyCampaign({
               >
                 <ChevronLeft size={20} aria-hidden="true" />
               </button>
-              <div className={styles.reviewDots} aria-label="Choose a review">
+              <div className={styles.reviewDots} role="group" aria-label="Choose a review">
                 {campaignReviews.map((review, index) => (
                   <button
                     key={review.name}

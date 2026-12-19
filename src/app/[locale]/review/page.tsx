@@ -70,7 +70,7 @@ export default async function ReviewPage({ params, searchParams }: ReviewPagePro
 
   return (
     <div style={{ backgroundImage: "var(--hero-bg)" }}>
-      <main className="mx-auto w-full max-w-3xl px-5 pb-28 pt-28 sm:px-8 sm:pt-32">
+      <div className="mx-auto w-full max-w-3xl px-5 pb-28 pt-28 sm:px-8 sm:pt-32">
         <div className="text-center">
           <span className="inline-flex items-center gap-2 rounded-full bg-amber-50 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-amber-700 ring-1 ring-amber-200">
             <Star className="h-3.5 w-3.5 fill-gold text-gold" aria-hidden="true" />
@@ -154,7 +154,7 @@ export default async function ReviewPage({ params, searchParams }: ReviewPagePro
             .
           </p>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

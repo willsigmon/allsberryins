@@ -224,6 +224,7 @@
 
 .logo {
   display: flex;
+  min-height: 44px;
   min-width: 0;
   flex: 1 1 auto;
   align-items: center;
@@ -887,8 +888,14 @@
   height: 56px;
 }
 
+.footerCall,
+.footerLegal a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
 .footerCall {
-  display: inline-block;
   color: var(--campaign-blue);
   font-size: 19px;
   font-weight: 600;
@@ -924,7 +931,7 @@
 
 .motionToggle {
   display: inline-flex;
-  min-height: 36px;
+  min-height: 44px;
   align-items: center;
   justify-content: center;
   padding: 6px 14px;

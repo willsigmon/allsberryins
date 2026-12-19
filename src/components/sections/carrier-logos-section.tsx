@@ -37,7 +37,7 @@ export function CarrierLogosSection() {
               // eslint-disable-next-line @typescript-eslint/no-explicit-any
               href={`/carriers/${slugify(carrier.name)}` as any}
               aria-label={t("carrierLearnMore", { carrier: carrier.name })}
-              className="card-elevated flex min-h-[5rem] items-center gap-3 rounded-2xl border border-gray-200/80 px-4 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue hover:border-blue/40"
+              className="card-elevated flex min-h-[5rem] items-center gap-2 rounded-2xl border border-gray-200/80 px-2 py-3 wrap-anywhere sm:gap-3 sm:px-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue hover:border-blue/40"
             >
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-[rgba(255,255,255,0.96)] p-1.5">
                 <Image
@@ -65,8 +65,8 @@ export function CarrierLogosSection() {
               className="editorial-btn inline-flex min-h-11 items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold text-navy"
             >
               {expanded
-                ? `Show top ${INITIAL_VISIBLE_CARRIERS} carriers`
-                : `Show all ${carrierPartners.length} carriers`}
+                ? t("showTop", { count: INITIAL_VISIBLE_CARRIERS })
+                : t("showAll", { count: carrierPartners.length })}
             </button>
           ) : null}
           <Link
