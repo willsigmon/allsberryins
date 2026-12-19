@@ -6,6 +6,7 @@ import { CtaBanner } from "@/components/sections/cta-banner";
 import { StructuredData } from "@/components/seo/structured-data";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { localizedPath, localizedUrl } from "@/lib/locale-path";
 import { createPageMetadata } from "@/lib/metadata";
 import { createBreadcrumbSchema } from "@/lib/seo";
 import { createMissingCatalogMetadata } from "@/lib/missing-catalog-slug";
@@ -30,18 +31,12 @@ export async function generateMetadata({ params }: Params) {
   if (!carrier) {
     return createMissingCatalogMetadata("carrier");
   }
+  const t = await getTranslations({ locale, namespace: "carrierDetail" });
   return createPageMetadata({
-    title: `${carrier.name} Insurance in Corona & Southern California`,
-    description: `Get ${carrier.name} home, auto, business, or life insurance through Allsberry Insurance Agency — an independent Corona, CA agency comparing ${carrier.name} with the other carriers listed on this site.`,
+    title: t("metaTitle", { carrier: carrier.name }),
+    description: t("metaDescription", { carrier: carrier.name }),
     path: `/carriers/${slug}`,
-    keywords: [
-      `${carrier.name} insurance agent near me`,
-      `${carrier.name} Corona CA`,
-      `${carrier.name} California`,
-      `independent ${carrier.name} agent`,
-      `${carrier.name} home insurance`,
-      `${carrier.name} auto insurance`,
-    ],
+    keywords: [carrier.name, t("heading", { carrier: carrier.name })],
     locale,
   });
 }
@@ -58,24 +53,18 @@ export default async function CarrierPage({ params }: Params) {
   const carrierName = carrier.name;
 
   const breadcrumb = createBreadcrumbSchema([
-    { name: "Home", path: "/" },
-    { name: "Carriers", path: "/carriers" },
-    { name: carrier.name, path: `/carriers/${slug}` },
+    { name: tNav("home"), path: localizedPath(locale) },
+    { name: tNav("carriers"), path: localizedPath(locale, "/carriers") },
+    { name: carrier.name, path: localizedPath(locale, `/carriers/${slug}`) },
   ]);
 
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: `${carrier.name} insurance through Allsberry Insurance Agency`,
+    name: t("heading", { carrier: carrierName }),
     provider: { "@id": absoluteUrl("/#organization") },
-    areaServed: "Southern California",
-    serviceType: `${carrier.name} insurance`,
-    url: absoluteUrl(`/carriers/${slug}`),
-    offers: {
-      "@type": "Offer",
-      availability: "https://schema.org/InStock",
-      seller: { "@id": absoluteUrl("/#organization") },
-    },
+    areaServed: agency.serviceArea,
+    url: localizedUrl(locale, `/carriers/${slug}`),
   };
 
   return (
@@ -86,11 +75,11 @@ export default async function CarrierPage({ params }: Params) {
           aria-label={t("breadcrumbLabel")}
           className="flex flex-wrap items-center gap-2 text-sm text-gray-500"
         >
-          <Link href="/" className="hover:text-blue">
+          <Link href="/" className="inline-flex min-h-11 items-center hover:text-blue">
             {tNav("home")}
           </Link>
           <span>/</span>
-          <Link href="/carriers" className="hover:text-blue">
+          <Link href="/carriers" className="inline-flex min-h-11 items-center hover:text-blue">
             {tNav("carriers")}
           </Link>
           <span>/</span>
@@ -140,13 +129,13 @@ export default async function CarrierPage({ params }: Params) {
               <Link
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 href={`/quote?carrier=${slug}` as any}
-                className="inline-flex items-center justify-center rounded-full bg-red px-5 py-2.5 text-sm font-bold text-white transition hover:bg-red-hover"
+                className="inline-flex min-h-11 items-center justify-center rounded-full bg-red px-5 py-2.5 text-sm font-bold text-white transition hover:bg-red-hover"
               >
                 {t("compareQuote", { carrier: carrierName })}
               </Link>
               <a
                 href={agency.phoneHref}
-                className="inline-flex items-center justify-center rounded-full border border-navy/20 px-5 py-2.5 text-sm font-semibold text-navy hover:border-navy/40"
+                className="inline-flex min-h-11 items-center justify-center rounded-full border border-navy/20 px-5 py-2.5 text-sm font-semibold text-navy hover:border-navy/40"
               >
                 {tCommon("phone")}: {agency.phone}
               </a>
@@ -195,7 +184,7 @@ export default async function CarrierPage({ params }: Params) {
           </div>
           <Link
             href="/carriers"
-            className="mt-5 inline-flex text-sm font-semibold text-blue hover:text-red"
+            className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-blue hover:text-red"
           >
             {t("seeAllCarriers")}
           </Link>

@@ -39,6 +39,8 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     path: `/blog/${post.slug}`,
     keywords: post.tags,
     locale,
+    localizeAlternates: false,
+    type: "article",
   });
 }
 
@@ -70,6 +72,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
+    inLanguage: "en",
     headline: post.title,
     description: post.excerpt,
     datePublished: post.publishedAt,
@@ -102,7 +105,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-gray-600">
           <span>{new Date(post.publishedAt).toLocaleDateString(locale === "es" ? "es-US" : "en-US", { month: "long", day: "numeric", year: "numeric" })}</span>
           <span>•</span>
-          <span>{post.readingTime}</span>
+          <span lang="en">{post.readingTime}</span>
           {post.author ? (
             <>
               <span>•</span>
@@ -119,14 +122,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </>
           ) : null}
         </div>
-        <h1 className="mt-5 font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl">
+        <h1 lang="en" className="mt-5 font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl">
           {post.title}
         </h1>
         {locale === "es" ? (
           <LeftoverNotice className="mt-6">{tBlog("articlesInEnglishNotice")}</LeftoverNotice>
         ) : null}
-        <p className="mt-6 text-xl leading-9 text-gray-600">{post.intro}</p>
-        <div className="mt-8 flex flex-wrap gap-2">
+        <p lang="en" className="mt-6 text-xl leading-9 text-gray-600">{post.intro}</p>
+        <div lang="en" className="mt-8 flex flex-wrap gap-2">
           {post.tags.map((tag) => (
             <span key={tag} className="rounded-full bg-blue-light px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-blue">
               {tag}
@@ -134,7 +137,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           ))}
         </div>
 
-        <div className="mt-14 grid gap-12">
+        <div lang="en" className="mt-14 grid gap-12">
           {post.sections.map((section) => (
             <section key={section.heading} className="rounded-[2rem] border border-gray-100 bg-gray-50 p-8">
               <h2 className="font-display text-2xl font-bold text-gray-900">{section.heading}</h2>
@@ -211,10 +214,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   <p className="text-xs font-semibold uppercase tracking-[0.22em] text-blue">
                     {t("relatedArticle")}
                   </p>
-                  <h3 className="mt-3 font-display text-xl font-bold text-gray-900">
+                  <h3 lang="en" className="mt-3 font-display text-xl font-bold text-gray-900">
                     {relatedPost.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-7 text-gray-600">
+                  <p lang="en" className="mt-3 text-sm leading-7 text-gray-600">
                     {relatedPost.excerpt}
                   </p>
                 </Link>

@@ -7,6 +7,7 @@ import { LeftoverQueryNotice } from "@/components/ui/leftover-query-notice";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Link } from "@/i18n/navigation";
 import { resolveBlogFilter, type BlogFilterLeftover } from "@/lib/blog-filter";
+import { localizedPath, localizedUrl } from "@/lib/locale-path";
 import { createPageMetadata } from "@/lib/metadata";
 import { blogPosts } from "@/lib/site-data";
 import { createBreadcrumbSchema } from "@/lib/seo";
@@ -63,6 +64,7 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
 export default async function BlogPage({ params, searchParams }: BlogPageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const tNav = await getTranslations("nav");
   const t = await getTranslations("blog");
   const query = await searchParams;
   const tag = typeof query.tag === "string" ? query.tag : undefined;
@@ -71,14 +73,14 @@ export default async function BlogPage({ params, searchParams }: BlogPageProps) 
   const visiblePosts = filter.emptyFilter ? [] : filter.posts;
 
   const breadcrumbSchema = createBreadcrumbSchema([
-    { name: "Home", path: "/" },
-    { name: "Blog", path: "/blog" },
+    { name: tNav("home"), path: localizedPath(locale) },
+    { name: tNav("blog"), path: localizedPath(locale, "/blog") },
   ]);
   const collectionSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Insurance articles and practical answers",
-    url: absoluteUrl("/blog"),
+    name: t("heading"),
+    url: localizedUrl(locale, "/blog"),
     hasPart: visiblePosts.map((post) => ({
       "@type": "BlogPosting",
       headline: post.title,
@@ -151,11 +153,11 @@ export default async function BlogPage({ params, searchParams }: BlogPageProps) 
                 <div className="flex flex-wrap items-center gap-3 text-sm text-gray-600">
                   <span>{new Date(post.publishedAt).toLocaleDateString(dateLocale, { month: "long", day: "numeric", year: "numeric" })}</span>
                   <span>•</span>
-                  <span>{post.readingTime}</span>
+                  <span lang="en">{post.readingTime}</span>
                 </div>
-                <h2 className="mt-5 font-display text-2xl font-bold text-gray-900">{post.title}</h2>
-                <p className="mt-4 text-sm leading-7 text-gray-600">{post.excerpt}</p>
-                <div className="mt-5 flex flex-wrap gap-2">
+                <h2 lang="en" className="mt-5 font-display text-2xl font-bold text-gray-900">{post.title}</h2>
+                <p lang="en" className="mt-4 text-sm leading-7 text-gray-600">{post.excerpt}</p>
+                <div lang="en" className="mt-5 flex flex-wrap gap-2">
                   {post.tags.map((tag) => (
                     <span key={tag} className="rounded-full bg-blue-light px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-blue">
                       {tag}

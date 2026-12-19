@@ -3,25 +3,30 @@ import { NextResponse } from "next/server";
 import { formatAgentLicense } from "@/lib/agent-license";
 import { bilingualAgentFirstNames } from "@/lib/bilingual-agents";
 import { seoPages } from "@/lib/seo-content";
-import { agency, agents, blogPosts, carrierPartners, products } from "@/lib/site-data";
+import {
+  agency,
+  blogPosts,
+  carrierPartners,
+  commercialProducts,
+  personalProducts,
+  publicAgentRoster,
+} from "@/lib/site-data";
 import { absoluteUrl } from "@/lib/utils";
 
 export const dynamic = "force-static";
 
 export function GET() {
   // 1. Products Catalog
-  const personalLines = products
-    .filter((p) => p.category === "personal")
+  const personalLines = personalProducts
     .map((p) => `### ${p.name}\n- **Slug**: ${p.slug}\n- **Description**: ${p.description}`)
     .join("\n\n");
 
-  const commercialLines = products
-    .filter((p) => p.category === "commercial")
+  const commercialLines = commercialProducts
     .map((p) => `### ${p.name}\n- **Slug**: ${p.slug}\n- **Description**: ${p.description}`)
     .join("\n\n");
 
   // 2. Agents Bios
-  const agentProfiles = agents
+  const agentProfiles = publicAgentRoster
     .map((a) => {
       const license = a.license ? ` (${formatAgentLicense(a.license, "License:")})` : "";
       const languages = a.languages && a.languages.length > 0 ? `\n- **Languages**: ${a.languages.join(", ")}` : "";
@@ -109,11 +114,11 @@ ${refs}`;
       const tags = post.tags && post.tags.length > 0 ? `\n- **Tags**: ${post.tags.join(", ")}` : "";
       const category = post.category ? `\n- **Category**: ${post.category}` : "";
       
+      const author = post.author ? `\n- **Author**: ${post.author}` : "";
       return `### Blog Post: ${post.title}
 - **Route**: ${absoluteUrl(`/blog/${post.slug}`)}
 - **Excerpt**: ${post.excerpt}
-- **Published Date**: ${post.publishedAt} (${post.readingTime})${category}${tags}
-- **Author**: ${post.author || "Erin Allsberry"}
+- **Published Date**: ${post.publishedAt} (${post.readingTime})${category}${tags}${author}
 
 #### Introduction:
 ${post.intro}
@@ -153,8 +158,8 @@ We serve Corona, Riverside County, Inland Empire, Orange County, Los Angeles Cou
 ---
 
 ## Bilingual Service (Se Habla Español)
-The site is published natively in English (${absoluteUrl("/")}) and Spanish (${absoluteUrl("/es")}).
-Bilingual English/Spanish agents on the published roster: ${bilingualAgentFirstNames(agents) || "none listed on this site"}. They can guide clients through reviews, quotes, and renewals in their preferred language.
+The site is published in English (${absoluteUrl("/")}) and Spanish (${absoluteUrl("/es")}). Individual articles, guides and legal terms are in English.
+Bilingual English/Spanish agents on the published roster: ${bilingualAgentFirstNames(publicAgentRoster) || "none listed on this site"}. They can guide clients through reviews, quotes, and renewals in their preferred language.
 
 ---
 
@@ -174,7 +179,7 @@ ${carrierLines}
 
 ---
 
-## Active Licensed Agent Roster
+## Agency team
 ${agentProfiles}
 
 ---

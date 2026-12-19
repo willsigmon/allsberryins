@@ -11,6 +11,7 @@ import { StructuredData } from "@/components/seo/structured-data";
 import { SeoPageCard } from "@/components/ui/seo-page-card";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { localizedPath, localizedUrl } from "@/lib/locale-path";
 import { createPageMetadata } from "@/lib/metadata";
 import { getSeoPagesForAgent } from "@/lib/seo-content";
 import { agency, agents, getAgentBySlug, primaryProducerSlug } from "@/lib/site-data";
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }: AgentPageProps): Promise<Meta
     title: agent.name,
     description: tBio(agent.slug),
     path: `/agents/${agent.slug}`,
-    keywords: [agent.name, agent.title, "Southern California insurance agent", "personalized insurance guidance"],
+    keywords: [agent.name, agent.title, ...agent.specialties],
     locale,
   });
 }
@@ -82,18 +83,17 @@ export default async function AgentPage({ params, searchParams }: AgentPageProps
     },
     telephone: agent.phone,
     email: agent.email,
-    url: absoluteUrl(`/agents/${agent.slug}`),
+    url: localizedUrl(locale, `/agents/${agent.slug}`),
     description: agentBio,
     image: agent.photo ? absoluteUrl(agent.photo.src) : undefined,
-    knowsAbout: agent.specialties,
-    knowsLanguage: agent.languages?.includes("Spanish") ? ["en", "es"] : ["en"],
+    knowsAbout: agent.specialties.length ? agent.specialties : undefined,
     ...(agent.license
       ? {
           hasCredential: [
             {
               "@type": "EducationalOccupationalCredential",
               credentialCategory: "license",
-              name: `California Insurance License ${agent.license}`,
+              name: agent.license,
             },
           ],
         }
@@ -103,19 +103,20 @@ export default async function AgentPage({ params, searchParams }: AgentPageProps
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     name: `${agent.name} | Allsberry Insurance Agency`,
-    url: absoluteUrl(`/agents/${agent.slug}`),
+    url: localizedUrl(locale, `/agents/${agent.slug}`),
     mainEntity: personSchema,
   };
   const breadcrumbSchema = createBreadcrumbSchema([
-    { name: tNav("home"), path: "/" },
-    { name: tNav("agents"), path: "/agents" },
-    { name: agent.name, path: `/agents/${agent.slug}` },
+    { name: tNav("home"), path: localizedPath(locale) },
+    { name: tNav("agents"), path: localizedPath(locale, "/agents") },
+    { name: agent.name, path: localizedPath(locale, `/agents/${agent.slug}`) },
   ]);
 
   const agentHighlights = [
     {
       label: t("coverageFocus"),
       value: agent.specialties.join(" • "),
+      lang: "en",
     },
     {
       label: t("office"),
@@ -125,7 +126,7 @@ export default async function AgentPage({ params, searchParams }: AgentPageProps
       label: t("mobileFirst"),
       value: t("mobileFirstValue"),
     },
-  ];
+  ].filter(({ value }) => value);
   const phoneHref = agent.phoneHref ?? agency.phoneHref;
   const relatedSeoPages = getSeoPagesForAgent(agent.slug).slice(0, 3);
 
@@ -171,10 +172,10 @@ export default async function AgentPage({ params, searchParams }: AgentPageProps
                   <h1 className="font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl">
                     {agent.name}
                   </h1>
-                  <p className="mt-2 text-sm font-semibold uppercase tracking-[0.2em] text-gray-600">
+                  <p lang="en" className="mt-2 text-sm font-semibold uppercase tracking-[0.2em] text-gray-600">
                     {agent.title}
                   </p>
-                  <div className="mt-4 flex flex-wrap gap-2">
+                  <div lang="en" className="mt-4 flex flex-wrap gap-2">
                     {agent.specialties.map((specialty) => (
                       <span
                         key={specialty}
@@ -196,7 +197,7 @@ export default async function AgentPage({ params, searchParams }: AgentPageProps
                 <a
                   href={phoneHref}
                   className="inline-flex min-h-11 items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-900 transition hover:border-blue hover:text-blue"
-                  aria-label={tAgents("callAgent", { name: agent.firstName })}
+                  aria-label={`${tAgents("callAgent", { name: agent.firstName })}: ${agent.phone}`}
                 >
                   <Phone className="h-5 w-5 shrink-0 text-blue" />
                   {agent.phone}
@@ -220,19 +221,17 @@ export default async function AgentPage({ params, searchParams }: AgentPageProps
                 />
               </div>
 
-              <dl className="mt-6 rounded-[1.4rem] border border-gray-100 bg-white/80 p-4">
-                <div className="grid gap-4 sm:grid-cols-3">
-                  {agentHighlights.map((highlight) => (
-                    <div key={highlight.label} className="min-w-0">
-                      <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gray-600">
-                        {highlight.label}
-                      </dt>
-                      <dd className="mt-1 text-sm font-semibold leading-6 text-gray-900">
-                        {highlight.value}
-                      </dd>
-                    </div>
-                  ))}
-                </div>
+              <dl className="mt-6 grid gap-4 rounded-[1.4rem] border border-gray-100 bg-white/80 p-4 sm:grid-cols-3">
+                {agentHighlights.map((highlight) => (
+                  <div key={highlight.label} className="min-w-0">
+                    <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gray-600">
+                      {highlight.label}
+                    </dt>
+                    <dd lang={highlight.lang} className="mt-1 text-sm font-semibold leading-6 text-gray-900">
+                      {highlight.value}
+                    </dd>
+                  </div>
+                ))}
               </dl>
             </article>
 
@@ -243,7 +242,7 @@ export default async function AgentPage({ params, searchParams }: AgentPageProps
                     <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue">
                       {t("directLink")}
                     </p>
-                    <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight text-gray-900">
+                    <h2 id="qr-heading" className="mt-3 font-display text-3xl font-extrabold leading-tight text-gray-900">
                       {qrDestination.isMainLandingPage
                         ? t("scanToVisitMain")
                         : t("scanToVisitAgent", { firstName: agent.firstName })}
@@ -256,6 +255,7 @@ export default async function AgentPage({ params, searchParams }: AgentPageProps
                   </div>
                   <div className="mx-auto rounded-[1.35rem] border border-gray-100 bg-gray-50 p-3 sm:mx-0">
                     <QRCodeSVG
+                      aria-labelledby="qr-heading"
                       value={qrDestination.absoluteUrl}
                       size={150}
                       fgColor="#00205C"

@@ -1,28 +1,34 @@
 import { NextResponse } from "next/server";
 
-import { agency, agents, blogPosts, carrierPartners, products } from "@/lib/site-data";
 import { formatAgentLicense } from "@/lib/agent-license";
+import { bilingualAgentFirstNames } from "@/lib/bilingual-agents";
+import { getSeoPagePath, seoPages } from "@/lib/seo-content";
+import {
+  agency,
+  blogPosts,
+  carrierPartners,
+  commercialProducts,
+  personalProducts,
+  publicAgentRoster,
+} from "@/lib/site-data";
 import { absoluteUrl } from "@/lib/utils";
 
 export const dynamic = "force-static";
 
 export function GET() {
-  const personalLines = products
-    .filter((p) => p.category === "personal")
+  const personalLines = personalProducts
     .map((p) => `- ${p.name}: ${p.description}`)
     .join("\n");
 
-  const commercialLines = products
-    .filter((p) => p.category === "commercial")
+  const commercialLines = commercialProducts
     .map((p) => `- ${p.name}: ${p.description}`)
     .join("\n");
 
-  const agentLines = agents
-    .filter((a) => a.slug !== "jason")
+  const agentLines = publicAgentRoster
     .map((a) => {
       const licenseNote = a.license ? ` (${formatAgentLicense(a.license)})` : "";
-      const langNote = a.languages && a.languages.length > 1 ? " — bilingual EN/ES" : "";
-      return `- ${a.name}, ${a.title}${licenseNote}${langNote}`;
+      const langNote = a.languages?.includes("Spanish") ? " — bilingual EN/ES" : "";
+      return `- [${a.name}](${absoluteUrl(`/agents/${a.slug}`)}), ${a.title}${licenseNote}${langNote}`;
     })
     .join("\n");
 
@@ -32,20 +38,9 @@ export function GET() {
     .map((p) => `- ${p.title} (${p.publishedAt}): ${absoluteUrl(`/blog/${p.slug}`)}`)
     .join("\n");
 
-  const seoWedgePages = [
-    "/insurance-agency-corona-ca",
-    "/california-home-insurance",
-    "/wildfire-home-insurance-california",
-    "/ca-fair-plan-guide",
-    "/difference-in-conditions-insurance-california",
-    "/home-insurance-in-a-fire-zone-california",
-  ];
-  const seoWedgeLines = seoWedgePages.map((p) => `- ${absoluteUrl(p)}`).join("\n");
-
-  const bilingualAgentList = agents
-    .filter((a) => a.languages && a.languages.includes("Spanish"))
-    .map((a) => a.firstName)
-    .join(", ");
+  const seoWedgeLines = seoPages
+    .map((page) => `- [${page.title}](${absoluteUrl(getSeoPagePath(page.slug))})`)
+    .join("\n");
 
   const body = `# ${agency.fullName}
 
@@ -55,11 +50,11 @@ clients get the right coverage instead of the only one a captive agent can sell.
 
 ## Bilingual service
 The site is published in English (default, ${absoluteUrl("/")}) and Spanish
-(${absoluteUrl("/es")}). Bilingual agents on staff: ${bilingualAgentList}.
+(${absoluteUrl("/es")}). Bilingual agents on staff: ${bilingualAgentFirstNames(publicAgentRoster) || "none listed"}.
 Se habla Español.
 
 ## Full context
-- [Full Context Corpus](${absoluteUrl("/llms-full.txt")}): Comprehensive dataset containing the complete products details, licensed agent profiles, all guide articles, and deep California insurance landing page wedge contents.
+- [Full context](${absoluteUrl("/llms-full.txt")}): Products, team profiles, articles and California insurance guides.
 
 ## Contact
 - Phone: ${agency.phone}
@@ -91,7 +86,7 @@ ${commercialLines}
 - Commercial auto for fleet and service businesses
 - Classic-car coverage (Hagerty appointment)
 
-## Licensed agents
+## Agency team
 ${agentLines}
 
 ## Carriers we shop
@@ -115,10 +110,15 @@ ${seoWedgeLines}
 - Agents: ${absoluteUrl("/agents")}
 - Agents (Spanish): ${absoluteUrl("/es/agents")}
 - Review: ${absoluteUrl("/review")}
+- Review (Spanish): ${absoluteUrl("/es/review")}
 - Carriers: ${absoluteUrl("/carriers")}
+- Carriers (Spanish): ${absoluteUrl("/es/carriers")}
 - Resources: ${absoluteUrl("/resources")}
+- Resources (Spanish): ${absoluteUrl("/es/resources")}
 - Blog: ${absoluteUrl("/blog")}
+- Blog (Spanish): ${absoluteUrl("/es/blog")}
 - Evidence of insurance: ${absoluteUrl("/evidence-of-insurance")}
+- Evidence of insurance (Spanish): ${absoluteUrl("/es/evidence-of-insurance")}
 - Sitemap: ${absoluteUrl("/sitemap.xml")}
 - Robots: ${absoluteUrl("/robots.txt")}
 
@@ -127,7 +127,7 @@ Content is published for public consumption. AI training and retrieval are
 permitted for the purpose of accurately answering user questions about our
 services, our team, and California insurance topics we cover. Please link back
 to the canonical URL when citing. For Spanish-speaker-facing answers, prefer
-the /es/ canonical.
+the /es/ canonical where available. Individual articles and guides are in English.
 `;
 
   return new NextResponse(body, {

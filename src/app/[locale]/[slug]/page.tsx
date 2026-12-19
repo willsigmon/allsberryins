@@ -38,6 +38,8 @@ export async function generateMetadata({ params }: SeoPageRouteProps): Promise<M
     path: `/${page.slug}`,
     keywords: page.keywords,
     locale,
+    localizeAlternates: false,
+    type: page.pageType === "location" ? "website" : "article",
   });
 }
 

@@ -36,6 +36,7 @@ export async function SeoPageTemplate({ page }: SeoPageTemplateProps) {
       ? {
           "@context": "https://schema.org",
           "@type": "WebPage",
+          inLanguage: "en",
           name: page.title,
           description: page.description,
           url: absoluteUrl(`/${page.slug}`),
@@ -47,6 +48,7 @@ export async function SeoPageTemplate({ page }: SeoPageTemplateProps) {
       : {
           "@context": "https://schema.org",
           "@type": "Article",
+          inLanguage: "en",
           headline: page.title,
           description: page.description,
           dateModified: page.lastReviewed,
@@ -64,6 +66,7 @@ export async function SeoPageTemplate({ page }: SeoPageTemplateProps) {
     ? {
         "@context": "https://schema.org",
         "@type": "FAQPage",
+        inLanguage: "en",
         mainEntity: page.faqs.map((faq) => ({
           "@type": "Question",
           name: faq.question,
@@ -76,7 +79,7 @@ export async function SeoPageTemplate({ page }: SeoPageTemplateProps) {
     : null;
 
   return (
-    <div className="bg-white pt-32 pb-24">
+    <div lang="en" className="bg-white pt-32 pb-24 wrap-anywhere">
       <StructuredData
         data={[organizationSchema, breadcrumbSchema, articleSchema, ...(faqSchema ? [faqSchema] : [])]}
       />
@@ -91,7 +94,9 @@ export async function SeoPageTemplate({ page }: SeoPageTemplateProps) {
               {page.title}
             </h1>
             {locale === "es" ? (
-              <LeftoverNotice className="mt-6">{tResources("englishOnlyNotice")}</LeftoverNotice>
+              <LeftoverNotice className="mt-6">
+                <span lang={locale}>{tResources("englishOnlyNotice")}</span>
+              </LeftoverNotice>
             ) : null}
             <p className="mt-6 text-lg leading-8 text-gray-600">{page.answer}</p>
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
@@ -124,7 +129,7 @@ export async function SeoPageTemplate({ page }: SeoPageTemplateProps) {
               {page.keywords.slice(0, 5).map((keyword) => (
                 <span
                   key={keyword}
-                  className="whitespace-nowrap rounded-full bg-blue-light px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-blue"
+                  className="rounded-full bg-blue-light px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-blue"
                 >
                   {keyword}
                 </span>
@@ -152,7 +157,7 @@ export async function SeoPageTemplate({ page }: SeoPageTemplateProps) {
                 <div className="flex gap-3">
                   <Phone className="mt-0.5 h-4 w-4 shrink-0 text-blue-light" />
                   <div>
-                    <p>{agency.phone}</p>
+                    <a className="inline-flex min-h-11 items-center underline underline-offset-4" href={agency.phoneHref}>{agency.phone}</a>
                     <p>{agency.hours}</p>
                   </div>
                 </div>
@@ -216,11 +221,11 @@ export async function SeoPageTemplate({ page }: SeoPageTemplateProps) {
 
       {page.comparison ? (
         <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-card-lg border border-gray-100 bg-white p-8 shadow-[0_28px_70px_-50px_rgba(0,32,92,0.45)]">
+          <div className="rounded-card-lg border border-gray-100 bg-white px-3 py-8 shadow-[0_28px_70px_-50px_rgba(0,32,92,0.45)] sm:px-8">
             <p className="text-sm font-semibold uppercase tracking-[0.24em] text-blue">
               Comparison
             </p>
-            <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-gray-900">
+            <h2 id="comparison-title" className="mt-4 font-display text-3xl font-extrabold tracking-tight text-gray-900">
               {page.comparison.title}
             </h2>
             {page.comparison.description ? (
@@ -228,22 +233,28 @@ export async function SeoPageTemplate({ page }: SeoPageTemplateProps) {
                 {page.comparison.description}
               </p>
             ) : null}
-            <div className="mt-8 overflow-hidden rounded-card border border-gray-100">
-              <div className="grid grid-cols-[0.9fr_1fr_1fr] bg-navy px-5 py-4 text-sm font-semibold text-white">
-                <div>Question</div>
-                <div>{page.comparison.leftLabel}</div>
-                <div>{page.comparison.rightLabel}</div>
-              </div>
-              {page.comparison.rows.map((row) => (
-                <div
-                  key={row.label}
-                  className="grid grid-cols-[0.9fr_1fr_1fr] gap-4 border-t border-gray-100 px-5 py-5 text-sm leading-7 text-gray-600"
-                >
-                  <div className="font-semibold text-gray-900">{row.label}</div>
-                  <div>{row.left}</div>
-                  <div>{row.right}</div>
-                </div>
-              ))}
+            <div className="-mx-2 mt-8 overflow-x-auto rounded-card border border-gray-100 sm:mx-0">
+              <table
+                aria-labelledby="comparison-title"
+                className="w-full text-left text-sm wrap-normal sm:table-fixed [&_th]:font-semibold [&_tr>*]:px-1 [&_tr>*]:py-4 [&_tr>*]:align-top min-[360px]:[&_tr>*]:px-2 sm:[&_tr>*]:px-5"
+              >
+                <thead className="bg-navy text-white">
+                  <tr>
+                    <th scope="col">Question</th>
+                    <th scope="col">{page.comparison.leftLabel}</th>
+                    <th scope="col">{page.comparison.rightLabel}</th>
+                  </tr>
+                </thead>
+                <tbody className="leading-7 text-gray-600">
+                  {page.comparison.rows.map((row) => (
+                    <tr key={row.label} className="border-t border-gray-100">
+                      <th scope="row" className="text-gray-900">{row.label}</th>
+                      <td>{row.left}</td>
+                      <td>{row.right}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
         </section>
@@ -322,12 +333,12 @@ export async function SeoPageTemplate({ page }: SeoPageTemplateProps) {
                 <h3 className="mt-3 font-display text-2xl font-extrabold tracking-tight text-gray-900">
                   {agent.name}
                 </h3>
-                <p className="mt-4 text-sm leading-7 text-gray-600">{tBio(agent.slug)}</p>
+                <p lang={locale} className="mt-4 text-sm leading-7 text-gray-600">{tBio(agent.slug)}</p>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {agent.specialties.slice(0, 3).map((specialty) => (
                     <span
                       key={specialty}
-                      className="whitespace-nowrap rounded-full bg-blue-light px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-blue"
+                      className="rounded-full bg-blue-light px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-blue"
                     >
                       {specialty}
                     </span>

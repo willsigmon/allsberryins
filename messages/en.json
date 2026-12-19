@@ -66,6 +66,7 @@
     "licenseLine": "{ownerLicense} • {agencyLicense}"
   },
   "header": {
+    "navigation": "Primary",
     "agencyHome": "Allsberry Insurance Agency home",
     "logoAlt": "Allsberry Insurance Agency logo",
     "openMenu": "Open menu",
@@ -146,6 +147,8 @@
       "title": "A Sample of the Markets We Can Shop",
       "description": "These logos are the {count} carrier partners listed on this site — the same roster you can open on the carriers page.",
       "carrierLogoAlt": "{carrier} logo",
+      "showAll": "Show all {count} carriers",
+      "showTop": "Show top {count} carriers",
       "carrierLearnMore": "{carrier} insurance — learn more",
       "seeAllCta": "See every carrier partner"
     },
@@ -179,6 +182,8 @@
       "reset": "Show the regular homepage"
     },
     "reviewsSection": {
+      "previous": "Previous client review",
+      "next": "Next client review",
       "eyebrow": "Social proof",
       "title": "What Our Clients Say",
       "description": "Real feedback from real clients across Southern California.",
@@ -406,7 +411,7 @@
     }
   },
   "blog": {
-    "metaTitle": "Blog",
+    "metaTitle": "Insurance articles",
     "metaDescription": "Helpful insurance articles from Allsberry Insurance Agency covering home, auto, business, and life insurance topics for Southern California clients.",
     "eyebrow": "Insights",
     "heading": "Insurance articles and practical answers",
@@ -433,7 +438,7 @@
   },
   "agents": {
     "metaTitle": "Our Agents",
-    "metaDescription": "Meet the licensed Allsberry Insurance Agency team in Corona, California. Call, email, or start a quote with a local agent.",
+    "metaDescription": "Meet the Allsberry Insurance Agency team in Corona, California. Call, email, or start a quote with a local agent.",
     "eyebrow": "Our team",
     "listHeading": "Our agents",
     "listSubheading": "Licensed, local, and easy to reach.",
@@ -736,6 +741,8 @@
     }
   },
   "carrierDetail": {
+    "metaTitle": "{carrier} insurance in Corona, CA",
+    "metaDescription": "Talk with Allsberry Insurance Agency in Corona about {carrier} and compare coverage options with other carriers we work with in Southern California.",
     "breadcrumbLabel": "Breadcrumb",
     "logoAlt": "{carrier} logo",
     "eyebrow": "Carrier partner",

@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Link } from "@/i18n/navigation";
@@ -30,7 +30,8 @@ export function PageFaqSection({
   ctas = [],
 }: PageFaqSectionProps) {
   const t = useTranslations("pageFaq");
-  const resolvedEyebrow = eyebrow ?? t("defaultEyebrow");
+  const locale = useLocale();
+  const resolvedEyebrow = eyebrow ?? <span lang={locale}>{t("defaultEyebrow")}</span>;
 
   return (
     <section className="mt-14 border-t border-gray-100 px-4 pt-14 sm:px-6 lg:px-8">
@@ -44,7 +45,7 @@ export function PageFaqSection({
                 key={faq.question}
                 className="card-elevated rounded-[1.5rem] border border-gray-200/80 bg-[linear-gradient(180deg,var(--white)_0%,var(--gray-50)_100%)] p-6"
               >
-                <h2 className="font-display text-xl font-bold text-gray-900">{faq.question}</h2>
+                <h3 className="font-display text-xl font-bold text-gray-900">{faq.question}</h3>
                 <p className="mt-3 text-sm leading-7 text-gray-600">{faq.answer}</p>
               </article>
             ))}
@@ -52,12 +53,12 @@ export function PageFaqSection({
 
           {ctas.length ? (
             <div className="rounded-[2rem] border border-blue/10 bg-[linear-gradient(180deg,var(--white)_0%,var(--gray-50)_100%)] p-8 shadow-[0_26px_60px_-44px_rgba(0,32,92,0.45)]">
-              <p className="text-sm font-semibold uppercase tracking-[0.22em] text-blue">
+              <p lang={locale} className="text-sm font-semibold uppercase tracking-[0.22em] text-blue">
                 {t("fastPathEyebrow")}
               </p>
-              <h2 className="mt-4 font-display text-3xl font-extrabold text-gray-900">
+              <h3 lang={locale} className="mt-4 font-display text-3xl font-extrabold text-gray-900">
                 {t("fastPathHeading")}
-              </h2>
+              </h3>
               <div className="mt-8 grid gap-3">
                 {ctas.map((cta) => (
                   <Link

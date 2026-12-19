@@ -15,13 +15,22 @@ import { TrustBar } from "@/components/sections/trust-bar";
 import { ValuePropsSection } from "@/components/sections/value-props-section";
 import { StructuredData } from "@/components/seo/structured-data";
 import { Link } from "@/i18n/navigation";
+import { localizedUrl } from "@/lib/locale-path";
 import { createPageMetadata } from "@/lib/metadata";
 import {
   heroProductPreferenceCookieKey,
   resolveHeroProductPreference,
 } from "@/lib/hero-product-preferences";
 import { homeLeftoverHeroProduct, readHomeLeftovers, type HomeLeftover } from "@/lib/home-leftover";
-import { agency, agents, heroProductSlugs, products, type ProductSlug } from "@/lib/site-data";
+import {
+  agency,
+  agents,
+  commercialProducts,
+  heroProductSlugs,
+  personalProducts,
+  products,
+  type ProductSlug,
+} from "@/lib/site-data";
 import { organizationSchema } from "@/lib/seo";
 
 type HomePageProps = {
@@ -89,6 +98,7 @@ export default async function Home({ params, searchParams }: HomePageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("products");
+  const tGrid = await getTranslations("home.productGrid");
   const tFaq = await getTranslations("homeFaqs");
   const tLeftover = await getTranslations("home.leftover");
 
@@ -107,32 +117,14 @@ export default async function Home({ params, searchParams }: HomePageProps) {
           cookieStore.get(heroProductPreferenceCookieKey)?.value,
         );
 
+  const coverageLines = [...personalProducts, ...commercialProducts];
   const insuranceAgencySchema = {
     ...organizationSchema,
-    contactPoint: {
-      "@type": "ContactPoint",
-      telephone: agency.phone,
-      contactType: "customer service",
-      areaServed: "Southern California",
-      availableLanguage: ["English", "Spanish"],
-    },
-    slogan: "Simple. Affordable. Tailored for You.",
-    knowsAbout: [
-      "Home insurance",
-      "Auto insurance",
-      "Business insurance",
-      "Commercial insurance",
-      "Life insurance",
-      "Wildfire home insurance",
-      "California FAIR Plan",
-      "Difference in Conditions insurance",
-      "Evidence of insurance",
-      "Certificate of insurance",
-    ],
+    knowsAbout: coverageLines.map(({ slug }) => t(`${slug}.name` as never)),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Insurance coverage lines",
-      itemListElement: products.slice(0, 10).map((product) => ({
+      name: tGrid("eyebrow"),
+      itemListElement: coverageLines.map((product) => ({
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
@@ -147,9 +139,8 @@ export default async function Home({ params, searchParams }: HomePageProps) {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: agency.fullName,
-    url: agency.domain,
-    description:
-      "Local insurance guidance, quote requests, agent pages, and proof-of-insurance support from a Corona, California agency serving Southern California clients.",
+    url: localizedUrl(locale),
+    description: tGrid("description"),
     inLanguage: locale === "es" ? "es" : "en",
   };
 
