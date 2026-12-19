@@ -1,13 +1,21 @@
 <!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><title>Allsberry Email Signature</title></head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Allsberry Email Signature</title>
+</head>
 <body style="margin:0;padding:0;">
 
 <!--
   ALLSBERRY INSURANCE AGENCY — Email Signature Template
   Compatible with: Google Workspace, AgencyZoom, Outlook, Apple Mail
 
-  TO CUSTOMIZE: Replace the placeholder values below:
+  TO CUSTOMIZE: Work on a copy. Replace AGENT_PHONE_HREF before AGENT_PHONE.
+  The unfilled template uses inert data-href and data-src attributes so a browser
+  cannot follow placeholders. Remove unconfirmed optional links, fill the values
+  below, then rename data-href to href and data-src to src in the finished copy:
   - AGENT_NAME        → Full name (e.g., Erin Allsberry)
   - AGENT_TITLE       → Title (e.g., Agency Owner & Principal Agent)
   - AGENT_EMAIL       → Email (e.g., office@allsberryagency.com)
@@ -42,7 +50,7 @@
         <tr>
           <!-- Photo -->
           <td style="vertical-align:top;padding-right:16px;">
-            <img src="AGENT_PHOTO_URL" alt="AGENT_NAME" width="80" height="80" style="border-radius:50%;display:block;border:2px solid #0066b3;" />
+            <img data-src="AGENT_PHOTO_URL" alt="" width="80" height="80" style="border-radius:50%;display:block;border:2px solid #0066b3;" />
           </td>
           <!-- Info -->
           <td style="vertical-align:top;">
@@ -85,14 +93,14 @@
         <tr>
           <td style="padding-bottom:3px;">
             <span style="color:#0066b3;font-weight:600;">P:</span>&nbsp;
-            <a href="tel:AGENT_PHONE_HREF" style="color:#1a202c;text-decoration:none;">AGENT_PHONE</a>
+            <a data-href="tel:AGENT_PHONE_HREF" style="color:#1a202c;text-decoration:none;">AGENT_PHONE</a>
             <!-- AGENT_PHONE_HREF is the tel: value (digits only, e.g., +19517395959). Use the main office number unless the agent has a confirmed direct line. -->
           </td>
         </tr>
         <tr>
           <td style="padding-bottom:3px;">
             <span style="color:#0066b3;font-weight:600;">E:</span>&nbsp;
-            <a href="mailto:AGENT_EMAIL" style="color:#0066b3;text-decoration:none;">AGENT_EMAIL</a>
+            <a data-href="mailto:AGENT_EMAIL" style="color:#0066b3;text-decoration:none;">AGENT_EMAIL</a>
           </td>
         </tr>
         <tr>
@@ -113,9 +121,9 @@
   <tr>
     <td style="padding-top:12px;">
       <!-- Optional book appointment CTA + review pill.
-           Delete the first <a href="AGENT_CALENDLY"> anchor (and its trailing &nbsp;&nbsp;)
+           Delete the first <a data-href="AGENT_CALENDLY"> anchor (and its trailing &nbsp;&nbsp;)
            if this agent does not own a personal booking link. Keep the review pill. -->
-      <a href="AGENT_CALENDLY" style="display:inline-block;background:#0066b3;color:#ffffff;font-size:12px;font-weight:600;padding:7px 16px;border-radius:4px;text-decoration:none;letter-spacing:0.3px;">Book an Appointment</a>&nbsp;&nbsp;<a href="https://allsberryagency.com/review" style="display:inline-block;background:#fef3c7;color:#92400e;font-size:11px;font-weight:700;padding:6px 14px;border-radius:999px;text-decoration:none;letter-spacing:0.3px;border:1px solid #fde68a;">&#9733; Share your experience</a>
+      <a data-href="AGENT_CALENDLY" style="display:inline-block;background:#0066b3;color:#ffffff;font-size:12px;font-weight:600;padding:7px 16px;border-radius:4px;text-decoration:none;letter-spacing:0.3px;">Book an Appointment</a>&nbsp;&nbsp;<a href="https://allsberryagency.com/review" style="display:inline-block;background:#fef3c7;color:#92400e;font-size:11px;font-weight:700;padding:6px 14px;border-radius:999px;text-decoration:none;letter-spacing:0.3px;border:1px solid #fde68a;">&#9733; Share your experience</a>
     </td>
   </tr>
   <tr>
@@ -132,7 +140,7 @@
           <!-- Optional personal LinkedIn cell. Delete this <td> entirely
                if the agent does not have a confirmed personal profile. -->
           <td style="padding-right:12px;">
-            <a href="AGENT_LINKEDIN" style="color:#0066b3;text-decoration:none;font-weight:600;">LinkedIn</a>
+            <a data-href="AGENT_LINKEDIN" style="color:#0066b3;text-decoration:none;font-weight:600;">LinkedIn</a>
           </td>
           <td>
             <a href="https://g.page/r/CbP-IAAlXWkLEAI/review" style="color:#0066b3;text-decoration:none;font-weight:600;">Google</a>
@@ -142,7 +150,7 @@
     </td>
   </tr>
   <tr>
-    <td style="padding-top:12px;font-size:10px;color:#9ca3af;line-height:1.3;">
+    <td style="padding-top:12px;font-size:10px;color:#4a5568;line-height:1.3;">
       CA License #0E91043 | Agency #6001414<br>
       This email and any attachments are confidential. If you are not the intended recipient, please notify the sender and delete this message.
     </td>
