@@ -246,7 +246,7 @@
     "serviceAreaBody": "Serving {area} by phone, email, and online",
     "hoursTitle": "Hours",
     "fastHelpHeading": "Need coverage help fast?",
-    "fastHelpBody": "The quote flow is the quickest way to tell us what you need. Pick a product and a licensed agent will follow up within one business day.",
+    "fastHelpBody": "The quote form is the quickest way to tell us what you need. Pick a product and a licensed agent will follow up within one business day.",
     "startYourQuote": "Start Your Quote",
     "requestProof": "Request Proof",
     "callCta": "Call {phone}",
@@ -254,7 +254,7 @@
     "officeAddress": "Office",
     "openMap": "Open in Google Maps",
     "feedbackHeading": "Private feedback",
-    "feedbackBody": "Email the office or call. This page does not publish a review.",
+    "feedbackBody": "Email or call the office and tell us how it went. This is not a public review.",
     "faqs": {
       "heading": "Contact questions we hear most often",
       "description": "Quick answers to the questions we hear most — so you can reach us the way that works best for you.",
@@ -262,7 +262,7 @@
       "ctaProof": "Request proof of insurance",
       "q1": {
         "question": "What is the fastest way to reach the Allsberry team?",
-        "answer": "Calling the office is the quickest path when something is time-sensitive. If it is not urgent, the quote or proof-of-insurance form usually gives the team the cleanest context to respond quickly."
+        "answer": "Calling the office is the quickest path when something is time-sensitive. If it is not urgent, the quote or proof-of-insurance form gives the team the details they need to respond quickly."
       },
       "q2": {
         "question": "How quickly will someone follow up after I reach out?",
@@ -270,7 +270,7 @@
       },
       "q3": {
         "question": "Can I use this contact page for quotes and proof requests too?",
-        "answer": "Yes. The contact page is a good starting point, but the quote flow and proof-of-insurance flow are faster when you already know what you need."
+        "answer": "Yes. This page is a good starting point, but the quote form and the proof-of-insurance form are faster when you already know what you need."
       }
     }
   },
@@ -285,12 +285,12 @@
     "next2": "An agent follows up within one business day.",
     "next3": "We help compare coverage options and answer questions clearly.",
     "preferredFollowUp": "Preferred follow-up: {name}",
-    "needProofIntro": "Need a certificate or proof of insurance instead of a quote? Use the dedicated",
-    "needProofLink": "proof request flow",
-    "unknownProductNotice": "We did not recognize that coverage type from the link. Choose from the list on this form — we will not invent a product from the URL.",
-    "knownCarrierNotice": "You opened this form from {carrier}. The request still goes to Allsberry; this form does not lock the quote to that carrier.",
-    "unknownCarrierNotice": "We do not list that carrier on this site. You can still request a quote from the form.",
-    "unknownAgentNotice": "We did not recognize that agent link. The office still receives this quote if you submit the form.",
+    "needProofIntro": "Need a certificate or proof of insurance instead of a quote? Use the",
+    "needProofLink": "proof-of-insurance form",
+    "unknownProductNotice": "We don't recognize the coverage type in that link. Please choose one on this form.",
+    "knownCarrierNotice": "You came from our {carrier} page. Your request goes to the Allsberry team and does not tie you to {carrier}.",
+    "unknownCarrierNotice": "That carrier isn't on our list, but you can still request a quote here.",
+    "unknownAgentNotice": "We don't recognize the agent in that link. Your quote request will go to the office.",
     "faqs": {
       "heading": "Quote questions we can answer before you even submit",
       "description": "The questions people ask most before starting a quote — answered up front, so you can begin with confidence.",
@@ -306,7 +306,7 @@
       },
       "q3": {
         "question": "Should I use this page if I only need proof or a certificate of insurance?",
-        "answer": "No. Use the dedicated proof-of-insurance request flow for COIs, escrow requests, and mortgagee updates so the team can route documentation faster."
+        "answer": "No. Use the proof-of-insurance form for COIs, escrow requests, and mortgagee updates so the team can route documentation faster."
       }
     }
   },
@@ -359,14 +359,14 @@
     "metaDescription": "Request evidence of insurance, a certificate of insurance, or a mortgagee update from Allsberry Insurance Agency across Southern California.",
     "eyebrow": "Proof of insurance",
     "heading": "Need evidence of coverage fast?",
-    "subheading": "Use this request flow for certificates of insurance, escrow or mortgage requests, and proof of coverage follow-up.",
+    "subheading": "Request a certificate of insurance, escrow or mortgage paperwork, or other proof of coverage.",
     "helpsUsMoveFaster": "What helps us move faster",
     "helpBullet1": "Tell us who needs the proof.",
     "helpBullet2": "Add a due date if escrow or underwriting is waiting on it.",
     "helpBullet3": "Include any loan, property, or certificate notes you already have.",
     "preferredFollowUp": "Preferred follow-up: {name}",
-    "unknownAgentNotice": "That agent link is not on this site. The request still goes to the office — we will not invent a name or coverage type.",
-    "callInstead": "Need to call instead? {phone}",
+    "unknownAgentNotice": "We don't recognize the agent in that link. Your request will go to the office.",
+    "callInstead": "Need to call instead?",
     "faqs": {
       "heading": "Documentation questions we can answer right here",
       "description": "Answers to the documentation questions we hear most — so you can get what you need without the back-and-forth.",
@@ -383,7 +383,7 @@
       },
       "q3": {
         "question": "What helps the team turn around my request faster?",
-        "answer": "Include who needs the document, any due date, and any mortgagee, escrow, property, or certificate notes you already have so the request can be routed cleanly."
+        "answer": "Include who needs the document, any due date, and any mortgagee, escrow, property, or certificate notes you already have."
       }
     }
   },

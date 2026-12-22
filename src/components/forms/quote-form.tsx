@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { LoaderCircle } from "lucide-react";
+import { Check, LoaderCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useId, useMemo, useState } from "react";
 import { type DefaultValues, useForm, useWatch } from "react-hook-form";
@@ -234,8 +234,8 @@ export function QuoteForm({
   };
 
   return (
-    <div className="rounded-[2rem] border border-gray-100 bg-white p-6 shadow-[0_28px_70px_-50px_rgba(0,32,92,0.5)] sm:p-8">
-      <form className="grid gap-6" onSubmit={onSubmit} noValidate>
+    <div className="rounded-[2rem] border border-gray-100 bg-white p-5 shadow-[0_28px_70px_-50px_rgba(0,32,92,0.5)] sm:p-8">
+      <form className="grid grid-cols-1 gap-6" onSubmit={onSubmit} noValidate>
         {leftoverZip.kind === "invalid" ? (
           <p className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-3 text-sm text-amber-800">
             {t("leftoverZip")}
@@ -247,10 +247,10 @@ export function QuoteForm({
           }
           className="min-w-0"
         >
-          <legend className="text-sm font-semibold uppercase tracking-[0.22em] text-gray-600">
+          <legend className="font-display text-lg font-bold text-gray-900">
             {t("insuranceKindLegend")} <span aria-hidden="true">*</span>
           </legend>
-          <div className="mt-3 grid gap-3 sm:grid-cols-3">
+          <div className="mt-3 grid gap-2 sm:grid-cols-3 sm:gap-3">
             {quoteInsuranceTypeOptions.map((option) => {
               const selected = selectedInsuranceType === option.value;
 
@@ -258,7 +258,7 @@ export function QuoteForm({
                 <label
                   key={option.value}
                   className={cn(
-                    "flex min-h-24 cursor-pointer flex-col justify-center rounded-2xl border px-4 py-3 transition focus-within:outline-none focus-within:ring-2 focus-within:ring-blue focus-within:ring-offset-2",
+                    "flex cursor-pointer flex-col justify-center rounded-2xl border px-4 py-3 transition focus-within:outline-none focus-within:ring-2 focus-within:ring-blue focus-within:ring-offset-2",
                     selected
                       ? "border-blue bg-blue-light text-gray-900"
                       : "border-gray-200 text-gray-600 hover:border-blue/45 hover:text-gray-900",
@@ -298,10 +298,10 @@ export function QuoteForm({
           aria-describedby={errors.products ? `${formId}-products-error` : undefined}
           className="min-w-0"
         >
-          <legend className="text-sm font-semibold uppercase tracking-[0.22em] text-gray-600">
+          <legend className="font-display text-lg font-bold text-gray-900">
             {t("coverageNeedsLegend")} <span aria-hidden="true">*</span>
           </legend>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-3 grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-3">
             {availableProductOptions.map((productSlug) => {
               const product = products.find((item) => item.slug === productSlug);
               const selected = selectedProducts?.includes(productSlug);
@@ -318,13 +318,16 @@ export function QuoteForm({
                   aria-checked={Boolean(selected)}
                   onClick={() => toggleProduct(productSlug)}
                     className={cn(
-                      "rounded-2xl border px-4 py-3 text-left text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2",
+                      "flex min-h-12 items-center justify-between gap-2 rounded-2xl border px-4 py-3 text-left text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2",
                       selected
                         ? "border-blue bg-blue-light text-gray-900"
                         : "border-gray-200 text-gray-600 hover:border-blue/45 hover:text-gray-900",
                     )}
                   >
                   {tProducts(`${product.slug}.shortName` as never)}
+                  {selected ? (
+                    <Check className="h-4 w-4 shrink-0 text-blue" aria-hidden="true" />
+                  ) : null}
                 </button>
               );
             })}
@@ -362,7 +365,7 @@ export function QuoteForm({
           </Field>
         ) : null}
 
-        <div className="grid gap-6 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           <Field
             label={t("firstName")}
             error={fieldError(errors.firstName?.message)}
@@ -561,7 +564,7 @@ export function QuoteForm({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-red px-7 text-base font-bold text-white transition hover:bg-red-hover disabled:cursor-not-allowed disabled:opacity-70"
+            className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-full bg-red px-7 text-base font-bold text-white transition hover:bg-red-hover sm:w-auto disabled:cursor-not-allowed disabled:opacity-70"
           >
             {isSubmitting ? <LoaderCircle className="h-5 w-5 animate-spin" /> : null}
             {t("quoteSubmit")}
@@ -608,7 +611,7 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <div className="grid gap-2 text-sm font-semibold text-gray-900">
+    <div className="grid min-w-0 grid-cols-1 gap-2 text-sm font-semibold text-gray-900">
       <label htmlFor={inputId}>
         {label}
         {required ? <span aria-hidden="true"> *</span> : null}
@@ -624,4 +627,4 @@ function Field({
 }
 
 const inputClassName =
-  "h-13 rounded-2xl border border-gray-200 bg-white px-4 text-base font-medium text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue focus:ring-4 focus:ring-blue/10";
+  "h-13 w-full min-w-0 rounded-2xl border border-gray-200 bg-white px-4 text-base font-medium text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue focus:ring-4 focus:ring-blue/10";

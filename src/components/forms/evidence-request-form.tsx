@@ -133,8 +133,8 @@ export function EvidenceRequestForm({
   });
 
   return (
-    <div className="rounded-[2rem] border border-gray-100 bg-white p-6 shadow-[0_28px_70px_-50px_rgba(0,32,92,0.5)] sm:p-8">
-      <form className="grid gap-6" onSubmit={onSubmit} noValidate>
+    <div className="min-w-0 rounded-[2rem] border border-gray-100 bg-white p-5 shadow-[0_28px_70px_-50px_rgba(0,32,92,0.5)] sm:p-8">
+      <form className="grid grid-cols-1 gap-6" onSubmit={onSubmit} noValidate>
         {leftoverAudience.kind === "known" ? (
           <div className="rounded-2xl border border-blue/12 bg-blue-light px-4 py-3 text-sm font-semibold text-gray-900">
             {t("audienceContext", { audience: leftoverAudience.audience })}
@@ -146,7 +146,7 @@ export function EvidenceRequestForm({
           </p>
         ) : null}
 
-        <div className="grid gap-6 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           <Field
             label={t("fullName")}
             error={fieldError(errors.name?.message)}
@@ -249,7 +249,7 @@ export function EvidenceRequestForm({
           </Field>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-[1.4fr_0.6fr]">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-[1.4fr_0.6fr]">
           <Field
             label={t("requestedFor")}
             error={fieldError(errors.requestedFor?.message)}
@@ -317,7 +317,7 @@ export function EvidenceRequestForm({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-red px-7 text-base font-bold text-white transition hover:bg-red-hover disabled:cursor-not-allowed disabled:opacity-70"
+            className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-full bg-red px-7 text-base font-bold text-white transition hover:bg-red-hover sm:w-auto disabled:cursor-not-allowed disabled:opacity-70"
           >
             {isSubmitting ? <LoaderCircle className="h-5 w-5 animate-spin" /> : null}
             {t("sendRequest")}
@@ -362,7 +362,7 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <div className="grid gap-2 text-sm font-semibold text-gray-900">
+    <div className="grid min-w-0 grid-cols-1 gap-2 text-sm font-semibold text-gray-900">
       <label htmlFor={inputId}>{label}</label>
       {children}
       {error ? (
@@ -375,4 +375,4 @@ function Field({
 }
 
 const inputClassName =
-  "h-13 rounded-2xl border border-gray-200 bg-white px-4 text-base font-medium text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue focus:ring-4 focus:ring-blue/10";
+  "h-13 w-full min-w-0 rounded-2xl border border-gray-200 bg-white px-4 text-base font-medium text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue focus:ring-4 focus:ring-blue/10";

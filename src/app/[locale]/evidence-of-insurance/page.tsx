@@ -94,7 +94,7 @@ export default async function EvidenceOfInsurancePage({ params, searchParams }: 
     <div className="pt-32" style={{ backgroundImage: "var(--hero-bg)" }}>
       <StructuredData data={[breadcrumbSchema, serviceSchema, faqSchema]} />
       <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
           <div className="lg:sticky lg:top-28">
             <SectionHeading
               eyebrow={t("eyebrow")}
@@ -121,8 +121,14 @@ export default async function EvidenceOfInsurancePage({ params, searchParams }: 
                   {t("unknownAgentNotice")}
                 </LeftoverNotice>
               ) : null}
-              <p className="mt-5 text-sm font-semibold text-gray-900">
-                {t("callInstead", { phone: agency.phone })}
+              <p className="mt-3 text-sm font-semibold text-gray-900">
+                {t("callInstead")}{" "}
+                <a
+                  href={agency.phoneHref}
+                  className="inline-flex min-h-11 items-center text-blue underline underline-offset-4 hover:text-gray-900"
+                >
+                  {agency.phone}
+                </a>
               </p>
             </div>
           </div>

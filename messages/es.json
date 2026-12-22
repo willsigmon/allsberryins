@@ -246,7 +246,7 @@
     "serviceAreaBody": "Sirviendo a {area} por teléfono, correo y en línea",
     "hoursTitle": "Horario",
     "fastHelpHeading": "¿Necesita ayuda con cobertura rápido?",
-    "fastHelpBody": "La ruta de cotización es la más rápida para decirnos qué necesita. Elija un producto y un agente licenciado le responderá en un día hábil.",
+    "fastHelpBody": "El formulario de cotización es la forma más rápida de decirnos qué necesita. Elija un producto y un agente con licencia le responderá en un día hábil.",
     "startYourQuote": "Comenzar Cotización",
     "requestProof": "Solicitar Comprobante",
     "callCta": "Llamar al {phone}",
@@ -254,7 +254,7 @@
     "officeAddress": "Oficina",
     "openMap": "Abrir en Google Maps",
     "feedbackHeading": "Comentario privado",
-    "feedbackBody": "Escriba a la oficina o llame. Esta página no publica reseñas.",
+    "feedbackBody": "Escriba o llame a la oficina y cuéntenos cómo le fue. Esto no es una reseña pública.",
     "faqs": {
       "heading": "Preguntas de contacto que nos hacen más seguido",
       "description": "Respuestas rápidas a las preguntas que más escuchamos — para que nos contacte de la forma que mejor le funcione.",
@@ -262,7 +262,7 @@
       "ctaProof": "Solicitar comprobante de seguro",
       "q1": {
         "question": "¿Cuál es la forma más rápida de contactar al equipo de Allsberry?",
-        "answer": "Llamar a la oficina es lo más rápido cuando algo es urgente. Si no lo es, los formularios de cotización o comprobante le dan al equipo el contexto más limpio para responder rápido."
+        "answer": "Llamar a la oficina es lo más rápido cuando algo es urgente. Si no lo es, los formularios de cotización o comprobante le dan al equipo los datos que necesita para responder rápido."
       },
       "q2": {
         "question": "¿Qué tan rápido me responderán después de contactarlos?",
@@ -270,7 +270,7 @@
       },
       "q3": {
         "question": "¿Puedo usar esta página de contacto también para cotizaciones y comprobantes?",
-        "answer": "Sí. La página de contacto es un buen punto de partida, pero la ruta de cotización y la de comprobante son más rápidas cuando ya sabe qué necesita."
+        "answer": "Sí. Esta página es un buen punto de partida, pero los formularios de cotización y de comprobante son más rápidos cuando ya sabe qué necesita."
       }
     }
   },
@@ -285,12 +285,12 @@
     "next2": "Un agente le contacta en un día hábil.",
     "next3": "Le ayudamos a comparar opciones de cobertura y respondemos sus preguntas con claridad.",
     "preferredFollowUp": "Seguimiento preferido: {name}",
-    "needProofIntro": "¿Necesita un certificado o comprobante de seguro en vez de una cotización? Use la ruta específica para",
-    "needProofLink": "solicitar comprobante",
-    "unknownProductNotice": "No reconocimos ese tipo de cobertura en el enlace. Elija de la lista de este formulario — no inventamos un producto a partir de la URL.",
-    "knownCarrierNotice": "Abrió este formulario desde {carrier}. La solicitud sigue llegando a Allsberry; este formulario no fija la cotización a esa aseguradora.",
-    "unknownCarrierNotice": "No listamos esa aseguradora en este sitio. Aun así puede solicitar una cotización en el formulario.",
-    "unknownAgentNotice": "No reconocimos el enlace de ese agente. Si envía el formulario, la oficina igual recibe la cotización.",
+    "needProofIntro": "¿Necesita un certificado o comprobante de seguro en vez de una cotización? Use el",
+    "needProofLink": "formulario de comprobante de seguro",
+    "unknownProductNotice": "No reconocemos el tipo de cobertura de ese enlace. Elija uno en este formulario.",
+    "knownCarrierNotice": "Viene de nuestra página de {carrier}. Su solicitud llega al equipo de Allsberry y no lo compromete con {carrier}.",
+    "unknownCarrierNotice": "Esa aseguradora no está en nuestra lista, pero aun así puede solicitar una cotización aquí.",
+    "unknownAgentNotice": "No reconocemos al agente de ese enlace. Su solicitud de cotización llegará a la oficina.",
     "faqs": {
       "heading": "Preguntas de cotización que respondemos antes de que envíe el formulario",
       "description": "Las preguntas que la gente hace antes de comenzar una cotización — respondidas desde el inicio, para que empiece con confianza.",
@@ -306,7 +306,7 @@
       },
       "q3": {
         "question": "¿Debo usar esta página si solo necesito comprobante o certificado de seguro?",
-        "answer": "No. Use la ruta específica de comprobante de seguro para COIs, solicitudes de escrow y actualizaciones al acreedor hipotecario para que el equipo tramite la documentación más rápido."
+        "answer": "No. Use el formulario de comprobante de seguro para COIs, solicitudes de escrow y actualizaciones al acreedor hipotecario para que el equipo tramite la documentación más rápido."
       }
     }
   },
@@ -359,14 +359,14 @@
     "metaDescription": "Solicite evidence of insurance, certificado de seguro o actualización al acreedor hipotecario con Allsberry Insurance Agency en todo el Sur de California.",
     "eyebrow": "Comprobante de seguro",
     "heading": "¿Necesita comprobante de cobertura rápido?",
-    "subheading": "Use esta ruta para certificados de seguro, solicitudes de escrow o hipoteca y seguimiento de comprobante de cobertura.",
+    "subheading": "Solicite un certificado de seguro, documentos para escrow o hipoteca, u otro comprobante de cobertura.",
     "helpsUsMoveFaster": "Lo que nos ayuda a movernos más rápido",
     "helpBullet1": "Díganos quién necesita el comprobante.",
     "helpBullet2": "Agregue una fecha límite si escrow o aseguramiento lo esperan.",
     "helpBullet3": "Incluya cualquier nota de préstamo, propiedad o certificado que ya tenga.",
     "preferredFollowUp": "Seguimiento preferido: {name}",
-    "unknownAgentNotice": "Ese enlace de agente no está en este sitio. La solicitud sigue llegando a la oficina — no inventamos un nombre ni un tipo de cobertura.",
-    "callInstead": "¿Prefiere llamar? {phone}",
+    "unknownAgentNotice": "No reconocemos al agente de ese enlace. Su solicitud llegará a la oficina.",
+    "callInstead": "¿Prefiere llamar?",
     "faqs": {
       "heading": "Preguntas sobre documentación que respondemos aquí mismo",
       "description": "Respuestas a las preguntas de documentación que más escuchamos — para que obtenga lo que necesita sin tanto ir y venir.",
@@ -383,7 +383,7 @@
       },
       "q3": {
         "question": "¿Qué ayuda a que el equipo atienda mi solicitud más rápido?",
-        "answer": "Incluya quién necesita el documento, cualquier fecha límite y cualquier nota de hipoteca, escrow, propiedad o certificado que ya tenga para que la solicitud se canalice de forma limpia."
+        "answer": "Incluya quién necesita el documento, cualquier fecha límite y cualquier nota de hipoteca, escrow, propiedad o certificado que ya tenga."
       }
     }
   },
