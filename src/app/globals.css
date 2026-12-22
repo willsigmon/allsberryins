@@ -67,6 +67,7 @@
 }
 
 :root[data-theme="dark"] {
+  --navy-ink: var(--gray-900);
   --blue: oklch(80% 0.1 238);
   --blue-light: oklch(29% 0.055 250);
   --white: oklch(20% 0.032 256);
@@ -106,6 +107,8 @@
 }
 
 @theme inline {
+  /* Navy surfaces stay navy in dark mode; navy text on light cards has to adapt. */
+  --text-color-navy: var(--navy-ink, var(--navy));
   --color-navy: var(--navy);
   --color-blue: var(--blue);
   --color-blue-light: var(--blue-light);
