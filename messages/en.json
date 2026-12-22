@@ -623,7 +623,7 @@
     "startQuote": "Start a quote",
     "reviewCount": "Since 1994",
     "ratingAria": "Serving Southern California since 1994",
-    "sinceFounded": "Serving Southern California since {year}",
+    "sinceFounded": "Our agency has served Southern California since {year}",
     "zipLabel": "ZIP code (optional)",
     "zipLeftover": "Enter a 5-digit U.S. ZIP code, or leave it blank.",
     "erinTitle": "Owner & Principal Agent",
