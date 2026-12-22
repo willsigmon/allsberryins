@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowRight, Mail, Phone, QrCode, ShieldCheck } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
@@ -121,10 +121,6 @@ export default async function AgentPage({ params, searchParams }: AgentPageProps
       label: t("office"),
       value: t("officeValue", { area: agency.serviceArea }),
     },
-    {
-      label: t("mobileFirst"),
-      value: t("mobileFirstValue"),
-    },
   ];
   const phoneHref = agent.phoneHref ?? agency.phoneHref;
   const relatedSeoPages = getSeoPagesForAgent(agent.slug).slice(0, 3);
@@ -133,10 +129,10 @@ export default async function AgentPage({ params, searchParams }: AgentPageProps
     <div className="pt-32 pb-20" style={{ backgroundImage: "var(--hero-bg)" }}>
       <StructuredData data={[breadcrumbSchema, profilePageSchema]} />
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-[2rem] border border-blue/12 bg-white p-4 shadow-[0_24px_64px_-46px_rgba(0,32,92,0.55)]">
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,1.08fr)_minmax(320px,0.92fr)]">
+        <div className="rounded-[2rem] border border-blue/12 bg-white p-2 sm:p-4 shadow-[0_24px_64px_-46px_rgba(0,32,92,0.55)]">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.08fr)_minmax(320px,0.92fr)]">
             <article
-              className="rounded-[1.75rem] border border-gray-100 p-6 shadow-[0_24px_60px_-52px_rgba(0,32,92,0.38)] lg:p-8"
+              className="rounded-[1.75rem] border border-gray-100 p-5 shadow-[0_24px_60px_-52px_rgba(0,32,92,0.38)] sm:p-6 lg:p-8"
               style={{ backgroundImage: "var(--panel-gradient)" }}
             >
               <Link
@@ -145,10 +141,6 @@ export default async function AgentPage({ params, searchParams }: AgentPageProps
               >
                 ← {tAgents("backToTeam")}
               </Link>
-              <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-blue/10 bg-white px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-blue shadow-sm">
-                <ShieldCheck className="h-3.5 w-3.5" />
-                {t("directAgentPage")}
-              </div>
 
               <div className="mt-6 grid gap-6 sm:grid-cols-[7rem_minmax(0,1fr)] sm:items-start">
                 {agent.photo ? (
@@ -174,16 +166,6 @@ export default async function AgentPage({ params, searchParams }: AgentPageProps
                   <p className="mt-2 text-sm font-semibold uppercase tracking-[0.2em] text-gray-600">
                     {agent.title}
                   </p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {agent.specialties.map((specialty) => (
-                      <span
-                        key={specialty}
-                        className="rounded-full bg-blue-light px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-blue"
-                      >
-                        {specialty}
-                      </span>
-                    ))}
-                  </div>
                 </div>
               </div>
 
@@ -192,21 +174,21 @@ export default async function AgentPage({ params, searchParams }: AgentPageProps
                 <p className="mt-4 text-sm font-semibold text-blue">{agent.license}</p>
               ) : null}
 
-              <div className="mt-6 grid gap-3 sm:grid-cols-3">
+              <div className="mt-6 flex flex-wrap gap-3">
                 <a
                   href={phoneHref}
-                  className="inline-flex min-h-11 items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-900 transition hover:border-blue hover:text-blue"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-gray-200 bg-white px-4 text-sm font-bold text-gray-900 transition hover:border-blue hover:text-blue"
                   aria-label={tAgents("callAgent", { name: agent.firstName })}
                 >
-                  <Phone className="h-5 w-5 shrink-0 text-blue" />
+                  <Phone className="h-4 w-4 shrink-0 text-blue" aria-hidden="true" />
                   {agent.phone}
                 </a>
                 <a
                   href={`mailto:${agent.email}`}
-                  className="inline-flex min-h-11 items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-900 transition hover:border-blue hover:text-blue"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-gray-200 bg-white px-4 text-sm font-bold text-gray-900 transition hover:border-blue hover:text-blue"
                   aria-label={tAgents("emailAgent", { name: agent.firstName })}
                 >
-                  <Mail className="h-5 w-5 shrink-0 text-blue" />
+                  <Mail className="h-4 w-4 shrink-0 text-blue" aria-hidden="true" />
                   {t("emailFirstName", { firstName: agent.firstName })}
                 </a>
                 <SaveContactButton
@@ -216,102 +198,76 @@ export default async function AgentPage({ params, searchParams }: AgentPageProps
                   title={agent.title}
                   address={agency.fullAddress}
                   variant="light"
-                  className="rounded-2xl border-gray-200 bg-white px-4 py-3 text-sm"
+                  className="border-gray-200 bg-white"
                 />
               </div>
 
-              <dl className="mt-6 rounded-[1.4rem] border border-gray-100 bg-white/80 p-4">
-                <div className="grid gap-4 sm:grid-cols-3">
-                  {agentHighlights.map((highlight) => (
-                    <div key={highlight.label} className="min-w-0">
-                      <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gray-600">
-                        {highlight.label}
-                      </dt>
-                      <dd className="mt-1 text-sm font-semibold leading-6 text-gray-900">
-                        {highlight.value}
-                      </dd>
-                    </div>
-                  ))}
-                </div>
+              <dl className="mt-6 grid gap-4 rounded-[1.4rem] border border-gray-200 bg-white p-4 sm:grid-cols-2">
+                {agentHighlights.map((highlight) => (
+                  <div key={highlight.label} className="min-w-0">
+                    <dt className="text-sm text-gray-600">{highlight.label}</dt>
+                    <dd className="mt-0.5 text-base font-semibold leading-6 text-gray-900">
+                      {highlight.value}
+                    </dd>
+                  </div>
+                ))}
               </dl>
             </article>
 
             <aside className="grid content-start gap-5">
-              <article className="rounded-[1.75rem] border border-gray-100 bg-white p-6 shadow-[0_24px_60px_-52px_rgba(0,32,92,0.4)]">
-                <div className="grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue">
-                      {t("directLink")}
-                    </p>
-                    <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight text-gray-900">
-                      {qrDestination.isMainLandingPage
-                        ? t("scanToVisitMain")
-                        : t("scanToVisitAgent", { firstName: agent.firstName })}
-                    </h2>
-                    <p className="mt-3 text-sm leading-7 text-gray-600">
-                      {qrDestination.isMainLandingPage
-                        ? t("scanBodyMain")
-                        : t("scanBodyAgent")}
-                    </p>
-                  </div>
-                  <div className="mx-auto rounded-[1.35rem] border border-gray-100 bg-gray-50 p-3 sm:mx-0">
-                    <QRCodeSVG
-                      value={qrDestination.absoluteUrl}
-                      size={150}
-                      fgColor="#00205C"
-                      bgColor="#ffffff"
-                      includeMargin
-                    />
-                  </div>
-                </div>
-                <div className="mt-5 flex flex-wrap items-center gap-3">
-                  <Link
-                    href={buildTrackedHref("/quote", {
-                      agent: agent.slug,
-                      entry: "agent-page-quote",
-                      product: agent.slug === primaryProducerSlug ? "business" : "home",
-                    })}
-                    className="inline-flex items-center gap-2 rounded-full bg-navy px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-blue"
-                  >
-                    {t("startWith", { firstName: agent.firstName })}
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                  <p className="inline-flex items-center gap-2 text-sm font-medium text-gray-600">
-                    <QrCode className="h-4 w-4 text-blue" />
-                    {qrDestination.entryLabel}
-                  </p>
-                </div>
-              </article>
-
               <article
-                className="rounded-[1.75rem] border border-gray-100 p-6 shadow-[0_24px_60px_-52px_rgba(0,32,92,0.4)]"
+                className="rounded-[1.75rem] border border-gray-100 p-5 shadow-[0_24px_60px_-52px_rgba(0,32,92,0.4)] sm:p-6"
                 style={{ backgroundImage: "var(--surface-gradient)" }}
               >
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue">
-                  {t("workingWith", { firstName: agent.firstName })}
-                </p>
-                <h2 className="mt-3 font-display text-3xl font-extrabold text-gray-900">
-                  {t("whatToExpect")}
+                <h2 className="font-display text-2xl font-extrabold text-gray-900">
+                  {t("whatToExpect", { firstName: agent.firstName })}
                 </h2>
-                <div className="mt-5 divide-y divide-[#c8d1dc] rounded-[1.25rem] border border-[#d7dee8] bg-white/85 px-4">
-                  <p className="py-4 text-sm leading-7 text-[#26394f]">
-                    {t("expectStep1", { firstName: agent.firstName })}
-                  </p>
-                  <p className="py-4 text-sm leading-7 text-[#26394f]">
-                    {t("expectStep2", { firstName: agent.firstName })}
-                  </p>
-                  <p className="py-4 text-sm leading-7 text-[#26394f]">
-                    {t("expectStep3", { firstName: agent.firstName })}
-                  </p>
+                <ol className="mt-4 divide-y divide-gray-200 border-y border-gray-200">
+                  {(["expectStep1", "expectStep2", "expectStep3"] as const).map((step, index) => (
+                    <li key={step} className="flex gap-4 py-4 text-base leading-7 text-gray-600">
+                      <span className="font-display font-extrabold text-blue" aria-hidden="true">
+                        {index + 1}
+                      </span>
+                      {t(step, { firstName: agent.firstName })}
+                    </li>
+                  ))}
+                </ol>
+                <Link
+                  href={buildTrackedHref("/quote", {
+                    agent: agent.slug,
+                    entry: "agent-page-quote",
+                    product: agent.slug === primaryProducerSlug ? "business" : "home",
+                  })}
+                  className="mt-5 inline-flex min-h-12 items-center rounded-full bg-navy px-6 text-base font-bold text-white transition-colors hover:bg-blue"
+                >
+                  {t("startWith", { firstName: agent.firstName })}
+                </Link>
+              </article>
+
+              <article className="flex items-center gap-4 rounded-[1.75rem] border border-gray-100 bg-white p-5 shadow-[0_24px_60px_-52px_rgba(0,32,92,0.4)]">
+                <div className="shrink-0 overflow-hidden rounded-xl border border-gray-200">
+                  <QRCodeSVG
+                    value={qrDestination.absoluteUrl}
+                    size={112}
+                    fgColor="#00205C"
+                    bgColor="#ffffff"
+                    includeMargin
+                    aria-hidden="true"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <h2 className="font-display text-lg font-bold leading-snug text-gray-900">
+                    {t("shareHeading")}
+                  </h2>
+                  <p className="mt-1 text-sm leading-6 text-gray-600">{t("shareBody")}</p>
                 </div>
               </article>
             </aside>
           </div>
         </div>
 
-        <div className="mt-8 rounded-[2.4rem] border border-gray-100 bg-white p-8 shadow-[0_30px_70px_-52px_rgba(0,32,92,0.45)]">
-          <p className="text-sm font-semibold uppercase tracking-[0.24em] text-blue">{t("leadForm")}</p>
-          <h2 className="mt-3 font-display text-3xl font-extrabold text-gray-900">
+        <div className="mt-8 rounded-[2rem] border border-gray-100 bg-white p-5 sm:p-8 shadow-[0_30px_70px_-52px_rgba(0,32,92,0.45)]">
+          <h2 className="font-display text-3xl font-extrabold text-gray-900">
             {t("getStartedWith", { firstName: agent.firstName })}
           </h2>
           <p className="mt-4 max-w-3xl text-base leading-8 text-gray-600">
@@ -327,15 +283,12 @@ export default async function AgentPage({ params, searchParams }: AgentPageProps
         </div>
 
         {relatedSeoPages.length ? (
-          <div className="mt-8 rounded-[2.4rem] border border-gray-100 bg-white p-8 shadow-[0_30px_70px_-52px_rgba(0,32,92,0.45)]">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-blue">
-              {t("relatedGuides")}
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold text-gray-900">
+          <div className="mt-8 rounded-[2rem] border border-gray-100 bg-white p-5 sm:p-8 shadow-[0_30px_70px_-52px_rgba(0,32,92,0.45)]">
+            <h2 className="font-display text-3xl font-extrabold text-gray-900">
               {t("relatedGuidesHeading", { firstName: agent.firstName })}
             </h2>
             <p className="mt-4 max-w-3xl text-base leading-8 text-gray-600">
-              {t("relatedGuidesBody")}
+              {t("relatedGuidesBody", { firstName: agent.firstName })}
             </p>
             <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {relatedSeoPages.map((relatedSeoPage) => (

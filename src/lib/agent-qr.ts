@@ -4,7 +4,6 @@ import { absoluteUrl } from "@/lib/utils";
 
 export type AgentQrDestination = {
   absoluteUrl: string;
-  entryLabel: string;
   href: string;
   isMainLandingPage: boolean;
 };
@@ -22,7 +21,6 @@ export function getAgentQrDestination(agentSlug: AgentSlug): AgentQrDestination 
 
   return {
     absoluteUrl: absoluteUrl(href),
-    entryLabel: isMainLandingPage ? "Main landing QR" : "Tracked profile QR",
     href,
     isMainLandingPage,
   };
