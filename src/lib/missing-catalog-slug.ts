@@ -54,19 +54,19 @@ export function describeMissingCatalogKind(kind: MissingCatalogKind | null): str
 
 const missingCatalogCopy = {
   agent: {
-    title: "This agent page is not listed",
+    title: "We couldn't find that agent",
     description:
-      "That address is not a current Allsberry agent page. We only list people from the team on this site.",
+      "The link may be old. Meet the current Allsberry team instead.",
   },
   carrier: {
-    title: "This carrier page is not listed",
+    title: "We couldn't find that carrier",
     description:
-      "That address is not a listed carrier partner page. We only list partners from the carriers page.",
+      "It isn't on our carrier list. See the carriers we work with instead.",
   },
   article: {
-    title: "This article is not published",
+    title: "We couldn't find that article",
     description:
-      "That address is not a published article. We do not invent posts for old links.",
+      "The link may be old. See the articles we have published instead.",
   },
 } as const satisfies Record<MissingCatalogKind, { title: string; description: string }>;
 
@@ -105,9 +105,9 @@ export function missingCatalogOgCopy(kind: Extract<MissingCatalogKind, "carrier"
     case "carrier":
       return {
         eyebrow: "Not listed",
-        heading: "This carrier page is not listed",
-        body: "We only show partners from the carriers page. This old link is not an appointment.",
-        cta: "See listed carriers",
+        heading: "We couldn't find that carrier",
+        body: "It isn't on our list. The carriers page shows everyone we work with.",
+        cta: "See our carriers",
       };
     default: {
       const exhaustive: never = kind;

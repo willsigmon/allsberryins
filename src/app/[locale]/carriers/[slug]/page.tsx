@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Params) {
   }
   return createPageMetadata({
     title: `${carrier.name} Insurance in Corona & Southern California`,
-    description: `Get ${carrier.name} home, auto, business, or life insurance through Allsberry Insurance Agency — an independent Corona, CA agency comparing ${carrier.name} with the other carriers listed on this site.`,
+    description: `Get ${carrier.name} home, auto, business, or life insurance through Allsberry Insurance Agency — an independent Corona, CA agency comparing ${carrier.name} with the other carriers we work with.`,
     path: `/carriers/${slug}`,
     keywords: [
       `${carrier.name} insurance agent near me`,

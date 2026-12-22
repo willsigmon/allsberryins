@@ -125,7 +125,7 @@ export default async function CarrierOgImage({
           >
             {leftoverOg
               ? leftoverOg.body
-              : `Independent access to ${carrierName} — compared with the other carriers listed on this site for Corona, Riverside, and Southern California clients.`}
+              : `Independent access to ${carrierName} — compared with the other carriers we work with for Corona, Riverside, and Southern California clients.`}
           </div>
         </div>
 

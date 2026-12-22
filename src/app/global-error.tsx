@@ -21,8 +21,8 @@ export default function GlobalError({ reset }: GlobalErrorProps) {
             This page did not load.
           </h1>
           <p className="mt-4 text-base leading-7 text-gray-600">
-            We do not invent a ticket number. Try again, go home, or call or email
-            the office.
+            Sorry about that. Try again, go to the homepage, or call or email the
+            office.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <button

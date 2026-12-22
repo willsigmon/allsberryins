@@ -27,12 +27,12 @@ describe("forms i18n leftovers", () => {
     assert.deepEqual(flattenKeys(en.forms).sort(), flattenKeys(es.forms).sort());
   });
 
-  it("does not invent a leftover ZIP or recipient in English copy", () => {
+  it("asks for a leftover ZIP or recipient in English copy instead of guessing one", () => {
     const leftoverZip = en.forms.leftoverZip;
     const leftoverAudience = en.forms.leftoverAudience;
     assert.equal(typeof leftoverZip, "string");
     assert.equal(typeof leftoverAudience, "string");
-    assert.match(String(leftoverZip), /do not invent a ZIP/i);
-    assert.match(String(leftoverAudience), /do not invent a recipient/i);
+    assert.match(String(leftoverZip), /type yours in the form/i);
+    assert.match(String(leftoverAudience), /tell us who needs the proof/i);
   });
 });

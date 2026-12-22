@@ -53,7 +53,7 @@ export default function NotFound() {
         </h1>
         <p className="mt-4 text-lg leading-8 text-gray-600">
           {leftoverCopy?.body ?? t("subheading")}{" "}
-          <a href={agency.phoneHref} className="font-semibold text-blue">
+          <a href={agency.phoneHref} className="whitespace-nowrap font-semibold text-blue">
             {agency.phone}
           </a>
           .

@@ -26,7 +26,7 @@
     "continue": "Continue"
   },
   "common": {
-    "phone": "Phone",
+  "phone": "Phone",
     "phoneLabel": "{phone}",
     "email": "Email",
     "emailUs": "Email us",
@@ -312,7 +312,7 @@
   },
   "carriersPage": {
     "metaTitle": "Our Insurance Carriers",
-    "metaDescription": "Allsberry Insurance Agency shops Farmers, Travelers, The Hartford, Progressive, Liberty Mutual, Chubb, and the other carriers listed on this site.",
+    "metaDescription": "Allsberry Insurance Agency shops Farmers, Travelers, The Hartford, Progressive, Liberty Mutual, Chubb, and other carriers.",
     "eyebrow": "Carriers",
     "heading": "Carriers we work with",
     "subheading": "We shop the market so you don't have to. Below are some of the carriers we partner with to match you to the right coverage.",
@@ -331,7 +331,7 @@
     "guidesHeading": "Coverage guides",
     "viewAll": "View all",
     "emptyHeading": "No guides are listed here yet.",
-    "emptyBody": "Call the office or request a quote. We will not invent resource cards to fill this page."
+    "emptyBody": "Call the office or request a quote and we'll help you directly."
   },
   "review": {
     "metaTitle": "Share Your Experience",
@@ -345,14 +345,14 @@
     "thankYou": "Thank you — it makes our week",
     "privateFeedbackIntro": "Something didn't land the way it should have?",
     "privateFeedbackLink": "Tell us privately",
-    "privateFeedbackOutro": "— email or call the office. This site does not have a private-feedback form.",
+    "privateFeedbackOutro": "by email or phone.",
     "callOfficeIntro": "Or call the office directly at",
-    "leftoverUnknownAgent": "We do not invent an agent inbox for “{raw}”. Reviews go to the sourced Google listing.",
-    "leftoverKnownAgent": "Reviews for {name} go to the agency Google listing. We do not invent a private review inbox.",
-    "leftoverUnknownSource": "We do not invent a “{raw}” review form. This page opens the sourced Google listing.",
-    "leftoverYelpSource": "This page opens the sourced Google review link. We do not invent a Yelp review form.",
-    "leftoverUnknownIntent": "We do not invent a “{raw}” flow. This page is a public Google review.",
-    "leftoverFeedbackIntent": "This page opens a public Google review. Private feedback is email or a phone call — we do not invent a feedback form here."
+    "leftoverUnknownAgent": "We don't recognize “{raw}”. Reviews go on the agency's Google page.",
+    "leftoverKnownAgent": "Reviews for {name} go on the agency's Google page.",
+    "leftoverUnknownSource": "This page opens the agency's Google reviews.",
+    "leftoverYelpSource": "This page opens the agency's Google reviews, not Yelp.",
+    "leftoverUnknownIntent": "This page is for leaving a public Google review.",
+    "leftoverFeedbackIntent": "This page opens a public Google review. For private feedback, please email or call the office."
   },
   "evidenceOfInsurance": {
     "metaTitle": "Proof of Insurance",
@@ -395,21 +395,21 @@
     "subheading": "Practical insurance tips and plain-English explainers from the Allsberry team — written to help you make confident coverage decisions.",
     "readArticle": "Read article",
     "articlesInEnglishNotice": "Articles are currently published in English. If you'd prefer help in Spanish, call us and we'll walk through the details with you.",
-    "keepMovingEyebrow": "Keep moving",
-    "keepMovingHeading": "Turn reading into the next right action.",
+    "keepMovingEyebrow": "Next step",
+    "keepMovingHeading": "Need help with your own coverage?",
     "keepMovingHomeAuto": "Start a home or auto quote",
     "keepMovingBusiness": "Review business coverage",
     "keepMovingProof": "Request proof of insurance",
     "emptyHeading": "No articles are published here yet.",
-    "emptyBody": "In the meantime, request a quote or call the office. We will not invent posts to fill this page.",
+    "emptyBody": "Call the office or request a quote and we'll help you directly.",
     "categories": {
       "tips": "Tips",
       "guides": "Guides",
       "news": "Agency News"
     },
-    "leftoverUnknownTag": "No articles are tagged “{raw}”. We do not invent posts.",
-    "leftoverUnknownCategory": "“{raw}” is not a published category. We do not invent one.",
-    "leftoverEmptyFilter": "No articles match that leftover filter. We do not invent posts.",
+    "leftoverUnknownTag": "We don't have any articles tagged “{raw}”. Here is everything we've published.",
+    "leftoverUnknownCategory": "We don't have a “{raw}” category. Here is everything we've published.",
+    "leftoverEmptyFilter": "No articles match that filter. Here is everything we've published.",
     "showingTag": "Showing articles tagged {tag}.",
     "showingCategory": "Showing {category} articles."
   },
@@ -441,20 +441,20 @@
   "notFound": {
     "heading": "Page not found",
     "lookslikeThisPageIsntHere": "Looks like this page isn't here.",
-    "subheading": "The link might be outdated, or it may have moved. Here's where most visitors head next — or give us a call at",
+    "subheading": "The link may be old, or the page may have moved. Try one of these, or call us at",
     "goHome": "Go Home",
     "leftover": {
       "agent": {
-        "heading": "That agent page is not on this site",
-        "body": "We only list people from the current team. This old link is not a licensed agent page — or give us a call at"
+        "heading": "We couldn't find that agent",
+        "body": "The link may be old. Meet the current team, or call us at"
       },
       "carrier": {
-        "heading": "That carrier page is not on this site",
-        "body": "We only list partners from the carriers page. This old link is not an appointment — or give us a call at"
+        "heading": "We couldn't find that carrier",
+        "body": "It isn't on our carrier list. See the carriers we work with, or call us at"
       },
       "article": {
-        "heading": "That article is not published here",
-        "body": "We do not invent posts for old links. Here's where most visitors head next — or give us a call at"
+        "heading": "We couldn't find that article",
+        "body": "The link may be old. Try one of these, or call us at"
       }
     },
     "popularLinks": {
@@ -465,9 +465,9 @@
       "proofLabel": "Proof of insurance",
       "proofDesc": "Certificates & COIs",
       "carriersLabel": "Carrier partners",
-      "carriersDesc": "Listed partners on this site",
+      "carriersDesc": "Companies we work with",
       "blogLabel": "Blog & guides",
-      "blogDesc": "Coverage insights",
+      "blogDesc": "Articles about coverage",
       "contactLabel": "Contact us",
       "contactDesc": "Talk to a person"
     }
@@ -679,14 +679,14 @@
     "logoAlt": "{carrier} logo",
     "eyebrow": "Carrier partner",
     "heading": "{carrier} insurance in Corona & Southern California",
-    "intro": "As an independent agency, Allsberry places coverage with {carrier} when it’s the right fit — and compares it against the other carriers listed on this site so you’re not locked into one quote.",
+    "intro": "As an independent agency, Allsberry places coverage with {carrier} when it’s the right fit, and compares it against the other carriers we work with so you’re not locked into one quote.",
     "howWeUse": "How we use {carrier}",
     "howWeUseBody": "Some carriers are strong on homeowners. Others on small business, commercial autos, umbrellas, or life. We match your situation to the carrier whose underwriting and price make sense for you — and revisit at renewal when markets shift.",
     "talkToPerson": "Talk to a real person",
     "talkToPersonBody": "Call the office at <phone></phone> or request a comparison quote online. Either way, you’ll get a licensed agent — not a call-center script.",
     "compareQuote": "Compare {carrier} quote",
     "whyIndependent": "Why go through an independent agent for {carrier}?",
-    "benefitCompare": "One comparison across {carrier} and the other carriers listed on this site — not a single direct quote.",
+    "benefitCompare": "One comparison across {carrier} and the other carriers we work with, not a single direct quote.",
     "benefitAdvocacy": "Local advocacy at claim time; we help you work with the {carrier} adjuster directly.",
     "benefitReview": "Free annual coverage review so your policy keeps up with life changes.",
     "benefitNoPressure": "No pressure to bundle — if {carrier} only makes sense for one line, we say so.",
@@ -696,7 +696,7 @@
   "errorPage": {
     "eyebrow": "Something broke",
     "heading": "This page did not load.",
-    "body": "We did not invent a status or a ticket number. Try again, or reach the office at",
+    "body": "Sorry about that. Try again, or reach the office at",
     "tryAgain": "Try again",
     "goHome": "Go home"
   },
@@ -794,8 +794,8 @@
     "evidenceSuccess": "Thanks. We received your request and the team will follow up with the right documentation as quickly as possible.",
     "agentSuccess": "Thanks for reaching out. {name} or someone from the team will be in touch shortly.",
     "submitError": "Something went wrong sending your request. Please call us at {phone}.",
-    "leftoverZip": "That ZIP is not a 5-digit U.S. ZIP. Type it in the form — we do not invent a ZIP.",
-    "leftoverAudience": "That link mentioned “{raw}”, which is not a request type we use. Tell us who needs the proof. We do not invent a recipient.",
+    "leftoverZip": "The ZIP code in that link isn't a 5-digit U.S. ZIP. Please type yours in the form.",
+    "leftoverAudience": "We don't recognize “{raw}” as a request type. Tell us who needs the proof.",
     "audienceContext": "Request context: {audience}",
     "insuranceType": {
       "personal": {
@@ -839,7 +839,7 @@
       "firstName": "First name is required.",
       "lastName": "Last name is required.",
       "fullName": "Your name is required.",
-      "phoneRequiredForTexts": "Enter a phone number to receive texts.",
+    "phoneRequiredForTexts": "Enter a phone number to receive texts.",
       "phoneInvalid": "Enter a valid phone number.",
       "email": "Enter a valid email address.",
       "addressLength": "Address must be under 200 characters.",
@@ -857,19 +857,19 @@
     }
   },
   "leftoverCatalog": {
-    "unknownAgent": "We do not invent a teammate named “{requested}.” The people on this page come from the agency roster.",
-    "knownAgent": "This is the agency About page — not {name}’s inbox. Meet {firstName} on their profile.",
-    "unknownCarrier": "We do not invent a carrier named “{requested}.” This page lists named partners from the agency roster.",
-    "knownCarrier": "Showing the sourced {name} partner card. See every named partner on this page.",
-    "seeAllCarriers": "See all named carriers",
-    "carrierLine": "This catalog is a named-partner list. We do not invent a “{requested}” line or a personal/commercial split here.",
-    "unknownTopic": "We do not invent a “{requested}” section on this guide. The headings below are the ones we actually published.",
-    "unknownCity": "We do not invent a “{requested}” city page. The Corona office is on the agency location guide and the contact page.",
-    "guideZip": "This guide is not a quote form, so “{requested}” is not a ZIP we can prefill. Start a quote if you want a local review.",
-    "emptyRosterTitle": "No teammates are listed here",
-    "emptyRosterBody": "We do not invent a roster. Call or email the office for a licensed agent.",
-    "emptyCarriersTitle": "No named carriers are listed here",
-    "emptyCarriersBody": "We do not invent a market. Call or email the office and we will shop the partners we actually appoint.",
+    "unknownAgent": "We don't have a team member named “{requested}.” Here is our current team.",
+    "knownAgent": "This page is about the whole agency. Looking for {name}?",
+    "unknownCarrier": "“{requested}” isn't on our carrier list. Here are the carriers we work with.",
+    "knownCarrier": "Showing {name}. You can also see every carrier we work with.",
+    "seeAllCarriers": "See all carriers",
+    "carrierLine": "We don't sort carriers by “{requested}”. Call the office and we'll tell you which ones fit.",
+    "unknownTopic": "This guide doesn't have a section on “{requested}”. The full guide is below.",
+    "unknownCity": "We don't have a page for “{requested}”. Our office is in Corona and we serve clients across Southern California.",
+    "guideZip": "This page is a guide, not a quote form. Start a quote to use the ZIP code “{requested}”.",
+    "emptyRosterTitle": "Our team list isn't available right now",
+    "emptyRosterBody": "Call or email the office to reach a licensed agent.",
+    "emptyCarriersTitle": "Our carrier list isn't available right now",
+    "emptyCarriersBody": "Call or email the office and we'll tell you which carriers we work with.",
     "meetProfile": "Open {firstName}’s profile"
   }
 }
