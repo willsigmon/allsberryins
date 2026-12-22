@@ -95,7 +95,7 @@ export default async function AboutPage({ params, searchParams }: AboutPageProps
   const valueKeys = ["clarity", "responsiveness", "localExpertise"] as const;
 
   return (
-    <div className="bg-white pt-32">
+    <div className="bg-white pt-32 pb-16">
       <StructuredData
         data={[
           organizationSchema,
@@ -106,7 +106,7 @@ export default async function AboutPage({ params, searchParams }: AboutPageProps
         ]}
       />
       <section className="mx-auto max-w-7xl px-4 pb-18 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-[1fr_0.96fr] lg:items-center">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_0.96fr] lg:items-center">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.28em] text-blue">
               {t("eyebrow")}
@@ -150,7 +150,7 @@ export default async function AboutPage({ params, searchParams }: AboutPageProps
                 </LeftoverCatalogContext>
               </div>
             ) : null}
-            <div className="mt-8 grid gap-4 sm:grid-cols-3">
+            <div className="mt-8 grid gap-3 sm:grid-cols-3 sm:gap-4">
               {[
                 { label: t("stats.servingSinceLabel"), value: String(agency.founded) },
                 { label: t("stats.hoursLabel"), value: t("stats.hoursValue") },
@@ -158,12 +158,10 @@ export default async function AboutPage({ params, searchParams }: AboutPageProps
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-card border border-gray-100 bg-gray-50 p-5"
+                  className="flex items-baseline justify-between gap-4 rounded-2xl border border-gray-100 bg-gray-50 px-5 py-3 sm:block sm:p-5"
                 >
-                  <p className="text-sm font-semibold uppercase tracking-[0.22em] text-gray-500">
-                    {stat.label}
-                  </p>
-                  <p className="mt-3 font-display text-2xl font-bold text-gray-900">
+                  <p className="text-sm text-gray-600">{stat.label}</p>
+                  <p className="font-display text-lg font-bold text-gray-900 sm:mt-1 sm:text-xl">
                     {stat.value}
                   </p>
                 </div>
@@ -172,12 +170,12 @@ export default async function AboutPage({ params, searchParams }: AboutPageProps
           </div>
 
           <div
-            className="rounded-card-lg border border-gray-100 p-8 shadow-[0_25px_70px_-52px_rgba(0,32,92,0.5)]"
+            className="rounded-card-lg border border-gray-100 p-2 sm:p-6 shadow-[0_25px_70px_-52px_rgba(0,32,92,0.5)]"
             style={{ backgroundImage: "var(--elevated-shell-gradient)" }}
           >
-            <div className="grid gap-6 rounded-card bg-white p-6">
-              <div className="flex items-center gap-5">
-                <div className="relative h-24 w-24 overflow-hidden rounded-full border-4 border-white shadow-lg">
+            <div className="grid grid-cols-1 gap-6 rounded-card bg-white p-4 sm:p-6">
+              <div className="flex items-center gap-4 sm:gap-5">
+                <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full border-4 border-white shadow-lg">
                   <Image
                     src={officialProfile.headshot.src}
                     alt={officialProfile.headshot.alt}
@@ -186,11 +184,9 @@ export default async function AboutPage({ params, searchParams }: AboutPageProps
                     className="h-full w-full object-cover object-top"
                   />
                 </div>
-                <div>
-                  <p className="text-sm font-semibold uppercase tracking-[0.24em] text-blue">
-                    {t("leadership.label")}
-                  </p>
-                  <h2 className="mt-2 font-display text-2xl font-bold text-gray-900">
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-blue">{t("leadership.label")}</p>
+                  <h2 className="mt-1 font-display text-2xl font-bold text-gray-900">
                     Erin Allsberry
                   </h2>
                   <p className="mt-1 text-sm font-medium text-gray-600">
@@ -199,16 +195,20 @@ export default async function AboutPage({ params, searchParams }: AboutPageProps
                 </div>
               </div>
 
-              <div className="grid gap-4">
+              <div className="divide-y divide-gray-200 border-y border-gray-200">
                 {valueKeys.map((key, index) => {
                   const Icon = valuesIcons[index];
                   return (
-                    <div key={key} className="rounded-2xl border border-gray-100 p-5">
-                      <Icon className="h-6 w-6 text-blue" />
-                      <h3 className="mt-4 font-display text-xl font-bold text-gray-900">
-                        {t(`values.items.${key}.title`)}
-                      </h3>
-                      <p className="mt-2 text-sm leading-7 text-gray-600">{t(`values.items.${key}.description`)}</p>
+                    <div key={key} className="flex gap-4 py-4">
+                      <Icon className="mt-1 h-5 w-5 shrink-0 text-blue" aria-hidden="true" />
+                      <div>
+                        <h3 className="font-display text-lg font-bold text-gray-900">
+                          {t(`values.items.${key}.title`)}
+                        </h3>
+                        <p className="mt-1 text-sm leading-6 text-gray-600">
+                          {t(`values.items.${key}.description`)}
+                        </p>
+                      </div>
                     </div>
                   );
                 })}
@@ -220,7 +220,7 @@ export default async function AboutPage({ params, searchParams }: AboutPageProps
                     key={badge.title}
                     className="flex items-center gap-3 rounded-2xl border border-gray-100 bg-gray-50 px-4 py-3"
                   >
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white p-2 shadow-sm">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white p-2 shadow-sm">
                       <Image
                         src={badge.image.src}
                         alt={badge.image.alt}
@@ -230,10 +230,8 @@ export default async function AboutPage({ params, searchParams }: AboutPageProps
                       />
                     </div>
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500">
-                        {t("recognitionLabel")}
-                      </p>
-                      <p className="mt-1 text-sm font-semibold text-gray-900">{badge.title}</p>
+                      <p className="text-sm text-gray-600">{t("recognitionLabel")}</p>
+                      <p className="text-sm font-semibold text-gray-900">{badge.title}</p>
                     </div>
                   </div>
                 ))}
@@ -302,7 +300,7 @@ export default async function AboutPage({ params, searchParams }: AboutPageProps
                     agent: agent.slug,
                     entry: "about-team-card",
                   })}
-                  className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue transition hover:text-gray-900"
+                  className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-blue transition hover:text-gray-900"
                 >
                   {tTeam("meetAgent", { name: agent.firstName })}
                   <ArrowRight className="h-4 w-4" />
@@ -314,25 +312,27 @@ export default async function AboutPage({ params, searchParams }: AboutPageProps
         </div>
       </section>
 
-      <PageFaqSection
-        eyebrow={t("eyebrow")}
-        title={t("faqs.heading")}
-        faqs={aboutPageFaqs}
-        ctas={[
-          {
-            href: buildTrackedHref("/contact", {
-              entry: "about-faq-contact-cta",
-            }),
-            label: t("faqs.ctaContact"),
-          },
-          {
-            href: buildTrackedHref("/quote", {
-              entry: "about-faq-quote-cta",
-            }),
-            label: t("faqs.ctaQuote"),
-          },
-        ]}
-      />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <PageFaqSection
+          eyebrow={t("eyebrow")}
+          title={t("faqs.heading")}
+          faqs={aboutPageFaqs}
+          ctas={[
+            {
+              href: buildTrackedHref("/contact", {
+                entry: "about-faq-contact-cta",
+              }),
+              label: t("faqs.ctaContact"),
+            },
+            {
+              href: buildTrackedHref("/quote", {
+                entry: "about-faq-quote-cta",
+              }),
+              label: t("faqs.ctaQuote"),
+            },
+          ]}
+        />
+      </div>
       {/* suppress unused import warning — agency used in metadata */}
       <span className="sr-only" aria-hidden="true">{agency.name}</span>
     </div>

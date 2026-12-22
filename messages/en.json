@@ -652,8 +652,7 @@
   },
   "pageFaq": {
     "defaultEyebrow": "Frequently asked",
-    "fastPathEyebrow": "Need the fast path?",
-    "fastPathHeading": "Start with the right next step."
+    "fastPathHeading": "What would you like to do next?"
   },
   "languageSwitcher": {
     "label": "Choose language",
@@ -673,12 +672,7 @@
     "skipToContent": "Skip to content"
   },
   "seoCard": {
-    "readGuide": "Read guide",
-    "pageType": {
-      "pillar": "Pillar guide",
-      "supporting": "Explainer",
-      "location": "Local page"
-    }
+    "readGuide": "Read guide"
   },
   "carrierDetail": {
     "breadcrumbLabel": "Breadcrumb",

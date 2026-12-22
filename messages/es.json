@@ -652,8 +652,7 @@
   },
   "pageFaq": {
     "defaultEyebrow": "Preguntas frecuentes",
-    "fastPathEyebrow": "¿La ruta rápida?",
-    "fastPathHeading": "Empiece con el siguiente paso correcto."
+    "fastPathHeading": "¿Qué desea hacer ahora?"
   },
   "languageSwitcher": {
     "label": "Elegir idioma",
@@ -673,12 +672,7 @@
     "skipToContent": "Saltar al contenido"
   },
   "seoCard": {
-    "readGuide": "Leer guía",
-    "pageType": {
-      "pillar": "Guía principal",
-      "supporting": "Explicación",
-      "location": "Página local"
-    }
+    "readGuide": "Leer guía"
   },
   "carrierDetail": {
     "breadcrumbLabel": "Ruta de navegación",

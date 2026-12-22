@@ -63,7 +63,7 @@ export const seoPages: SeoPage[] = [
       "California home insurance is more complex than a quick quote. Review wildfire risk, rebuild cost, carrier appetite, and FAIR Plan + DIC options.",
     eyebrow: "Home insurance guide",
     heroSummary:
-      "This is the wedge page for modern search and AI discovery: clear, plain-English guidance on how California home insurance actually gets evaluated in 2026.",
+      "How California home insurance actually gets evaluated in 2026, in plain English.",
     answer:
       "California home insurance is no longer a one-click commodity for many households. Premium changes, carrier pullbacks, wildfire underwriting, and rebuild-cost accuracy all matter, which is why the strongest process is a real coverage review instead of a generic rate hunt.",
     whoItsFor: [
@@ -110,7 +110,7 @@ export const seoPages: SeoPage[] = [
     comparison: {
       title: "Quick quote vs. reviewed California home insurance plan",
       description:
-        "This is where many ranking pages fail: they act like every home should be shopped the same way.",
+        "Not every home should be shopped the same way.",
       leftLabel: "Fast generic quote",
       rightLabel: "Reviewed California quote",
       rows: [
@@ -204,7 +204,7 @@ export const seoPages: SeoPage[] = [
       "People trying to understand what carriers mean by wildfire risk",
     ],
     keyPoints: [
-      "Wildfire pressure changes underwriting before it changes marketing language",
+      "Wildfire pressure shows up in underwriting first",
       "Home hardening and defensible-space work can matter, but they are not a guarantee",
       "The backup path should be understood before a renewal deadline arrives",
     ],
@@ -310,7 +310,7 @@ export const seoPages: SeoPage[] = [
       "A plain-English guide to the California FAIR Plan, what it usually covers, what it does not, and when a DIC policy may also be part of the solution.",
     eyebrow: "FAIR Plan guide",
     heroSummary:
-      "This page is built for one of the highest-value long-tail topics Erin identified: people trying to understand what the CA FAIR Plan is and how it actually works.",
+      "What the CA FAIR Plan is and how it actually works.",
     answer:
       "The California FAIR Plan is a market-of-last-resort program designed to help homeowners find basic fire coverage when traditional insurance is not available. Because it is not the same thing as a standard homeowners policy, many households also need to review whether a Difference in Conditions policy should be paired with it for broader protection.",
     whoItsFor: [
@@ -421,7 +421,7 @@ export const seoPages: SeoPage[] = [
       "Learn what DIC insurance means in California, why it is often paired with FAIR Plan, and what questions to ask before assuming gaps are covered.",
     eyebrow: "DIC coverage guide",
     heroSummary:
-      "This page explains one of the most confusing search terms in California insurance: Difference in Conditions, commonly shortened to DIC.",
+      "One of the most confusing terms in California insurance, explained: Difference in Conditions, commonly shortened to DIC.",
     answer:
       "Difference in Conditions insurance is a supplemental policy structure often reviewed alongside FAIR Plan when a household needs broader protection than FAIR Plan alone typically provides. It is not one universal contract, so the safest move is to review what the specific policy form adds back and what still needs attention.",
     whoItsFor: [
@@ -532,7 +532,7 @@ export const seoPages: SeoPage[] = [
       "What to do if your home is in a higher wildfire area or you have been dropped by insurance in California. Start with the facts before you shop blind.",
     eyebrow: "Fire-zone insurance help",
     heroSummary:
-      "This page targets the highest-intent long-tail questions Erin found: people in California actively trying to solve a fire-zone or dropped-policy problem.",
+      "For California homeowners in a fire zone, or whose policy was dropped.",
     answer:
       "If a home is in a higher wildfire area or was dropped by a carrier, the first move is not to panic-shop random quotes. The better process is to gather the property facts, understand why the prior carrier pulled back, document hardening work, and then compare whether a standard-market option or a FAIR Plan-based path is more realistic.",
     whoItsFor: [
@@ -623,24 +623,24 @@ export const seoPages: SeoPage[] = [
     title: "Insurance Agency in Corona, CA",
     description:
       "Allsberry Insurance Agency in Corona, CA helps Inland Empire and Southern California clients with home, auto, business, and life insurance.",
-    eyebrow: "Local office page",
+    eyebrow: "Our Corona office",
     heroSummary:
-      "This is the proof-rich local page meant to support map, local, and AI-search visibility without spinning up thin city clones.",
+      "Where to find us, how to reach us, and the coverage we help with.",
     answer:
-      "Allsberry Insurance Agency is a Corona-based insurance office serving households and businesses across the Inland Empire and broader Southern California. If you searched for an insurance agent near Corona, this page is designed to make the office, contact details, and core coverage help easy to verify quickly.",
+      "Allsberry Insurance Agency is a Corona-based insurance office serving households and businesses across the Inland Empire and broader Southern California. The office address, contact details, and the coverage we help with are all on this page.",
     whoItsFor: [
-      "People searching for an insurance agent near Corona",
+      "People looking for an insurance agent near Corona",
       "Homeowners and drivers in Corona, Norco, Riverside, Eastvale, and nearby communities",
       "Business owners who want a local office to call when they need help",
     ],
     keyPoints: [
       "Local office, real team, direct phone, and quote help",
       "Home, auto, business, life, and proof-of-insurance support",
-      "Built around Corona first, then Inland Empire proof expansion",
+      "Based in Corona, serving the Inland Empire and Southern California",
     ],
     sections: [
       {
-        title: "Why a local insurance page still matters",
+        title: "Why a local office still matters",
         body:
           "Many people do not just want a rate. They want to confirm there is a real office, a local phone number, and a team that can explain the coverage before and after the policy is bound. That is especially true when home insurance or business insurance is getting harder to place.",
       },
@@ -652,26 +652,24 @@ export const seoPages: SeoPage[] = [
           "Homeowners and personal lines reviews",
           "Business insurance and workers comp conversations",
           "Certificates or evidence of insurance requests",
-          "Agent contact pages for direct follow-up",
+          "Direct contact details for each agent",
         ],
       },
       {
-        title: "Local context the site should keep reinforcing",
+        title: "Where we work",
         body:
-          "This page is intentionally centered on Corona, while still acknowledging the office serves the wider Inland Empire and Southern California. That gives search systems one strong entity page to trust instead of a pile of thin city pages.",
-        callout:
-          "The next move after this page is proof: reviews, photos, consistent listing data, and a strong Google Business Profile cadence.",
+          "The office is in Corona, and we serve households and businesses across the wider Inland Empire and Southern California.",
       },
     ],
     comparison: {
-      title: "Call-center experience vs. local office review",
-      leftLabel: "Generic quote path",
-      rightLabel: "Local Corona office path",
+      title: "Call center vs. local office",
+      leftLabel: "Call center",
+      rightLabel: "Our Corona office",
       rows: [
         {
           label: "Office verification",
           left: "Not always clear who you are dealing with",
-          right: "Address, phone, team, and contact routes are visible",
+          right: "You have our address, phone number, and team",
         },
         {
           label: "Problem solving",
@@ -694,7 +692,7 @@ export const seoPages: SeoPage[] = [
       {
         question: "Can I call or email instead of starting online?",
         answer:
-          "Yes. You can call the office, email the team, or start with the online quote flow if that is faster for you.",
+          "Yes. You can call the office, email the team, or start with the online quote form if that is faster for you.",
       },
       {
         question: "Do you only help with home insurance?",

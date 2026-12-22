@@ -1,11 +1,11 @@
-import { ArrowRight, ExternalLink, MapPin, Phone } from "lucide-react";
+import Image from "next/image";
+import { ExternalLink, MapPin, Phone } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { StructuredData } from "@/components/seo/structured-data";
 import { PageFaqSection } from "@/components/sections/page-faq-section";
 import { LeftoverNotice } from "@/components/ui/leftover-notice";
 import { SeoPageCard } from "@/components/ui/seo-page-card";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { Link } from "@/i18n/navigation";
 import type { SeoPage } from "@/lib/seo-content";
 import { getSeoPagesBySlugs } from "@/lib/seo-content";
@@ -82,132 +82,100 @@ export async function SeoPageTemplate({ page }: SeoPageTemplateProps) {
       />
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr]">
-          <div className="rounded-[2.6rem] border border-gray-100 bg-[linear-gradient(180deg,var(--white)_0%,var(--gray-50)_100%)] p-8 shadow-[0_30px_80px_-55px_rgba(0,32,92,0.45)] sm:p-10">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-blue">
-              {page.eyebrow}
-            </p>
-            <h1 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.35fr_0.65fr] lg:gap-12">
+          <div>
+            <p className="text-sm font-semibold text-blue">{page.eyebrow}</p>
+            <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-gray-900 sm:text-5xl">
               {page.title}
             </h1>
+            <p className="mt-4 text-lg font-semibold leading-8 text-gray-900">{page.heroSummary}</p>
             {locale === "es" ? (
               <LeftoverNotice className="mt-6">{tResources("englishOnlyNotice")}</LeftoverNotice>
             ) : null}
-            <p className="mt-6 text-lg leading-8 text-gray-600">{page.answer}</p>
-            <div className="mt-8 grid gap-4 sm:grid-cols-3">
+            <p className="mt-4 text-lg leading-8 text-gray-600">{page.answer}</p>
+            <ul className="mt-6 grid gap-3 border-l-2 border-blue/40 pl-5 text-base font-semibold leading-7 text-gray-900">
               {page.keyPoints.map((point) => (
-                <div
-                  key={point}
-                  className="rounded-card border border-gray-100 bg-white px-5 py-5 text-sm font-semibold leading-7 text-gray-900 shadow-[0_20px_40px_-36px_rgba(0,32,92,0.35)]"
-                >
-                  {point}
-                </div>
+                <li key={point}>{point}</li>
               ))}
-            </div>
+            </ul>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/quote?product=home"
-                className="inline-flex items-center gap-2 rounded-full bg-navy px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-blue"
+                className="inline-flex min-h-12 items-center rounded-full bg-navy px-6 text-base font-bold text-white transition-colors hover:bg-blue"
               >
                 Start a home quote
-                <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-5 py-3 text-sm font-bold text-gray-900 transition hover:border-blue hover:text-blue"
+                className="inline-flex min-h-12 items-center rounded-full border border-gray-200 bg-white px-6 text-base font-bold text-gray-900 transition hover:border-blue hover:text-blue"
               >
                 Talk to the team
-                <ArrowRight className="h-4 w-4" />
               </Link>
-            </div>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {page.keywords.slice(0, 5).map((keyword) => (
-                <span
-                  key={keyword}
-                  className="whitespace-nowrap rounded-full bg-blue-light px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-blue"
-                >
-                  {keyword}
-                </span>
-              ))}
             </div>
           </div>
 
-          <aside className="grid gap-6">
-            <div className="rounded-card-lg border border-gray-100 bg-navy p-8 text-white shadow-[0_30px_80px_-55px_rgba(0,32,92,0.65)]">
-              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-blue-light">
-                Local context
-              </p>
-              <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight">
-                Southern California guidance, not generic filler
+          <aside className="grid content-start gap-6">
+            <div className="hero-profile-shell rounded-card-lg p-6 text-white sm:p-8">
+              <h2 className="font-display text-2xl font-extrabold tracking-tight">
+                Questions? Ask our Corona office
               </h2>
-              <p className="mt-4 text-sm leading-7 text-white/80">{page.heroSummary}</p>
-              <div className="mt-6 space-y-3 text-sm text-white/80">
+              <address className="mt-5 grid gap-3 text-base not-italic text-white/85">
                 <div className="flex gap-3">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-blue-light" />
+                  <Phone className="mt-3 h-4 w-4 shrink-0" aria-hidden="true" />
+                  <div>
+                    <a
+                      href={agency.phoneHref}
+                      className="inline-flex min-h-11 items-center font-bold text-white underline underline-offset-4"
+                    >
+                      {agency.phone}
+                    </a>
+                    <p className="text-sm">{agency.hours}</p>
+                  </div>
+                </div>
+                <div className="flex gap-3">
+                  <MapPin className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
                   <div>
                     <p>{agency.addressLine1}</p>
                     <p>{agency.cityStateZip}</p>
                   </div>
                 </div>
-                <div className="flex gap-3">
-                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-blue-light" />
-                  <div>
-                    <p>{agency.phone}</p>
-                    <p>{agency.hours}</p>
-                  </div>
-                </div>
-              </div>
-              <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-white/55">
+              </address>
+              <p className="mt-5 border-t border-white/16 pt-4 text-sm text-white/85">
                 {page.reviewedBy}
               </p>
             </div>
 
-            <div className="rounded-card-lg border border-gray-100 bg-white p-8 shadow-[0_24px_60px_-45px_rgba(0,32,92,0.45)]">
-              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-blue">
-                Who this page is for
-              </p>
-              <div className="mt-5 grid gap-3">
+            <div>
+              <h2 className="font-display text-xl font-bold text-gray-900">Who this page is for</h2>
+              <ul className="mt-3 grid list-disc gap-2 pl-5 text-base leading-7 text-gray-600">
                 {page.whoItsFor.map((audience) => (
-                  <div
-                    key={audience}
-                    className="rounded-card border border-gray-100 bg-gray-50 px-4 py-4 text-sm leading-7 text-gray-600"
-                  >
-                    {audience}
-                  </div>
+                  <li key={audience}>{audience}</li>
                 ))}
-              </div>
+              </ul>
             </div>
           </aside>
         </div>
       </section>
 
-      <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="What matters"
-          title="Plain-English guidance for the decision in front of you"
-          description="Each section answers one real question instead of trying to rank for everything at once."
-        />
-        <div className="mt-10 grid gap-6">
+      <section className="mx-auto mt-14 max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid max-w-3xl gap-10">
           {page.sections.map((section) => (
-            <article
-              key={section.title}
-              className="rounded-card-lg border border-gray-100 bg-[linear-gradient(180deg,var(--white)_0%,var(--gray-50)_100%)] p-8 shadow-card"
-            >
+            <article key={section.title}>
               <h2 className="font-display text-2xl font-extrabold tracking-tight text-gray-900">
                 {section.title}
               </h2>
-              <p className="mt-4 text-base leading-8 text-gray-600">{section.body}</p>
+              <p className="mt-3 text-base leading-8 text-gray-600">{section.body}</p>
               {section.bullets?.length ? (
-                <ul className="mt-6 grid gap-3 text-base leading-8 text-gray-600">
+                <ul className="mt-4 grid list-disc gap-2 pl-5 text-base leading-7 text-gray-600">
                   {section.bullets.map((bullet) => (
-                    <li key={bullet}>• {bullet}</li>
+                    <li key={bullet}>{bullet}</li>
                   ))}
                 </ul>
               ) : null}
               {section.callout ? (
-                <div className="mt-6 rounded-card border border-blue/10 bg-blue-light/35 px-5 py-4 text-sm font-semibold leading-7 text-blue">
+                <p className="mt-5 rounded-2xl bg-blue-light px-5 py-4 text-base font-semibold leading-7 text-gray-900">
                   {section.callout}
-                </div>
+                </p>
               ) : null}
             </article>
           ))}
@@ -215,59 +183,66 @@ export async function SeoPageTemplate({ page }: SeoPageTemplateProps) {
       </section>
 
       {page.comparison ? (
-        <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-card-lg border border-gray-100 bg-white p-8 shadow-[0_28px_70px_-50px_rgba(0,32,92,0.45)]">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-blue">
-              Comparison
+        <section className="mx-auto mt-14 max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-display text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl">
+            {page.comparison.title}
+          </h2>
+          {page.comparison.description ? (
+            <p className="mt-3 max-w-3xl text-base leading-8 text-gray-600">
+              {page.comparison.description}
             </p>
-            <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-gray-900">
-              {page.comparison.title}
-            </h2>
-            {page.comparison.description ? (
-              <p className="mt-4 max-w-3xl text-base leading-8 text-gray-600">
-                {page.comparison.description}
-              </p>
-            ) : null}
-            <div className="mt-8 overflow-hidden rounded-card border border-gray-100">
-              <div className="grid grid-cols-[0.9fr_1fr_1fr] bg-navy px-5 py-4 text-sm font-semibold text-white">
-                <div>Question</div>
-                <div>{page.comparison.leftLabel}</div>
-                <div>{page.comparison.rightLabel}</div>
-              </div>
-              {page.comparison.rows.map((row) => (
-                <div
-                  key={row.label}
-                  className="grid grid-cols-[0.9fr_1fr_1fr] gap-4 border-t border-gray-100 px-5 py-5 text-sm leading-7 text-gray-600"
-                >
-                  <div className="font-semibold text-gray-900">{row.label}</div>
-                  <div>{row.left}</div>
-                  <div>{row.right}</div>
-                </div>
-              ))}
+          ) : null}
+          <div className="mt-6 overflow-hidden rounded-card border border-gray-200">
+            <div
+              aria-hidden="true"
+              className="hidden gap-6 bg-navy px-6 py-4 text-base font-semibold text-white sm:grid sm:grid-cols-[0.8fr_1fr_1fr]"
+            >
+              <span />
+              <span>{page.comparison.leftLabel}</span>
+              <span>{page.comparison.rightLabel}</span>
             </div>
+            {page.comparison.rows.map((row) => (
+              <div
+                key={row.label}
+                className="grid gap-3 border-t border-gray-200 px-5 py-5 text-base leading-7 text-gray-600 first:border-t-0 sm:grid-cols-[0.8fr_1fr_1fr] sm:gap-6 sm:px-6"
+              >
+                <h3 className="font-display font-bold text-gray-900">{row.label}</h3>
+                <p>
+                  <span className="block text-sm font-semibold text-gray-900 sm:sr-only">
+                    {page.comparison?.leftLabel}
+                  </span>
+                  {row.left}
+                </p>
+                <p>
+                  <span className="block text-sm font-semibold text-blue sm:sr-only">
+                    {page.comparison?.rightLabel}
+                  </span>
+                  {row.right}
+                </p>
+              </div>
+            ))}
           </div>
         </section>
       ) : null}
 
-      <PageFaqSection
-        title="Questions people usually ask next"
-        description="These FAQs are written to be genuinely useful for searchers and answer engines, not stuffed into the page as filler."
-        faqs={page.faqs}
-        ctas={[
-          { href: "/quote?product=home", label: "Start a quote" },
-          { href: "/contact", label: "Contact the office" },
-          { href: "/insurance-agency-corona-ca", label: "See the Corona office page" },
-        ]}
-      />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <PageFaqSection
+          title="Questions people usually ask next"
+          faqs={page.faqs}
+          ctas={[
+            { href: "/quote?product=home", label: "Start a quote" },
+            { href: "/contact", label: "Contact the office" },
+            { href: "/insurance-agency-corona-ca", label: "See the Corona office page" },
+          ].filter((cta) => cta.href !== `/${page.slug}`)}
+        />
+      </div>
 
       {relatedPages.length ? (
-        <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Keep going"
-            title="Related guides in this California insurance cluster"
-            description="The goal is one strong authority wedge, not scattered pages that compete with each other."
-          />
-          <div className="mt-8 grid gap-6 lg:grid-cols-3">
+        <section className="mx-auto mt-14 max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-display text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl">
+            Related guides
+          </h2>
+          <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-6">
             {relatedPages.map((relatedPage) => (
               <SeoPageCard key={relatedPage.slug} page={relatedPage} />
             ))}
@@ -276,26 +251,21 @@ export async function SeoPageTemplate({ page }: SeoPageTemplateProps) {
       ) : null}
 
       {relatedPosts.length ? (
-        <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Related reading"
-            title="Supporting articles from the Allsberry blog"
-            description="These posts reinforce the wedge with practical follow-up questions and renewal guidance."
-          />
-          <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <section className="mx-auto mt-14 max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-display text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl">
+            From the Allsberry blog
+          </h2>
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-6 xl:grid-cols-3">
             {relatedPosts.map((post) => (
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="rounded-card-lg border border-gray-100 bg-white p-6 shadow-card transition hover:border-blue/20 hover:shadow-card-hover"
+                className="rounded-2xl border border-gray-200 bg-white p-5 transition-[border-color,background-color] duration-200 hover:border-blue/45 hover:bg-blue-light/40 sm:p-6"
               >
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue">
-                  Blog article
-                </p>
-                <h3 className="mt-3 font-display text-2xl font-extrabold tracking-tight text-gray-900">
+                <h3 className="font-display text-xl font-extrabold tracking-tight text-gray-900">
                   {post.title}
                 </h3>
-                <p className="mt-4 text-sm leading-7 text-gray-600">{post.excerpt}</p>
+                <p className="mt-2 text-sm leading-6 text-gray-600">{post.excerpt}</p>
               </Link>
             ))}
           </div>
@@ -303,35 +273,32 @@ export async function SeoPageTemplate({ page }: SeoPageTemplateProps) {
       ) : null}
 
       {relatedAgents.length ? (
-        <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="People behind the page"
-            title="Talk to a local team member about this topic"
-            description="First-party expertise is stronger when a real office, real people, and clear next steps are easy to verify."
-          />
-          <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <section className="mx-auto mt-14 max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-display text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl">
+            Talk to a local team member about this
+          </h2>
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-6">
             {relatedAgents.map((agent) => (
               <Link
                 key={agent.slug}
                 href={`/agents/${agent.slug}`}
-                className="rounded-card-lg border border-gray-100 bg-white p-6 shadow-card transition hover:border-blue/20 hover:shadow-card-hover"
+                className="flex items-start gap-4 rounded-2xl border border-gray-200 bg-white p-5 transition-[border-color,background-color] duration-200 hover:border-blue/45 hover:bg-blue-light/40 sm:p-6"
               >
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue">
-                  {agent.title}
-                </p>
-                <h3 className="mt-3 font-display text-2xl font-extrabold tracking-tight text-gray-900">
-                  {agent.name}
-                </h3>
-                <p className="mt-4 text-sm leading-7 text-gray-600">{tBio(agent.slug)}</p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {agent.specialties.slice(0, 3).map((specialty) => (
-                    <span
-                      key={specialty}
-                      className="whitespace-nowrap rounded-full bg-blue-light px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-blue"
-                    >
-                      {specialty}
-                    </span>
-                  ))}
+                {agent.photo ? (
+                  <Image
+                    src={agent.photo.src}
+                    alt=""
+                    width={72}
+                    height={72}
+                    className="h-18 w-18 shrink-0 rounded-full object-cover object-top"
+                  />
+                ) : null}
+                <div className="min-w-0">
+                  <h3 className="font-display text-xl font-extrabold tracking-tight text-gray-900">
+                    {agent.name}
+                  </h3>
+                  <p className="mt-0.5 text-sm font-semibold text-blue">{agent.title}</p>
+                  <p className="mt-2 text-sm leading-6 text-gray-600">{tBio(agent.slug)}</p>
                 </div>
               </Link>
             ))}
@@ -340,12 +307,12 @@ export async function SeoPageTemplate({ page }: SeoPageTemplateProps) {
       ) : null}
 
       {page.references?.length ? (
-        <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-card-lg border border-gray-100 bg-[linear-gradient(180deg,var(--white)_0%,var(--gray-50)_100%)] p-8 shadow-card">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-blue">
+        <section className="mx-auto mt-14 max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div>
+            <h2 className="font-display text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl">
               Official references
-            </p>
-            <div className="mt-6 grid gap-4">
+            </h2>
+            <div className="mt-6 grid gap-3">
               {page.references.map((reference) => (
                 <a
                   key={reference.href}
