@@ -1,20 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useRouter } from "next/navigation";
-import {
-  ArrowRight,
-  MapPin,
-  Phone,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
 
 import { getIcon } from "@/components/ui/icon-registry";
 import { LeftoverNotice } from "@/components/ui/leftover-notice";
 import { SaveContactButton } from "@/components/ui/save-contact-button";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { heroZipForQuote, parseHeroZip } from "@/lib/hero-zip";
 import {
   buildHeroProductPreferenceCookie,
@@ -33,14 +27,8 @@ import { cn } from "@/lib/utils";
 import { haptic, press, tap } from "@/lib/haptics";
 
 const heroProducts = products.filter((p) => heroProductSlugs.includes(p.slug));
-const heroHelpSlugs: ProductSlug[] = ["home", "auto", "renters", "life", "umbrella", "business"];
-
-const productWordKeyMap: Partial<Record<ProductSlug, "word1" | "word2" | "word3" | "word4">> = {
-  home: "word1",
-  auto: "word2",
-  life: "word3",
-  business: "word4",
-};
+const awardLogo = officialProfile.badges[0].image;
+const districtAward = officialProfile.recognition[1];
 
 function readHeroProductUsage() {
   if (typeof window === "undefined") {
@@ -80,23 +68,19 @@ type HeroSectionProps = {
 export function HeroSection({ initialProduct }: HeroSectionProps) {
   const router = useRouter();
   const t = useTranslations("heroSection");
+  const tContact = useTranslations("contact");
   const tProducts = useTranslations("products");
   const tHeroHelp = useTranslations("heroHelp");
+  const productGroupId = useId();
+  const zipInputId = useId();
+  const zipErrorId = useId();
+  const startQuoteRef = useRef<HTMLButtonElement>(null);
 
   const [selectedProduct, setSelectedProduct] = useState<ProductSlug>(
     initialProduct ?? heroProducts[0]?.slug ?? "home",
   );
   const [zipCode, setZipCode] = useState("");
   const [zipLeftover, setZipLeftover] = useState(false);
-
-  const helpSlug: ProductSlug = heroHelpSlugs.includes(selectedProduct) ? selectedProduct : "home";
-  const helpHeadline = tHeroHelp(`${helpSlug}.headline` as never);
-  const helpDescription = tHeroHelp(`${helpSlug}.description` as never);
-  const helpReasons = [
-    tHeroHelp(`${helpSlug}.reason1` as never),
-    tHeroHelp(`${helpSlug}.reason2` as never),
-    tHeroHelp(`${helpSlug}.reason3` as never),
-  ];
 
   const startQuote = () => {
     const parsedZip = parseHeroZip(zipCode);
@@ -119,8 +103,6 @@ export function HeroSection({ initialProduct }: HeroSectionProps) {
     rememberHeroProductSelection(productSlug);
   };
 
-  const headlineWord = t(productWordKeyMap[selectedProduct] ?? "word1");
-
   return (
     <section
       data-analytics-location="hero"
@@ -133,347 +115,267 @@ export function HeroSection({ initialProduct }: HeroSectionProps) {
         style={{ backgroundImage: "var(--hero-glow)" }}
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8 lg:pb-14">
-        <h1 className="max-w-5xl text-balance font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl lg:text-6xl">
-          {t("tagline")}{" "}
-          <span className="text-blue">{headlineWord}</span>
-          {t("insuranceSuffix") ? <> {t("insuranceSuffix")}</> : null}
-        </h1>
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 pb-12 sm:px-6 lg:grid-cols-[1.25fr_0.75fr] lg:items-center lg:gap-12 lg:px-8 lg:pb-16">
+        <div className="min-w-0">
+          <h1 className="text-balance font-display text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl">
+            {t("headline")}
+          </h1>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-gray-600 sm:text-lg sm:leading-8">
+            {t("subtitle")}
+          </p>
 
-        <p className="mt-4 max-w-2xl text-lg leading-8 text-gray-600">
-          {t("guidanceSubtitle")}
-        </p>
-
-        <div className="mt-5 flex flex-wrap items-center gap-3">
-          <Link
-            href="/quote"
-            data-analytics-event="Quote Tap"
-            data-analytics-location="hero-primary-quote"
-            onClick={() => {
-              haptic("nudge");
-            }}
-            className="inline-flex min-h-12 items-center justify-center rounded-xl bg-red px-6 py-3 text-base font-bold text-on-red shadow-[0_12px_28px_-14px_rgba(218,41,28,0.65)] transition-colors duration-150 hover:bg-red-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-red focus-visible:ring-offset-2 focus-visible:ring-offset-red"
-          >
-            {t("getQuote")}
-          </Link>
-        </div>
-
-        <div className="mt-6 grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
-          <div>
-            <div className="grid grid-cols-3 gap-2">
-              {heroProducts
-                .filter((p) => p.slug === "home" || p.slug === "auto" || p.slug === "life")
-                .map((product) => {
-                  const Icon = getIcon(product.icon);
-                  const isActive = selectedProduct === product.slug;
-                  return (
-                    <button
-                      key={product.slug}
-                      type="button"
-                      aria-pressed={isActive}
-                      onClick={() => {
-                        haptic("selection");
-                        handleProductSelect(product.slug);
-                      }}
-                      className={cn(
-                        "inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-bold transition-[background-color,border-color,color,box-shadow] duration-150",
-                        isActive
-                          ? "border-navy bg-navy text-white shadow-[0_10px_24px_-12px_rgba(0,32,92,0.5)]"
-                          : "border-gray-200 bg-white text-gray-700 hover:border-blue hover:text-blue",
-                      )}
-                    >
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                      {tProducts(`${product.slug}.shortName` as never)}
-                    </button>
-                  );
-                })}
-            </div>
-            <div className="mt-2 grid grid-cols-3 gap-2">
-              {heroProducts
-                .filter((p) => p.slug !== "home" && p.slug !== "auto" && p.slug !== "life")
-                .map((product) => {
-                  const Icon = getIcon(product.icon);
-                  const isActive = selectedProduct === product.slug;
-                  return (
-                    <button
-                      key={product.slug}
-                      type="button"
-                      aria-pressed={isActive}
-                      onClick={() => {
-                        haptic("selection");
-                        handleProductSelect(product.slug);
-                      }}
-                      className={cn(
-                        "inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full border px-2 py-2 text-[12px] font-semibold whitespace-nowrap transition-[background-color,border-color,color] duration-150 sm:text-[13px]",
-                        isActive
-                          ? "border-navy bg-navy text-white"
-                          : "border-gray-200 bg-white text-gray-700 hover:border-blue hover:text-blue",
-                      )}
-                    >
-                      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>{tProducts(`${product.slug}.shortName` as never)}</span>
-                    </button>
-                  );
-                })}
+          <div className="surface-card-strong mt-6 lg:max-w-2xl rounded-[1.5rem] border border-gray-200/80 p-4 shadow-[0_14px_38px_-30px_rgba(0,32,92,0.35)] sm:p-6">
+            <p id={productGroupId} className="font-display text-lg font-bold text-gray-900">
+              {t("productQuestion")}
+            </p>
+            <div
+              role="group"
+              aria-labelledby={productGroupId}
+              className="mt-3 grid grid-cols-3 gap-2"
+            >
+              {heroProducts.map((product) => {
+                const Icon = getIcon(product.icon);
+                const isActive = selectedProduct === product.slug;
+                return (
+                  <button
+                    key={product.slug}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => {
+                      haptic("selection");
+                      handleProductSelect(product.slug);
+                    }}
+                    className={cn(
+                      "flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 rounded-xl border px-1 py-2 text-sm font-bold transition-[background-color,border-color,color] duration-150 sm:min-h-12 sm:flex-row sm:gap-2 sm:px-3",
+                      isActive
+                        ? "border-blue bg-navy text-white"
+                        : "border-gray-200 bg-white text-gray-700 hover:border-blue hover:text-blue",
+                    )}
+                  >
+                    <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                    {tProducts(`${product.slug}.shortName` as never)}
+                  </button>
+                );
+              })}
             </div>
 
-            <div className="surface-card-strong mt-5 min-h-[12.25rem] rounded-[1.5rem] border border-gray-200/80 p-5 shadow-[0_14px_38px_-30px_rgba(0,32,92,0.2)]">
-              <div key={helpSlug} className="hero-guidance-swap">
-                <h2 className="font-display text-xl font-extrabold text-gray-900 sm:text-2xl">
-                  {helpHeadline}
-                </h2>
-                <p className="mt-2 max-w-xl text-sm leading-6 text-gray-600">
-                  {helpDescription}
-                </p>
-                <p className="mt-2 text-sm font-bold text-gray-900">
-                  {t("submitZipPrompt")}
-                </p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {helpReasons.map((reason) => (
-                    <span
-                      key={reason}
-                      className="rounded-full border border-blue/15 bg-blue-light px-3 py-1.5 text-[11px] font-semibold text-blue"
-                    >
-                      {reason}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
+            <p
+              key={selectedProduct}
+              aria-live="polite"
+              className="hero-guidance-swap mt-4 text-sm leading-6 text-gray-600 sm:min-h-12"
+            >
+              {tHeroHelp(`${selectedProduct}.description` as never)}
+            </p>
 
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <div className="flex flex-col justify-between rounded-[1.25rem] border border-blue/15 bg-blue-light/65 px-4 py-4">
-                <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-blue shadow-sm">
-                    <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-bold text-gray-900">{t("bundleTitle")}</p>
-                    <p className="mt-1 text-xs leading-5 text-gray-600">
-                      {t("bundleBody")}
-                    </p>
-                  </div>
-                </div>
-                <p className="mt-3 text-center text-xs font-semibold text-gray-700">
-                  {t("sinceFounded", { year: agency.founded })}
-                </p>
-              </div>
+            <label
+              htmlFor={zipInputId}
+              className="mt-4 block text-sm font-semibold text-gray-900"
+            >
+              {t("zipLabel")}
+            </label>
+            <div className="mt-1.5 grid grid-cols-[minmax(0,1fr)_auto] gap-2 sm:gap-3">
+              <input
+                id={zipInputId}
+                aria-describedby={zipLeftover ? zipErrorId : undefined}
+                aria-invalid={zipLeftover}
+                autoComplete="postal-code"
+                className="h-12 min-w-0 rounded-xl border border-gray-200 bg-white px-4 text-base text-gray-900 outline-none transition-[border-color,box-shadow] focus:border-blue focus:ring-4 focus:ring-blue/10"
+                inputMode="numeric"
+                onChange={(event) => {
+                  setZipCode(event.target.value);
+                  if (zipLeftover) {
+                    setZipLeftover(false);
+                  }
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") {
+                    startQuoteRef.current?.click();
+                  }
+                }}
+                value={zipCode}
+              />
+              <button
+                ref={startQuoteRef}
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-red px-5 text-base font-bold text-on-red transition-colors duration-150 hover:bg-red-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red focus-visible:ring-offset-2 sm:px-7"
+                data-analytics-event="Quote Tap"
+                data-analytics-location="hero-quote"
+                onClick={() => {
+                  haptic("nudge");
+                  startQuote();
+                }}
+                type="button"
+              >
+                {t("startQuote")}
+              </button>
+            </div>
+            {zipLeftover ? (
+              <LeftoverNotice className="mt-3">
+                <span id={zipErrorId}>{t("zipLeftover")}</span>
+              </LeftoverNotice>
+            ) : null}
+
+            <p className="mt-4 border-t border-gray-200 pt-2 text-sm text-gray-600">
+              {t("proofPrompt")}{" "}
               <Link
                 href="/evidence-of-insurance"
                 onClick={() => {
                   press();
                 }}
-                className="group flex flex-col justify-between rounded-[1.25rem] border border-gray-200 bg-white px-4 py-4 shadow-sm transition-[border-color,background-color] duration-150 hover:border-blue/35 hover:bg-blue-light/35"
+                className="inline-flex min-h-11 items-center font-semibold text-blue underline underline-offset-4 hover:text-gray-900"
               >
-                <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy text-white shadow-sm">
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-bold text-gray-900">{t("needProofTitle")}</p>
-                    <p className="mt-1 text-xs leading-5 text-gray-600">
-                      {t("needProofBody")}
-                    </p>
-                  </div>
-                </div>
-                <div className="mt-3 text-center">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-blue/20 bg-blue-light/60 px-3 py-1.5 text-xs font-semibold text-blue transition-[gap,background-color] duration-150 group-hover:gap-2 group-hover:bg-blue-light">
-                    {t("startProofRequest")}
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                  </span>
-                </div>
+                {t("proofLink")}
               </Link>
-            </div>
+            </p>
           </div>
+        </div>
+
+        <div className="hero-profile-shell relative min-w-0 overflow-hidden rounded-[1.75rem] border border-white/16 p-5 text-white shadow-[0_28px_72px_-40px_rgba(0,32,92,0.72)] sm:p-7">
+          <ElevationContour />
 
           <div className="relative">
-            <div className="hero-profile-shell relative overflow-hidden rounded-[1.75rem] border border-white/16 p-4 shadow-[0_28px_72px_-40px_rgba(0,32,92,0.72)] sm:p-5">
-              {/* Subtle 1px Corona / Santa Ana foothill topographic elevation contour */}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 480 420"
-                fill="none"
-                preserveAspectRatio="none"
-                className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.14]"
-              >
-                <path
-                  d="M-20 330 C 70 292, 145 344, 240 296 C 335 248, 405 278, 500 228"
-                  stroke="white"
-                  strokeWidth="1"
+            <div className="flex items-center gap-4">
+              <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border-2 border-white/30 lg:h-24 lg:w-24">
+                <Image
+                  src={officialProfile.headshot.src}
+                  alt={officialProfile.headshot.alt}
+                  width={96}
+                  height={96}
+                  priority
+                  className="h-full w-full object-cover object-top"
                 />
-                <path
-                  d="M-20 364 C 82 326, 165 372, 265 322 C 358 275, 420 302, 500 262"
-                  stroke="white"
-                  strokeWidth="1"
-                />
-                <path
-                  d="M-20 398 C 94 362, 185 402, 290 352 C 378 310, 434 334, 500 298"
-                  stroke="white"
-                  strokeWidth="1"
-                />
-                <path
-                  d="M210 -10 C 265 44, 345 28, 415 72 C 455 96, 480 120, 505 138"
-                  stroke="white"
-                  strokeWidth="1"
-                />
-              </svg>
-
-              <div className="hero-profile-inner relative rounded-[1.35rem] border p-4 text-white">
-                <div className="flex items-start gap-4">
-                  <div className="relative h-18 w-18 shrink-0 overflow-hidden rounded-full border-2 border-white/30 shadow-[0_12px_30px_-16px_rgba(0,0,0,0.55)]">
-                    <Image
-                      src={officialProfile.headshot.src}
-                      alt={officialProfile.headshot.alt}
-                      width={72}
-                      height={72}
-                      priority
-                      className="h-full w-full object-cover object-top"
-                    />
-                  </div>
-                  <div className="flex flex-1 items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="font-display text-xl font-extrabold text-white">
-                        Erin Allsberry
-                      </p>
-                      <p className="mt-0.5 text-xs font-medium text-white/85">
-                        {t("erinTitle")}
-                      </p>
-                    </div>
-
-                    <div className="hero-profile-glass flex items-center gap-1.5 rounded-xl border px-3 py-2">
-                      <MapPin className="h-4 w-4 shrink-0 fill-red text-red" aria-hidden="true" />
-                      <span className="text-[11px] font-bold text-white/90">{t("locationBadge")}</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                  {officialProfile.badges.map((badge) => (
-                    <div
-                      key={badge.title}
-                      className="hero-profile-glass flex items-center gap-2 rounded-[0.85rem] border px-2.5 py-2"
-                    >
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/95 p-1">
-                        <Image
-                          src={badge.image.src}
-                          alt={badge.image.alt}
-                          width={1258}
-                          height={658}
-                          sizes="36px"
-                          className="h-full w-full object-contain"
-                        />
-                      </div>
-                      <p className="font-display text-[11px] font-bold leading-tight text-white">
-                        {badge.title}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="hero-profile-glass mt-2.5 overflow-hidden rounded-[0.85rem] border">
-                  <div className="flex items-center gap-3 p-2.5">
-                    <div className="h-10 w-16 shrink-0 overflow-hidden rounded-lg">
-                      <Image
-                        src={officialProfile.recognition[1].image.src}
-                        alt={officialProfile.recognition[1].image.alt}
-                        width={2395}
-                        height={2252}
-                        sizes="64px"
-                        className="h-full w-full object-cover object-top"
-                      />
-                    </div>
-                    <div>
-                      <p className="font-display text-[11px] font-bold leading-tight text-white">
-                        {officialProfile.recognition[1].title}
-                      </p>
-                      <p className="text-[11px] text-white/82">{t("farmersLabel")}</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-                  {officialProfile.highlights
-                    .filter((h) => h.label !== "Service area" && h.label !== "Phone")
-                    .map((highlight) => (
-                      <div
-                        key={highlight.label}
-                        className="hero-profile-pill rounded-full border px-2.5 py-1 text-[11px] font-semibold text-white/90"
-                      >
-                        {highlight.value}
-                      </div>
-                    ))}
-                </div>
-
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <Link
-                    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                    href={buildTrackedHref("/agents/erin", { agent: "erin", entry: "hero-leadership-card" }) as any}
-                    onClick={() => {
-                      tap();
-                    }}
-                    className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-bold text-gray-900 transition-colors hover:bg-blue-light"
-                  >
-                    {t("meetErin")}
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
-                  <a
-                    href={agency.phoneHref}
-                    onClick={() => {
-                      tap();
-                    }}
-                    className="hero-profile-glass inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-white/15"
-                  >
-                    <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-                    {t("contactLabel")}
-                  </a>
-                  <SaveContactButton
-                    name="Erin Allsberry"
-                    phone={agency.phone}
-                    email={agency.email}
-                    title="Agency Owner & Principal Agent"
-                    address="355 N Sheridan St, Ste 100, Corona, CA 92878"
-                  />
-                </div>
+              </div>
+              <div className="min-w-0">
+                <p className="font-display text-xl font-extrabold text-white sm:text-2xl">
+                  Erin Allsberry
+                </p>
+                <p className="mt-0.5 text-sm font-medium text-white/85">{t("erinTitle")}</p>
+                <p className="mt-0.5 text-sm text-white/85">
+                  {t("sinceFounded", { year: agency.founded })}
+                </p>
               </div>
             </div>
 
-            <div className="surface-card mt-4 rounded-2xl border border-gray-200/90 p-3 shadow-[0_12px_32px_-24px_rgba(0,32,92,0.34)]">
-              <div className="flex items-center gap-3">
-                <input
-                  aria-invalid={zipLeftover}
-                  aria-label={t("zipLabel")}
-                  className="h-11 flex-1 rounded-xl border border-gray-200 bg-white px-4 text-sm text-gray-900 outline-none transition-[border-color,box-shadow] placeholder:text-gray-500 focus:border-blue focus:ring-4 focus:ring-blue/10"
-                  inputMode="numeric"
-                  onChange={(event) => {
-                    setZipCode(event.target.value);
-                    if (zipLeftover) {
-                      setZipLeftover(false);
-                    }
-                  }}
-                  placeholder={t("zipPlaceholder")}
-                  value={zipCode}
+            <ul className="mt-5 divide-y divide-white/15 border-y border-white/15">
+              {officialProfile.badges.map((badge) => (
+                <li key={badge.title} className="flex items-center gap-3 py-2.5">
+                  <AwardThumbnail src={awardLogo.src} width={1258} height={658} fit="contain" />
+                  <span className="text-sm font-semibold text-white">{badge.title}</span>
+                </li>
+              ))}
+              <li className="flex items-center gap-3 py-2.5">
+                <AwardThumbnail
+                  src={districtAward.image.src}
+                  width={2395}
+                  height={2252}
+                  fit="cover"
                 />
-                <button
-                  className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-red px-5 text-sm font-bold text-white transition-[background-color,transform] duration-150 hover:bg-red-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red focus-visible:ring-offset-2"
-                  data-analytics-event="Quote Tap"
-                  data-analytics-location="hero-quote"
-                  onClick={() => {
-                    haptic("nudge");
-                    startQuote();
-                  }}
-                  type="button"
-                >
-                  {t("startQuote")}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
-              {zipLeftover ? (
-                <LeftoverNotice className="mt-3">{t("zipLeftover")}</LeftoverNotice>
-              ) : null}
+                <span className="text-sm font-semibold text-white">
+                  {districtAward.title}
+                  <span className="block font-normal text-white/85">{t("farmersLabel")}</span>
+                </span>
+              </li>
+            </ul>
+
+            <div className="mt-5 flex flex-wrap items-center gap-2">
+              <a
+                href={agency.phoneHref}
+                onClick={() => {
+                  tap();
+                }}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 text-sm font-bold text-gray-900 transition-colors hover:bg-blue-light"
+              >
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                {tContact("callCta", { phone: agency.phone })}
+              </a>
+              <Link
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                href={buildTrackedHref("/agents/erin", { agent: "erin", entry: "hero-leadership-card" }) as any}
+                onClick={() => {
+                  tap();
+                }}
+                className="hero-profile-glass inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm font-bold text-white transition-colors hover:bg-white/15"
+              >
+                {t("meetErin")}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <SaveContactButton
+                name="Erin Allsberry"
+                phone={agency.phone}
+                email={agency.email}
+                title="Agency Owner & Principal Agent"
+                address="355 N Sheridan St, Ste 100, Corona, CA 92878"
+              />
             </div>
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+function AwardThumbnail({
+  src,
+  width,
+  height,
+  fit,
+}: {
+  src: string;
+  width: number;
+  height: number;
+  fit: "contain" | "cover";
+}) {
+  return (
+    <span
+      className={cn(
+        "flex h-10 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white/95",
+        fit === "contain" && "p-1",
+      )}
+    >
+      <Image
+        src={src}
+        alt=""
+        width={width}
+        height={height}
+        sizes="48px"
+        className={cn(
+          "h-full w-full",
+          fit === "contain" ? "object-contain" : "object-cover object-top",
+        )}
+      />
+    </span>
+  );
+}
+
+/** Subtle 1px Corona / Santa Ana foothill topographic elevation contour. */
+function ElevationContour() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 480 420"
+      fill="none"
+      preserveAspectRatio="none"
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.14]"
+    >
+      <path
+        d="M-20 330 C 70 292, 145 344, 240 296 C 335 248, 405 278, 500 228"
+        stroke="white"
+        strokeWidth="1"
+      />
+      <path
+        d="M-20 364 C 82 326, 165 372, 265 322 C 358 275, 420 302, 500 262"
+        stroke="white"
+        strokeWidth="1"
+      />
+      <path
+        d="M-20 398 C 94 362, 185 402, 290 352 C 378 310, 434 334, 500 298"
+        stroke="white"
+        strokeWidth="1"
+      />
+      <path
+        d="M210 -10 C 265 44, 345 28, 415 72 C 455 96, 480 120, 505 138"
+        stroke="white"
+        strokeWidth="1"
+      />
+    </svg>
   );
 }

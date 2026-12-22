@@ -26,7 +26,7 @@
     "continue": "Continue"
   },
   "common": {
-  "phone": "Phone",
+    "phone": "Phone",
     "phoneLabel": "{phone}",
     "email": "Email",
     "emailUs": "Email us",
@@ -96,44 +96,32 @@
     "trustBar": {
       "yearsUnit": "Years",
       "yearsLabel": "Serving Southern California",
-      "teamUnit": "Named agents",
-      "teamLabel": "On this site",
+      "teamUnit": "People",
+      "teamLabel": "On our team",
       "carriersUnit": "Carriers",
-      "carriersLabel": "Listed partners"
+      "carriersLabel": "We work with"
     },
     "valueProps": {
-      "eyebrow": "Why clients choose us",
-      "title": "Insurance guidance that feels clear, personal, and low-stress",
-      "cta": "Get a Quote"
+      "title": "What it's like to work with us"
     },
     "faq": {
-      "eyebrow": "Frequently asked",
-      "title": "Straight answers for quotes, coverage, and proof requests",
-      "description": "Real questions we hear from clients every week — answered plainly, so you know what to expect before you reach out.",
-      "fastPathEyebrow": "Need the fast path?",
-      "fastPathHeading": "Start with the right request.",
-      "fastPathBody": "Use the quote flow if you are looking for coverage. Use the proof request flow if your bank, lender, or a business partner needs paperwork.",
-      "startQuoteCta": "Start a quote",
-      "requestProofCta": "Request proof of insurance"
+      "title": "Questions we hear most often"
     },
     "productGrid": {
-      "eyebrow": "Coverage lines",
       "title": "Let's Shop It Out",
-      "description": "We shop Farmers and the other carriers listed on this site so you can compare coverage options that fit your situation.",
+      "description": "We shop Farmers and other carriers so you can compare options that fit your situation. Choose a coverage to start a quote.",
       "personalTitle": "Personal Insurance",
       "personalDescription": "Coverage for your home, your car, and the people who matter most.",
       "commercialTitle": "Commercial Insurance",
       "commercialDescription": "Coverage built for the realities of running a business.",
-      "startQuote": "Start quote"
+      "bundleNote": "Many clients save by combining home, auto, and other coverage into one plan. We'll show you the options."
     },
     "expertGuides": {
-      "eyebrow": "Expert guides",
       "title": "Clear answers to common California insurance questions",
-      "description": "Straightforward, first-hand guidance from our team. Start with the question you actually need answered.",
-      "browseAll": "Browse all resources"
+      "description": "Written by our team in plain English. Start with the question you need answered.",
+      "browseAll": "See all guides and articles"
     },
     "coverageEvaluation": {
-      "badge": "Free evaluation",
       "heading": "Concerned about gaps in coverage?",
       "body": "We'll look at your current insurance for free — whether it's personal or business. Send us your policy paperwork and we'll check for gaps, overlaps, and ways to save. No commitment needed.",
       "emailSubject": "Free Coverage Evaluation",
@@ -142,39 +130,31 @@
       "scheduleCta": "Schedule a Review"
     },
     "carrierLogos": {
-      "eyebrow": "Carrier access",
-      "title": "A Sample of the Markets We Can Shop",
-      "description": "These logos are the {count} carrier partners listed on this site — the same roster you can open on the carriers page.",
-      "carrierLogoAlt": "{carrier} logo",
+      "title": "Carriers we work with",
+      "description": "Choose a carrier to see how we can help you with it.",
       "carrierLearnMore": "{carrier} insurance — learn more",
-      "seeAllCta": "See every carrier partner"
+      "seeAllCta": "See all {count} carriers"
     },
     "team": {
-      "eyebrow": "Meet our team",
       "title": "Local Agents Who Know Your Coverage",
       "seHablaEspanol": "Se habla Español",
       "emailAgent": "Email {name}",
       "meetAgent": "Meet {name}",
-      "emailShort": "Email",
-      "learnMore": "Learn more",
-      "viewDirectory": "See the full team directory"
+      "viewDirectory": "See the whole team"
     },
     "ctaBanner": {
-      "eyebrow": "Free quote",
       "title": "Ready to Get Started?",
       "description": "Get a free quote today and see what options are available for you.",
-      "coverageLines": "Home • Auto • Life • Business",
-      "region": "Southern California",
       "cta": "Get Your Free Quote"
     },
     "leftover": {
-      "unknownAgent": "That old agent link is not a person on this homepage. We do not invent a teammate.",
-      "knownAgent": "This is the agency homepage, not {name}'s private inbox.",
+      "unknownAgent": "We don't recognize the agent in that link. You can see the whole team on this page.",
+      "knownAgent": "This is the agency homepage. Looking for {name}?",
       "knownAgentCta": "Open {name}'s page",
-      "unknownProduct": "We do not invent a coverage line for that old product link.",
-      "knownProduct": "This homepage is not a quote form, and that line is not among the products above. {name} is listed — request it from the quote page.",
+      "unknownProduct": "We don't recognize the coverage type in that link. Choose one of the coverages on this page.",
+      "knownProduct": "Looking for {name}? You can request a quote online.",
       "knownProductCta": "Request a {name} quote",
-      "knownHeroProduct": "This homepage is not a quote form. {name} is selected above so you can start from there.",
+      "knownHeroProduct": "{name} is selected above. Add your ZIP code to start, or go straight to the quote form.",
       "knownHeroProductCta": "Request a {name} quote",
       "reset": "Show the regular homepage"
     },
@@ -192,7 +172,9 @@
       "googleReviewsBody": "Read or leave a review on the agency Google listing. This page does not publish a star rating.",
       "quotedFrom": "Quoted from {source}",
       "emptyHeading": "No client quotes are listed here.",
-      "emptyBody": "You can still read or leave a Google review from the agency listing."
+      "emptyBody": "You can still read or leave a Google review from the agency listing.",
+      "previous": "Previous client review",
+      "next": "Next client review"
     }
   },
   "about": {
@@ -564,7 +546,7 @@
   },
   "valueProps": {
     "seamless": {
-      "title": "Seamless Experience",
+      "title": "Help at every step",
       "description": "We walk you through every step, follow up fast, and make getting covered simple."
     },
     "personalized": {
@@ -572,7 +554,7 @@
       "description": "We build a plan around your life — your home, your car, your business, and your future."
     },
     "expert": {
-      "title": "Expert Advice",
+      "title": "Straight answers",
       "description": "Our team gives you straight answers so you can pick the right plan."
     },
     "topRated": {
@@ -618,72 +600,32 @@
   },
   "heroHelp": {
     "home": {
-      "headline": "Show us where you are in the home process.",
-      "description": "Buying a home? Refinancing? Need paperwork for your lender? Pick the path that fits your situation.",
-      "reason1": "Buying or refinancing a home",
-      "reason2": "Bundle home + auto",
-      "reason3": "Proof for your bank or closing"
+      "description": "Buying, refinancing, or wondering if bundling with auto makes sense? We'll go through the options with you."
     },
     "auto": {
-      "headline": "Pick the auto path that matches your situation.",
-      "description": "Most people shopping for auto insurance want one of three things: a lower price, help adding or removing a driver, or quick proof of coverage.",
-      "reason1": "New or replacement vehicle",
-      "reason2": "Teen or family drivers",
-      "reason3": "ID cards or proof for your bank"
+      "description": "Replacing a car, adding a driver, or looking for a lower price? We'll compare options with you."
     },
     "renters": {
-      "headline": "Renters coverage should feel fast, affordable, and clean.",
-      "description": "Most renters are either moving in, combining with auto insurance, or getting proof for their landlord.",
-      "reason1": "Apartment move-in",
-      "reason2": "Bundle with auto",
-      "reason3": "Landlord proof request"
+      "description": "Moving in, or need proof of coverage for your landlord? We can also look at renters together with your auto policy."
     },
     "life": {
-      "headline": "Life coverage starts with who you are protecting.",
-      "description": "Your privacy comes first. We only see what we need to help you — never your full personal details. The process is quick and simple.",
-      "reason1": "Growing family",
-      "reason2": "Replace lost income",
-      "reason3": "Review a plan you already have"
+      "description": "Growing family, replacing lost income, or reviewing a plan you already have? We start with who you want to protect."
     },
     "umbrella": {
-      "headline": "Umbrella coverage is about protecting the gaps most people miss.",
-      "description": "Umbrella insurance adds extra protection on top of your home and auto plans. It helps cover big costs your other insurance might not fully handle.",
-      "reason1": "Extra protection on top of your other plans",
-      "reason2": "Homes, rentals, or more to protect",
-      "reason3": "Make sure all your plans work together"
+      "description": "Umbrella insurance adds extra protection on top of your home and auto plans. We start by looking at what you already have."
     },
     "business": {
-      "headline": "Start with the business situation, not just the policy name.",
-      "description": "Business insurance is easier when we start with how your company works, not just a list of policy names.",
-      "reason1": "New business or renewal",
-      "reason2": "Proof of insurance for others you work with",
-      "reason3": "Changes to staff, vehicles, or property"
+      "description": "New business, a renewal, or changes to staff, vehicles, or property? We start with how your company works."
     }
   },
   "heroSection": {
-    "tagline": "We Specialize in",
-    "word1": "Home",
-    "word2": "Auto",
-    "word3": "Life",
-    "word4": "Business",
-    "word5": "You",
-    "insuranceSuffix": "Insurance",
-    "guidanceSubtitle": "Tell us what you need and we'll guide you to the right coverage.",
-    "submitZipPrompt": "Submit your zip code to get started.",
-    "zipPlaceholder": "Enter ZIP code",
-    "bundleTitle": "Bundle and save",
-    "bundleBody": "Many clients save by combining home, auto, and other coverage into one plan. We'll show you the options.",
     "bundleSince": "Serving Southern California since {year}",
-    "needProofTitle": "Need proof instead?",
-    "needProofBody": "If your bank, landlord, or business partner needs insurance paperwork, skip the quote and request it here.",
-    "startProofRequest": "Start proof request",
-    "getQuote": "Get a quote",
-    "startQuote": "Start Quote",
+    "startQuote": "Start a quote",
     "reviewCount": "Since 1994",
     "ratingAria": "Serving Southern California since 1994",
     "sinceFounded": "Serving Southern California since {year}",
-    "zipLabel": "ZIP code",
-    "zipLeftover": "Enter a 5-digit U.S. ZIP, or leave it blank. We will not invent a ZIP code.",
+    "zipLabel": "ZIP code (optional)",
+    "zipLeftover": "Enter a 5-digit U.S. ZIP code, or leave it blank.",
     "erinTitle": "Owner & Principal Agent",
     "primaryProducerLabel": "Main producer",
     "producerProofLabel": "Client focus",
@@ -692,10 +634,13 @@
     "producerProofTwo": "Fast call, quote, and proof-of-insurance handoff",
     "meetPrimaryProducer": "Meet {name}",
     "callPrimaryProducer": "Call {name}",
-    "locationBadge": "Southern California",
     "farmersLabel": "Farmers Insurance",
     "meetErin": "Meet Erin",
-    "contactLabel": "Contact"
+    "headline": "Insurance guidance from a local team that knows Southern California.",
+    "subtitle": "Choose what you want to insure and add your ZIP. A licensed agent follows up within one business day.",
+    "productQuestion": "What do you want to insure?",
+    "proofPrompt": "Need proof of insurance for a bank or landlord?",
+    "proofLink": "Request it here"
   },
   "reviewRequest": {
     "inlineHeading": "Happy with our service?",
@@ -909,7 +854,7 @@
       "firstName": "First name is required.",
       "lastName": "Last name is required.",
       "fullName": "Your name is required.",
-    "phoneRequiredForTexts": "Enter a phone number to receive texts.",
+      "phoneRequiredForTexts": "Enter a phone number to receive texts.",
       "phoneInvalid": "Enter a valid phone number.",
       "email": "Enter a valid email address.",
       "addressLength": "Address must be under 200 characters.",

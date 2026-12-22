@@ -1,14 +1,7 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { getIcon } from "@/components/ui/icon-registry";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { Link } from "@/i18n/navigation";
-import { tap } from "@/lib/haptics";
-import { buildTrackedHref } from "@/lib/tracking";
 
 type ValuePropKey = "seamless" | "personalized" | "expert" | "topRated";
 const valuePropKeys: ValuePropKey[] = ["seamless", "personalized", "expert", "topRated"];
@@ -24,47 +17,29 @@ export function ValuePropsSection() {
   const tItems = useTranslations("valueProps");
 
   return (
-    <section className="grain-overlay section-muted-bg relative overflow-hidden py-20 sm:py-24">
-      <div className="section-glow absolute inset-x-0 top-0 h-56" />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow={tSection("eyebrow")}
-          title={tSection("title")}
-          align="center"
-        />
-        <div className="mt-12 grid auto-rows-fr gap-6 sm:grid-cols-2 xl:grid-cols-4">
-          {valuePropKeys.map((key, index) => {
+    <section className="bg-white py-14 sm:py-20">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:px-8">
+        <SectionHeading title={tSection("title")} />
+        <ul className="grid gap-x-10 gap-y-6 sm:grid-cols-2 sm:gap-y-8">
+          {valuePropKeys.map((key) => {
             const Icon = getIcon(valuePropIcons[key]);
-            const title = tItems(`${key}.title`);
-            const description = tItems(`${key}.description`);
             return (
-              <motion.div
-                key={key}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1], delay: index * 0.08 }}
-              >
-                <Link
-                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                  href={buildTrackedHref("/quote", { entry: `value-prop-${key}` }) as any}
-                  onClick={() => { tap(); }}
-                  className="card-accent-strip card-elevated group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-gray-200/80 p-6 hover:border-blue/35"
-                >
-                  <div className="icon-glow flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-light text-blue">
-                    <Icon className="h-7 w-7" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-6 font-display text-xl font-bold text-gray-900">{title}</h3>
-                  <p className="mt-3 flex-1 text-sm leading-7 text-gray-600">{description}</p>
-                  <span className="mt-4 inline-flex items-center gap-2 text-[13px] font-semibold text-blue transition-[gap] duration-150 group-hover:gap-3">
-                    {tSection("cta")}
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                  </span>
-                </Link>
-              </motion.div>
+              <li key={key} className="flex gap-4">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-light text-blue">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <h3 className="font-display text-lg font-bold text-gray-900">
+                    {tItems(`${key}.title`)}
+                  </h3>
+                  <p className="mt-1 text-base leading-7 text-gray-600">
+                    {tItems(`${key}.description`)}
+                  </p>
+                </div>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
     </section>
   );

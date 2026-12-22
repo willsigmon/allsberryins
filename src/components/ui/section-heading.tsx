@@ -21,7 +21,7 @@ export function SectionHeading({
       {eyebrow ? (
         <p className="text-sm font-semibold uppercase tracking-[0.28em] text-blue">{eyebrow}</p>
       ) : null}
-      <HeadingTag className="mt-3 font-display text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+      <HeadingTag className={cn("text-balance font-display text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl", eyebrow && "mt-3")}>
         {title}
       </HeadingTag>
       <div className="heading-gradient mx-auto mt-4 h-1 w-16 rounded-full" style={align === "left" ? { marginLeft: 0 } : undefined} />

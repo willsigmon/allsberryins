@@ -1,79 +1,54 @@
-"use client";
-
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
 
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Link } from "@/i18n/navigation";
 import { listedCarrierCount, carrierPartners } from "@/lib/site-data";
 import { slugify } from "@/lib/utils";
 
-const INITIAL_VISIBLE_CARRIERS = 10;
+const HOMEPAGE_CARRIER_COUNT = 10;
 
 export function CarrierLogosSection() {
   const t = useTranslations("home.carrierLogos");
-  const [expanded, setExpanded] = useState(false);
-
-  const visibleCarriers = expanded
-    ? carrierPartners
-    : carrierPartners.slice(0, INITIAL_VISIBLE_CARRIERS);
-  const hasMoreCarriers = carrierPartners.length > INITIAL_VISIBLE_CARRIERS;
 
   return (
-    <section className="scene-band-seam grain-overlay bg-white py-20 sm:py-24">
+    <section className="bg-white py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow={t("eyebrow")}
-          title={t("title")}
-          description={t("description", { count: listedCarrierCount })}
-          align="center"
-        />
+        <SectionHeading title={t("title")} description={t("description")} align="center" />
 
-        <div className="mt-12 grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5">
-          {visibleCarriers.map((carrier) => (
-            <Link
-              key={carrier.name}
-              // eslint-disable-next-line @typescript-eslint/no-explicit-any
-              href={`/carriers/${slugify(carrier.name)}` as any}
-              aria-label={t("carrierLearnMore", { carrier: carrier.name })}
-              className="card-elevated flex min-h-[5rem] items-center gap-3 rounded-2xl border border-gray-200/80 px-4 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue hover:border-blue/40"
-            >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-[rgba(255,255,255,0.96)] p-1.5">
-                <Image
-                  src={carrier.logoSrc}
-                  alt={t("carrierLogoAlt", { carrier: carrier.name })}
-                  width={40}
-                  height={40}
-                  sizes="40px"
-                  className="h-full w-full object-contain"
-                />
-              </div>
-              <span className="text-sm font-semibold leading-snug text-gray-900">
-                {carrier.name}
-              </span>
-            </Link>
+        <ul className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:grid-cols-3 lg:grid-cols-5">
+          {carrierPartners.slice(0, HOMEPAGE_CARRIER_COUNT).map((carrier) => (
+            <li key={carrier.name}>
+              <Link
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                href={`/carriers/${slugify(carrier.name)}` as any}
+                aria-label={t("carrierLearnMore", { carrier: carrier.name })}
+                className="flex h-full min-h-[4.5rem] items-center gap-3 rounded-2xl border border-gray-200 bg-white px-3 py-3 transition-[border-color,background-color] duration-200 hover:border-blue/45 hover:bg-blue-light/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue sm:px-4"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-white/95 p-1.5">
+                  <Image
+                    src={carrier.logoSrc}
+                    alt=""
+                    width={40}
+                    height={40}
+                    sizes="40px"
+                    className="h-full w-full object-contain"
+                  />
+                </span>
+                <span className="min-w-0 text-sm font-semibold leading-snug text-gray-900">
+                  {carrier.name}
+                </span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          {hasMoreCarriers ? (
-            <button
-              type="button"
-              aria-expanded={expanded}
-              onClick={() => setExpanded((current) => !current)}
-              className="editorial-btn inline-flex min-h-11 items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold text-navy"
-            >
-              {expanded
-                ? `Show top ${INITIAL_VISIBLE_CARRIERS} carriers`
-                : `Show all ${carrierPartners.length} carriers`}
-            </button>
-          ) : null}
+        <div className="mt-6 text-center sm:mt-8">
           <Link
             href="/carriers"
-            className="inline-flex min-h-11 items-center justify-center rounded-full border border-navy/25 px-5 py-2.5 text-sm font-semibold text-navy transition-colors hover:border-navy/50 hover:bg-blue-light/50"
+            className="editorial-btn inline-flex min-h-12 items-center justify-center rounded-full px-6 text-base font-bold text-gray-900"
           >
-            {t("seeAllCta")} →
+            {t("seeAllCta", { count: listedCarrierCount })}
           </Link>
         </div>
       </div>

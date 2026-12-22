@@ -215,13 +215,13 @@ export default async function Home({ params, searchParams }: HomePageProps) {
       ) : null}
       <ReviewTicker />
       <TrustBar />
-      <ValuePropsSection />
-      <FaqSection />
       <ProductGridSection />
-      <ExpertGuidesSection />
+      <ValuePropsSection />
       <CoverageEvaluationCta />
       <CarrierLogosSection />
       <TeamSection />
+      <ExpertGuidesSection />
+      <FaqSection />
       <CtaBanner />
     </>
   );

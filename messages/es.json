@@ -26,7 +26,7 @@
     "continue": "Continuar"
   },
   "common": {
-  "phone": "Teléfono",
+    "phone": "Teléfono",
     "phoneLabel": "{phone}",
     "email": "Correo",
     "emailUs": "Escríbanos",
@@ -96,44 +96,32 @@
     "trustBar": {
       "yearsUnit": "Años",
       "yearsLabel": "Sirviendo al Sur de California",
-      "teamUnit": "Agentes nombrados",
-      "teamLabel": "En este sitio",
+      "teamUnit": "Personas",
+      "teamLabel": "En nuestro equipo",
       "carriersUnit": "Aseguradoras",
-      "carriersLabel": "Socios listados"
+      "carriersLabel": "Con las que trabajamos"
     },
     "valueProps": {
-      "eyebrow": "Por qué nos eligen",
-      "title": "Asesoría de seguros clara, personal y sin estrés",
-      "cta": "Obtener Cotización"
+      "title": "Cómo es trabajar con nosotros"
     },
     "faq": {
-      "eyebrow": "Preguntas frecuentes",
-      "title": "Respuestas claras sobre cotizaciones, cobertura y comprobantes",
-      "description": "Preguntas reales que escuchamos de nuestros clientes cada semana — respondidas con claridad, para que sepa qué esperar antes de contactarnos.",
-      "fastPathEyebrow": "¿La ruta rápida?",
-      "fastPathHeading": "Empiece con la solicitud correcta.",
-      "fastPathBody": "Use la ruta de cotización si busca cobertura. Use la ruta de comprobante si su banco, prestamista o socio necesita documentación.",
-      "startQuoteCta": "Comenzar cotización",
-      "requestProofCta": "Solicitar comprobante de seguro"
+      "title": "Las preguntas que más escuchamos"
     },
     "productGrid": {
-      "eyebrow": "Líneas de cobertura",
       "title": "Comparemos el Mercado",
-      "description": "Comparamos Farmers y las demás aseguradoras listadas en este sitio para que pueda revisar opciones de cobertura que encajen con su situación.",
+      "description": "Cotizamos con Farmers y otras aseguradoras para que compare opciones que encajen con su situación. Elija una cobertura para comenzar.",
       "personalTitle": "Seguro Personal",
       "personalDescription": "Cobertura para su casa, su auto y las personas que más le importan.",
       "commercialTitle": "Seguro Comercial",
       "commercialDescription": "Cobertura diseñada para lo que realmente implica manejar un negocio.",
-      "startQuote": "Comenzar cotización"
+      "bundleNote": "Muchos clientes ahorran al combinar casa, auto y otras coberturas en un solo plan. Le mostramos sus opciones."
     },
     "expertGuides": {
-      "eyebrow": "Guías expertas",
       "title": "Respuestas claras a preguntas de seguros en California",
-      "description": "Orientación clara y de primera mano de nuestro equipo. Empiece por la pregunta que realmente necesita responder.",
-      "browseAll": "Ver todos los recursos"
+      "description": "Escritas por nuestro equipo en lenguaje sencillo (en inglés). Empiece por la pregunta que necesita responder.",
+      "browseAll": "Ver todas las guías y artículos"
     },
     "coverageEvaluation": {
-      "badge": "Evaluación gratuita",
       "heading": "¿Le preocupan vacíos en su cobertura?",
       "body": "Revisamos su seguro actual sin costo — personal o de negocio. Envíenos su póliza y buscamos vacíos, duplicados y formas de ahorrar. Sin compromiso.",
       "emailSubject": "Evaluación Gratuita de Cobertura",
@@ -142,39 +130,31 @@
       "scheduleCta": "Agendar Revisión"
     },
     "carrierLogos": {
-      "eyebrow": "Acceso a aseguradoras",
-      "title": "Una Muestra de los Mercados Que Podemos Comparar",
-      "description": "Estos logotipos son las {count} aseguradoras asociadas que aparecen en este sitio — el mismo listado de la página de aseguradoras.",
-      "carrierLogoAlt": "Logotipo de {carrier}",
+      "title": "Aseguradoras con las que trabajamos",
+      "description": "Elija una aseguradora para ver cómo podemos ayudarle.",
       "carrierLearnMore": "Seguros {carrier} — más información",
-      "seeAllCta": "Ver todas las aseguradoras"
+      "seeAllCta": "Ver las {count} aseguradoras"
     },
     "team": {
-      "eyebrow": "Conozca a nuestro equipo",
       "title": "Agentes Locales Que Conocen Su Cobertura",
       "seHablaEspanol": "Se habla Español",
       "emailAgent": "Escribir a {name}",
       "meetAgent": "Conozca a {name}",
-      "emailShort": "Correo",
-      "learnMore": "Ver más",
-      "viewDirectory": "Ver el directorio del equipo"
+      "viewDirectory": "Ver todo el equipo"
     },
     "ctaBanner": {
-      "eyebrow": "Cotización gratis",
       "title": "¿Listo para empezar?",
       "description": "Obtenga una cotización gratuita hoy y vea las opciones disponibles para usted.",
-      "coverageLines": "Casa • Auto • Vida • Negocio",
-      "region": "Sur de California",
       "cta": "Cotización Gratis"
     },
     "leftover": {
-      "unknownAgent": "Ese enlace de agente no es una persona en esta página de inicio. No inventamos a un compañero.",
-      "knownAgent": "Esta es la página de inicio de la agencia, no la bandeja privada de {name}.",
+      "unknownAgent": "No reconocemos al agente de ese enlace. Puede ver a todo el equipo en esta página.",
+      "knownAgent": "Esta es la página de inicio de la agencia. ¿Busca a {name}?",
       "knownAgentCta": "Abrir la página de {name}",
-      "unknownProduct": "No inventamos una línea de cobertura para ese enlace de producto.",
-      "knownProduct": "Esta página de inicio no es un formulario de cotización, y esa línea no está arriba. {name} sí está listada: solicítela desde la página de cotización.",
+      "unknownProduct": "No reconocemos el tipo de cobertura de ese enlace. Elija una de las coberturas de esta página.",
+      "knownProduct": "¿Busca {name}? Puede solicitar una cotización en línea.",
       "knownProductCta": "Solicitar una cotización de {name}",
-      "knownHeroProduct": "Esta página de inicio no es un formulario de cotización. {name} queda seleccionada arriba para que pueda empezar desde ahí.",
+      "knownHeroProduct": "{name} ya está seleccionado arriba. Agregue su código postal para comenzar o vaya directo al formulario.",
       "knownHeroProductCta": "Solicitar una cotización de {name}",
       "reset": "Ver la página de inicio habitual"
     },
@@ -192,7 +172,9 @@
       "googleReviewsBody": "Lea o deje una reseña en el perfil de Google de la agencia. Esta página no publica una calificación de estrellas.",
       "quotedFrom": "Citado de {source}",
       "emptyHeading": "No hay citas de clientes listadas aquí.",
-      "emptyBody": "Aun así puede leer o dejar una reseña de Google en el perfil de la agencia."
+      "emptyBody": "Aun así puede leer o dejar una reseña de Google en el perfil de la agencia.",
+      "previous": "Reseña anterior",
+      "next": "Siguiente reseña"
     }
   },
   "about": {
@@ -564,7 +546,7 @@
   },
   "valueProps": {
     "seamless": {
-      "title": "Experiencia Sin Complicaciones",
+      "title": "Ayuda en cada paso",
       "description": "Le guiamos paso a paso, damos seguimiento rápido y hacemos que obtener cobertura sea sencillo."
     },
     "personalized": {
@@ -572,7 +554,7 @@
       "description": "Construimos un plan a la medida de su vida — su casa, su auto, su negocio y su futuro."
     },
     "expert": {
-      "title": "Consejo Experto",
+      "title": "Respuestas claras",
       "description": "Nuestro equipo le da respuestas claras para que elija el plan correcto."
     },
     "topRated": {
@@ -618,72 +600,32 @@
   },
   "heroHelp": {
     "home": {
-      "headline": "Díganos en qué punto está del proceso de su casa.",
-      "description": "¿Comprando casa? ¿Refinanciando? ¿Necesita documentación para su prestamista? Elija la ruta que mejor le sirva.",
-      "reason1": "Comprando o refinanciando una casa",
-      "reason2": "Combinar casa + auto",
-      "reason3": "Comprobante para su banco o cierre"
+      "description": "¿Va a comprar, refinanciar o quiere saber si le conviene combinar con auto? Repasamos las opciones con usted."
     },
     "auto": {
-      "headline": "Elija la ruta de auto que coincida con su situación.",
-      "description": "La mayoría busca una de tres cosas en su seguro de auto: mejor precio, ayuda para agregar o quitar un conductor, o comprobante rápido de cobertura.",
-      "reason1": "Vehículo nuevo o de reemplazo",
-      "reason2": "Conductores jóvenes o familiares",
-      "reason3": "Tarjetas de seguro o comprobante"
+      "description": "¿Cambia de auto, agrega un conductor o busca un mejor precio? Comparamos opciones con usted."
     },
     "renters": {
-      "headline": "El seguro de inquilino debe ser rápido, asequible y sencillo.",
-      "description": "La mayoría de inquilinos está mudándose, combinando con seguro de auto o necesitando comprobante para su arrendador.",
-      "reason1": "Mudanza a un apartamento",
-      "reason2": "Combinar con auto",
-      "reason3": "Comprobante para el arrendador"
+      "description": "¿Se va a mudar o su arrendador le pide un comprobante? También podemos revisar el seguro de inquilino junto con el de auto."
     },
     "life": {
-      "headline": "El seguro de vida empieza por quién quiere proteger.",
-      "description": "Su privacidad es primero. Solo vemos lo necesario para ayudarle — nunca todos sus datos personales. El proceso es rápido y sencillo.",
-      "reason1": "Familia creciendo",
-      "reason2": "Reemplazar ingresos perdidos",
-      "reason3": "Revisar un plan que ya tiene"
+      "description": "¿Crece su familia, quiere reemplazar ingresos o revisar un plan que ya tiene? Empezamos por quién quiere proteger."
     },
     "umbrella": {
-      "headline": "El seguro sombrilla protege los vacíos que muchos pasan por alto.",
-      "description": "El seguro sombrilla agrega protección extra sobre su seguro de casa y auto. Ayuda a cubrir costos grandes que sus otros seguros quizá no cubran por completo.",
-      "reason1": "Protección extra sobre sus otros planes",
-      "reason2": "Casas, propiedades rentadas u otros bienes",
-      "reason3": "Asegurar que todos sus planes trabajen juntos"
+      "description": "El seguro sombrilla agrega protección extra sobre su seguro de casa y auto. Empezamos por revisar lo que ya tiene."
     },
     "business": {
-      "headline": "Empezamos por la situación del negocio, no solo el nombre de la póliza.",
-      "description": "El seguro comercial es más fácil cuando empezamos por cómo trabaja su empresa, no por una lista de nombres de pólizas.",
-      "reason1": "Negocio nuevo o renovación",
-      "reason2": "Comprobante para otras empresas con las que trabaja",
-      "reason3": "Cambios en personal, vehículos o propiedad"
+      "description": "¿Negocio nuevo, renovación o cambios en personal, vehículos o propiedad? Empezamos por cómo trabaja su empresa."
     }
   },
   "heroSection": {
-    "tagline": "Nos especializamos en seguros de",
-    "word1": "Casa",
-    "word2": "Auto",
-    "word3": "Vida",
-    "word4": "Negocio",
-    "word5": "Usted",
-    "insuranceSuffix": "",
-    "guidanceSubtitle": "Díganos lo que necesita y le guiamos a la cobertura correcta.",
-    "submitZipPrompt": "Ingrese su código postal para empezar.",
-    "zipPlaceholder": "Código postal",
-    "bundleTitle": "Combine y ahorre",
-    "bundleBody": "Muchos clientes ahorran al combinar casa, auto y otras coberturas en un solo plan. Le mostramos sus opciones.",
     "bundleSince": "Sirviendo al Sur de California desde {year}",
-    "needProofTitle": "¿Necesita comprobante?",
-    "needProofBody": "Si su banco, arrendador o socio comercial necesita documentación del seguro, omita la cotización y solicítela aquí.",
-    "startProofRequest": "Solicitar comprobante",
-    "getQuote": "Obtener cotización",
-    "startQuote": "Comenzar Cotización",
+    "startQuote": "Cotizar",
     "reviewCount": "Desde 1994",
     "ratingAria": "Sirviendo al Sur de California desde 1994",
     "sinceFounded": "Sirviendo al Sur de California desde {year}",
-    "zipLabel": "Código postal",
-    "zipLeftover": "Ingrese un código postal de 5 dígitos de EE. UU., o déjelo en blanco. No inventamos un ZIP.",
+    "zipLabel": "Código postal (opcional)",
+    "zipLeftover": "Ingrese un código postal de 5 dígitos de EE. UU. o déjelo en blanco.",
     "erinTitle": "Dueña y Agente Principal",
     "primaryProducerLabel": "Productor principal",
     "producerProofLabel": "Enfoque al cliente",
@@ -692,10 +634,13 @@
     "producerProofTwo": "Seguimiento rápido para llamadas, cotizaciones y comprobantes",
     "meetPrimaryProducer": "Conozca a {name}",
     "callPrimaryProducer": "Llamar a {name}",
-    "locationBadge": "Sur de California",
     "farmersLabel": "Farmers Insurance",
     "meetErin": "Conozca a Erin",
-    "contactLabel": "Contacto"
+    "headline": "Asesoría de seguros de un equipo local que conoce el Sur de California.",
+    "subtitle": "Elija qué quiere asegurar y agregue su código postal. Un agente con licencia le responde en un día hábil.",
+    "productQuestion": "¿Qué quiere asegurar?",
+    "proofPrompt": "¿Necesita un comprobante de seguro para su banco o arrendador?",
+    "proofLink": "Solicítelo aquí"
   },
   "reviewRequest": {
     "inlineHeading": "¿Le gustó nuestro servicio?",
@@ -909,7 +854,7 @@
       "firstName": "El nombre es obligatorio.",
       "lastName": "El apellido es obligatorio.",
       "fullName": "Su nombre es obligatorio.",
-    "phoneRequiredForTexts": "Ingrese un teléfono para recibir mensajes de texto.",
+      "phoneRequiredForTexts": "Ingrese un teléfono para recibir mensajes de texto.",
       "phoneInvalid": "Ingrese un teléfono válido.",
       "email": "Ingrese un correo válido.",
       "addressLength": "La dirección debe tener menos de 200 caracteres.",

@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { SeoPageCard } from "@/components/ui/seo-page-card";
@@ -11,28 +10,22 @@ export async function ExpertGuidesSection() {
   const featuredPages = getFeaturedSeoPages();
 
   return (
-    <section className="bg-[linear-gradient(180deg,var(--white)_0%,rgba(0,102,179,0.04)_100%)] py-16 sm:py-20">
+    <section className="bg-white py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading
-            eyebrow={t("eyebrow")}
-            title={t("title")}
-            description={t("description")}
-          />
-          <Link
-            href="/resources"
-            className="inline-flex items-center gap-2 self-start text-sm font-bold text-blue transition hover:text-navy"
-          >
-            {t("browseAll")}
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
+        <SectionHeading title={t("title")} description={t("description")} />
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-3">
+        <div className="mt-8 grid gap-4 lg:grid-cols-3 lg:gap-6">
           {featuredPages.map((page) => (
             <SeoPageCard key={page.slug} page={page} />
           ))}
         </div>
+
+        <Link
+          href="/resources"
+          className="mt-4 inline-flex min-h-11 items-center text-base font-bold text-blue underline-offset-4 hover:underline"
+        >
+          {t("browseAll")}
+        </Link>
       </div>
     </section>
   );

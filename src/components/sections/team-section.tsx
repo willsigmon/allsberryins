@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { Globe, Handshake, Mail } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -30,108 +29,48 @@ const accentClasses: Record<AgentAccent, string> = {
   amber: "bg-[linear-gradient(145deg,#d97706_0%,#fbbf24_100%)]",
 };
 
-const ownerAgent = agents.find((a) => a.slug === "erin");
-const primaryProducerAgent = agents.find((a) => a.slug === primaryProducerSlug);
+const leadAgents: Array<{ agent: Agent; entry: string }> = agents.flatMap((agent) => {
+  switch (agent.slug) {
+    case "erin":
+      return [{ agent, entry: "owner-team-card" }];
+    case primaryProducerSlug:
+      return [{ agent, entry: "primary-producer-team-card" }];
+    default:
+      return [];
+  }
+});
 const teamAgents = agents.filter(
-  (a) => a.slug !== "erin" && a.slug !== primaryProducerSlug,
+  (agent) => !leadAgents.some((lead) => lead.agent.slug === agent.slug),
 );
 
 export function TeamSection() {
   const t = useTranslations("home.team");
-  const bio = useTranslations("agents.bios");
 
   return (
-    <section data-analytics-location="team" className="section-muted-bg py-20 sm:py-24" id="team">
+    <section data-analytics-location="team" className="section-muted-bg py-14 sm:py-20" id="team">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow={t("eyebrow")}
-          title={t("title")}
-          align="center"
-        />
+        <SectionHeading title={t("title")} align="center" />
 
-        {ownerAgent && (
-          <motion.article
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="hero-profile-shell relative mt-12 overflow-hidden rounded-[2rem] border border-white/14 p-8 text-white shadow-[0_28px_70px_-36px_rgba(0,32,92,0.65)] sm:p-10 lg:p-12"
-          >
-            <div className="brand-stripe absolute inset-x-0 top-0 h-1.5" />
-
-            <div className="relative grid items-center gap-8 lg:grid-cols-[auto_1fr_auto]">
-              {ownerAgent.photo ? (
-                <div className="relative mx-auto h-32 w-32 shrink-0 overflow-hidden rounded-full border-[3px] border-white/30 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.5)] lg:mx-0 lg:h-36 lg:w-36">
-                  <Image
-                    src={ownerAgent.photo.src}
-                    alt={ownerAgent.photo.alt}
-                    width={144}
-                    height={144}
-                    className="h-full w-full object-cover object-top"
-                  />
-                </div>
-              ) : (
-                <div className={cn("mx-auto flex h-32 w-32 shrink-0 items-center justify-center rounded-full text-4xl font-display font-extrabold text-white shadow-xl lg:mx-0", accentClasses[ownerAgent.accent])}>
-                  {ownerAgent.initials}
-                </div>
-              )}
-
-              <div className="text-center lg:text-left">
-                <h3 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-                  {ownerAgent.name}
-                </h3>
-                <p className="mt-1.5 text-sm font-semibold uppercase tracking-[0.24em] text-white/70">
-                  {ownerAgent.title}
-                </p>
-                <p className="mt-4 max-w-2xl text-base leading-7 text-white/80 lg:text-[15px]">
-                  {bio(ownerAgent.slug)}
-                </p>
-                <div className="mt-5 flex flex-wrap justify-center gap-2 lg:justify-start">
-                  {ownerAgent.specialties.map((specialty) => (
-                    <span key={specialty} className="rounded-full border border-white/14 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-white/86">
-                      {specialty}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex flex-wrap justify-center gap-3 lg:flex-col">
-                <a
-                  href={`mailto:${ownerAgent.email}`}
-                  className="editorial-btn-dark inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-white"
-                  onClick={tap}
-                >
-                  <Mail className="h-4 w-4" aria-hidden="true" />
-                  {t("emailAgent", { name: ownerAgent.firstName })}
-                </a>
-                <Link
-                  href={buildTrackedHref(`/agents/${ownerAgent.slug}`, { agent: ownerAgent.slug, entry: "owner-team-card" })}
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-gray-900 transition-colors hover:bg-blue-light"
-                  onClick={press}
-                >
-                  {t("meetAgent", { name: ownerAgent.firstName })}
-                  <Handshake className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </motion.article>
-        )}
-
-        {primaryProducerAgent ? (
-          <div className="mt-6">
-            <LeadershipCard agent={primaryProducerAgent} index={0} />
-          </div>
-        ) : null}
-
-        <div className="mt-6 grid auto-rows-fr gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {teamAgents.map((agent, index) => (
-            <TeamMemberCard key={agent.slug} agent={agent} index={index} />
+        <ul className="mt-8 grid gap-4 sm:mt-10 lg:grid-cols-2 lg:gap-6">
+          {leadAgents.map(({ agent, entry }) => (
+            <li key={agent.slug}>
+              <LeadAgentCard agent={agent} entry={entry} />
+            </li>
           ))}
-        </div>
-        <div className="mt-8 text-center">
+        </ul>
+
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:mt-6 lg:grid-cols-3 lg:gap-4">
+          {teamAgents.map((agent) => (
+            <li key={agent.slug}>
+              <TeamMemberRow agent={agent} />
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-6 text-center">
           <Link
             href="/agents"
-            className="inline-flex min-h-11 items-center justify-center text-sm font-semibold text-blue transition hover:text-gray-900"
+            className="inline-flex min-h-11 items-center justify-center text-base font-bold text-blue underline-offset-4 hover:underline"
             onClick={tap}
           >
             {t("viewDirectory")}
@@ -142,183 +81,98 @@ export function TeamSection() {
   );
 }
 
-function LeadershipCard({ agent, index }: { agent: Agent; index: number }) {
-  const t = useTranslations("home.team");
-  const bio = useTranslations("agents.bios");
+function AgentPortrait({ agent, className }: { agent: Agent; className: string }) {
+  if (!agent.photo) {
+    return (
+      <span
+        className={cn(
+          "flex shrink-0 items-center justify-center rounded-full font-display text-xl font-extrabold text-white",
+          accentClasses[agent.accent],
+          className,
+        )}
+        aria-hidden="true"
+      >
+        {agent.initials}
+      </span>
+    );
+  }
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.4, ease: "easeOut", delay: index * 0.08 }}
-      className="hero-profile-shell relative overflow-hidden rounded-[2rem] border border-white/14 p-8 text-white shadow-[0_24px_60px_-34px_rgba(0,32,92,0.6)] lg:p-10"
-    >
-      <div className="brand-stripe absolute inset-x-0 top-0 h-1.5" />
-      <div className="relative grid items-center gap-6 text-center sm:grid-cols-[auto_minmax(0,1fr)] sm:text-left lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-8">
-        {agent.photo ? (
-          <div className="relative mx-auto h-28 w-28 shrink-0 overflow-hidden rounded-full border-2 border-white/30 shadow-xl sm:mx-0">
-            <Image
-              src={agent.photo.src}
-              alt={agent.photo.alt}
-              width={112}
-              height={112}
-              className="h-full w-full object-cover object-top"
-            />
-          </div>
-        ) : (
-          <div
-            className={cn(
-              "mx-auto flex h-28 w-28 shrink-0 items-center justify-center rounded-full text-3xl font-display font-extrabold text-white shadow-xl sm:mx-0",
-              accentClasses[agent.accent],
-            )}
-          >
-            {agent.initials}
-          </div>
-        )}
-
-        <div className="min-w-0">
-          <h3 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
-            {agent.name}
-          </h3>
-          <p className="mt-1 text-sm font-semibold uppercase tracking-[0.24em] text-white/74">
-            {agent.title}
-          </p>
-          {agent.languages && agent.languages.length > 1 && (
-            <p className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-gold">
-              <Globe className="h-3.5 w-3.5" />
-              {t("seHablaEspanol")}
-            </p>
-          )}
-          <p className="mt-4 max-w-3xl text-sm leading-7 text-white/82">
-            {bio(agent.slug)}
-          </p>
-
-          <div className="mt-5 flex flex-wrap justify-center gap-2 sm:justify-start">
-            {agent.specialties.map((specialty) => (
-              <span
-                key={specialty}
-                className="rounded-full border border-white/14 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-white/86"
-              >
-                {specialty}
-              </span>
-            ))}
-          </div>
-
-        </div>
-
-        <div className="flex flex-wrap justify-center gap-3 sm:col-span-2 lg:col-span-1 lg:flex-col lg:items-stretch">
-          <a
-            href={`mailto:${agent.email}`}
-            className="editorial-btn-dark inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-bold text-white"
-            aria-label={t("emailAgent", { name: agent.firstName })}
-            onClick={tap}
-          >
-            <Mail className="h-4 w-4" aria-hidden="true" />
-            {t("emailAgent", { name: agent.firstName })}
-          </a>
-          <Link
-            href={buildTrackedHref(`/agents/${agent.slug}`, {
-              agent: agent.slug,
-              entry: "primary-producer-team-card",
-            })}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-gray-900 transition-colors hover:bg-blue-light"
-            onClick={press}
-          >
-            {t("meetAgent", { name: agent.firstName })}
-            <Handshake className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
-    </motion.article>
+    <span className={cn("shrink-0 overflow-hidden rounded-full", className)}>
+      <Image
+        src={agent.photo.src}
+        alt=""
+        width={96}
+        height={96}
+        className="h-full w-full object-cover object-top"
+      />
+    </span>
   );
 }
 
-function TeamMemberCard({ agent, index }: { agent: Agent; index: number }) {
+function SpanishNote({ agent, className }: { agent: Agent; className: string }) {
+  const t = useTranslations("home.team");
+
+  if (!agent.languages || agent.languages.length < 2) {
+    return null;
+  }
+
+  return <p className={cn("text-sm font-semibold", className)}>{t("seHablaEspanol")}</p>;
+}
+
+function LeadAgentCard({ agent, entry }: { agent: Agent; entry: string }) {
   const t = useTranslations("home.team");
   const bio = useTranslations("agents.bios");
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.36, ease: "easeOut", delay: index * 0.05 }}
-      className="card-elevated relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-gray-200/80 p-5"
-    >
-      <div className="brand-stripe absolute inset-x-0 top-0 h-1" />
-
+    <article className="hero-profile-shell flex h-full flex-col rounded-[1.75rem] border border-white/14 p-5 text-white sm:p-7">
       <div className="flex items-center gap-4">
-        {agent.photo ? (
-          <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border border-white shadow-lg">
-            <Image
-              src={agent.photo.src}
-              alt={agent.photo.alt}
-              width={64}
-              height={64}
-              className="h-full w-full object-cover object-top"
-            />
-          </div>
-        ) : (
-          <div
-            className={cn(
-              "flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-xl font-display font-extrabold text-white shadow-lg",
-              accentClasses[agent.accent],
-            )}
-          >
-            {agent.initials}
-          </div>
-        )}
+        <AgentPortrait agent={agent} className="h-20 w-20 border-2 border-white/30" />
         <div className="min-w-0">
-          <h3 className="font-display text-lg font-bold text-gray-900">{agent.name}</h3>
-          <p className="text-[11px] font-semibold text-blue">
-            {agent.title}
-          </p>
-          {agent.languages && agent.languages.length > 1 && (
-            <p className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-warm-accent-strong">
-              <Globe className="h-3 w-3" />
-              {t("seHablaEspanol")}
-            </p>
-          )}
+          <h3 className="font-display text-2xl font-extrabold tracking-tight">{agent.name}</h3>
+          <p className="mt-0.5 text-sm font-medium text-white/85">{agent.title}</p>
+          <SpanishNote agent={agent} className="mt-0.5 text-gold" />
         </div>
       </div>
-
-      <p className="mt-4 line-clamp-6 flex-1 text-sm leading-6 text-gray-600">
-        {bio(agent.slug)}
-      </p>
-
-      <Link
-        href={buildTrackedHref(`/agents/${agent.slug}`, {
-          agent: agent.slug,
-          entry: "team-card-learn-more",
-        })}
-        className="mt-2 text-sm font-semibold text-blue transition hover:text-gray-900"
-        onClick={tap}
-      >
-        {t("learnMore")} &rarr;
-      </Link>
-
-      <div className="mt-4 flex flex-wrap gap-3">
-        <a
-          href={`mailto:${agent.email}`}
-          className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-600 transition hover:border-blue hover:text-blue"
-          onClick={tap}
-        >
-          <Mail className="h-3.5 w-3.5" />
-          {t("emailShort")}
-        </a>
+      <p className="mt-4 flex-1 text-base leading-7 text-white/85">{bio(agent.slug)}</p>
+      <div className="mt-5 flex flex-wrap gap-3">
         <Link
-          href={buildTrackedHref(`/agents/${agent.slug}`, {
-            agent: agent.slug,
-            entry: "team-card",
-          })}
-          className="inline-flex items-center gap-1.5 rounded-full bg-navy px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-blue"
+          href={buildTrackedHref(`/agents/${agent.slug}`, { agent: agent.slug, entry })}
+          className="inline-flex min-h-11 items-center rounded-full bg-white px-5 text-sm font-bold text-gray-900 transition-colors hover:bg-blue-light"
           onClick={press}
         >
-          <Handshake className="h-3.5 w-3.5" />
           {t("meetAgent", { name: agent.firstName })}
         </Link>
+        <a
+          href={`mailto:${agent.email}`}
+          className="editorial-btn-dark inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-bold text-white"
+          onClick={tap}
+        >
+          <Mail className="h-4 w-4" aria-hidden="true" />
+          {t("emailAgent", { name: agent.firstName })}
+        </a>
       </div>
-    </motion.article>
+    </article>
+  );
+}
+
+function TeamMemberRow({ agent }: { agent: Agent }) {
+  return (
+    <Link
+      href={buildTrackedHref(`/agents/${agent.slug}`, { agent: agent.slug, entry: "team-card" })}
+      className="group flex h-full items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4 transition-[border-color,background-color] duration-200 hover:border-blue/45 hover:bg-blue-light/40"
+      onClick={press}
+    >
+      <AgentPortrait agent={agent} className="h-14 w-14" />
+      <div className="min-w-0 flex-1">
+        <h3 className="font-display text-lg font-bold leading-tight text-gray-900">{agent.name}</h3>
+        <p className="mt-0.5 text-sm text-gray-600">{agent.title}</p>
+        <SpanishNote agent={agent} className="text-warm-accent-strong" />
+      </div>
+      <ArrowRight
+        className="h-4 w-4 shrink-0 text-blue transition-transform group-hover:translate-x-0.5"
+        aria-hidden="true"
+      />
+    </Link>
   );
 }
