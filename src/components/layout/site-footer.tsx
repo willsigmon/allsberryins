@@ -39,8 +39,8 @@ export function SiteFooter() {
 
   return (
     <footer className="footer-mesh text-white">
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.2fr_0.8fr_0.8fr_1fr] lg:px-8">
-        <div>
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.2fr_0.8fr_0.8fr_1fr] lg:gap-12 lg:px-8 lg:py-16">
+        <div className="col-span-2 lg:col-span-1">
           <div className="flex items-center gap-3">
             <Image
               src="/media/brand/aia-logo.png"
@@ -86,27 +86,27 @@ export function SiteFooter() {
           ))}
         </FooterColumn>
 
-        <FooterColumn title={t("contactInfo")}>
-          <div className="space-y-4 text-sm text-white/75">
+        <FooterColumn title={t("contactInfo")} className="col-span-2 lg:col-span-1">
+          <div className="space-y-3 text-sm text-white/75">
             <div className="flex gap-3">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-white" />
+              <MapPin className="mt-1 h-4 w-4 shrink-0 text-white" />
               <a
                 href={agency.socials.google}
                 target="_blank"
                 rel="noreferrer"
-                className="transition hover:text-white"
+                className="block min-h-11 leading-6 transition hover:text-white"
               >
                 <p>{agency.addressLine1}</p>
                 <p>{agency.cityStateZip}</p>
               </a>
             </div>
             <div className="flex gap-3">
-              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-white" />
+              <Phone className="mt-3.5 h-4 w-4 shrink-0 text-white" />
               <div>
-                <a href={agency.phoneHref} className="transition hover:text-white">
+                <a href={agency.phoneHref} className="inline-flex min-h-11 items-center text-base font-semibold text-white transition hover:text-white/75">
                   {agency.phone}
                 </a>
-                <div className="mt-1 flex items-center gap-1.5 text-xs text-white/60">
+                <div className="flex items-center gap-1.5">
                   <MessageSquare className="h-3 w-3" />
                   {tCommon("callsAndTexts")}
                 </div>
@@ -114,8 +114,8 @@ export function SiteFooter() {
               </div>
             </div>
             <div className="flex gap-3">
-              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-white" />
-              <a href={agency.emailHref} className="transition hover:text-white">
+              <Mail className="mt-3.5 h-4 w-4 shrink-0 text-white" />
+              <a href={agency.emailHref} className="inline-flex min-h-11 items-center transition hover:text-white">
                 {tCommon("emailUs")}
               </a>
             </div>
@@ -125,31 +125,31 @@ export function SiteFooter() {
 
       <div className="footer-divider">
         <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-2 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-2 text-sm text-white/75 sm:flex-row sm:items-center sm:justify-between">
             <p>{t("copyright")}</p>
             <p>{agency.ownerLicense} • {agency.agencyLicense}</p>
           </div>
-          <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-white/50">
-            <Link href="/privacy" className="transition hover:text-white">
+          <div className="mt-2 flex flex-wrap items-center gap-x-5 text-sm text-white/75">
+            <Link href="/privacy" className="inline-flex min-h-11 items-center transition hover:text-white">
               {t("privacy")}
             </Link>
-            <Link href="/terms" className="transition hover:text-white">
+            <Link href="/terms" className="inline-flex min-h-11 items-center transition hover:text-white">
               {t("terms")}
             </Link>
             <a
               href="https://www.farmers.com/accessibility/"
               target="_blank"
               rel="noreferrer"
-              className="transition hover:text-white"
+              className="inline-flex min-h-11 items-center transition hover:text-white"
             >
               {t("accessibility")}
             </a>
             <span className="hidden sm:inline text-white/20">|</span>
-            <span className="inline-flex items-center gap-1.5 text-white/60">
+            <span className="inline-flex min-h-11 items-center gap-1.5">
               <Lock className="h-3 w-3" />
               {t("sslEncrypted")}
             </span>
-            <span className="inline-flex items-center gap-1.5 text-white/60">
+            <span className="inline-flex min-h-11 items-center gap-1.5">
               <ShieldCheck className="h-3 w-3" />
               {t("wcagAccessible")}
             </span>
@@ -162,14 +162,15 @@ export function SiteFooter() {
 
 type FooterColumnProps = {
   title: string;
+  className?: string;
   children: React.ReactNode;
 };
 
-function FooterColumn({ title, children }: FooterColumnProps) {
+function FooterColumn({ title, className, children }: FooterColumnProps) {
   return (
-    <div>
-      <h3 className="text-sm font-semibold uppercase tracking-[0.28em] text-white/60">{title}</h3>
-      <div className="mt-5 grid gap-3">{children}</div>
+    <div className={className}>
+      <h3 className="font-display text-base font-bold text-white">{title}</h3>
+      <div className="mt-2 grid lg:mt-3">{children}</div>
     </div>
   );
 }
@@ -179,14 +180,14 @@ function FooterTextLink({ href, children }: { href: string; children: React.Reac
   const isExternal = href.startsWith("http");
   if (isExternal) {
     return (
-      <a href={href} className="text-sm text-white/75 transition hover:text-white">
+      <a href={href} className="inline-flex min-h-11 items-center text-sm text-white/75 transition hover:text-white lg:min-h-9">
         {children}
       </a>
     );
   }
   return (
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    <Link href={href as any} className="text-sm text-white/75 transition hover:text-white">
+    <Link href={href as any} className="inline-flex min-h-11 items-center text-sm text-white/75 transition hover:text-white lg:min-h-9">
       {children}
     </Link>
   );
@@ -208,7 +209,7 @@ function SocialLink({
       rel="noreferrer"
       aria-label={label}
       onClick={() => { tap(); }}
-      className="social-glow inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/80 transition hover:text-white"
+      className="social-glow inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/80 transition hover:text-white"
     >
       {children}
     </a>
