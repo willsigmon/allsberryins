@@ -141,6 +141,7 @@ export const organizationSchema = {
     agency.socials.instagram,
     agency.socials.linkedin,
     agency.socials.google,
+    "https://agents.farmers.com/ca/corona/erin-allsberry/",
   ],
   ...(erin ? { founder: { "@id": absoluteUrl("/about#erin-allsberry") } } : {}),
   ...(aggregateRating ? { aggregateRating } : {}),
