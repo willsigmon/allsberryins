@@ -265,6 +265,7 @@ export function HeroSection({ initialProduct }: HeroSectionProps) {
               <li className="flex items-center gap-3 py-2.5">
                 <AwardThumbnail
                   src={districtAward.image.src}
+                  alt={t("districtAwardAlt")}
                   width={2395}
                   height={2252}
                   fit="cover"
@@ -315,11 +316,13 @@ export function HeroSection({ initialProduct }: HeroSectionProps) {
 
 function AwardThumbnail({
   src,
+  alt = "",
   width,
   height,
   fit,
 }: {
   src: string;
+  alt?: string;
   width: number;
   height: number;
   fit: "contain" | "cover";
@@ -333,7 +336,7 @@ function AwardThumbnail({
     >
       <Image
         src={src}
-        alt=""
+        alt={alt}
         width={width}
         height={height}
         sizes="48px"
