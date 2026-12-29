@@ -139,6 +139,10 @@
       "title": "Local Agents Who Know Your Coverage",
       "seHablaEspanol": "Se habla Español",
       "emailAgent": "Email {name}",
+      "portraitAlt": {
+        "erin": "Erin smiles with her arms crossed, wearing a blue top.",
+        "dakota": "Dakota smiles with one hand on her hip, dressed in black."
+      },
       "meetAgent": "Meet {name}",
       "viewDirectory": "See the whole team"
     },
@@ -634,6 +638,7 @@
     "producerProofTwo": "Fast call, quote, and proof-of-insurance handoff",
     "meetPrimaryProducer": "Meet {name}",
     "callPrimaryProducer": "Call {name}",
+    "districtAwardAlt": "A woman holds two clear trophies in front of a blue Farmers Insurance backdrop.",
     "farmersLabel": "Farmers Insurance",
     "meetErin": "Meet Erin",
     "headline": "Insurance guidance from a local team that knows Southern California.",

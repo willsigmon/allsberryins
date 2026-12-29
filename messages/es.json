@@ -139,6 +139,10 @@
       "title": "Agentes Locales Que Conocen Su Cobertura",
       "seHablaEspanol": "Se habla Español",
       "emailAgent": "Escribir a {name}",
+      "portraitAlt": {
+        "erin": "Erin sonríe con los brazos cruzados y lleva una blusa azul.",
+        "dakota": "Dakota viste de negro y sonríe con una mano en la cadera."
+      },
       "meetAgent": "Conozca a {name}",
       "viewDirectory": "Ver todo el equipo"
     },
@@ -634,6 +638,7 @@
     "producerProofTwo": "Seguimiento rápido para llamadas, cotizaciones y comprobantes",
     "meetPrimaryProducer": "Conozca a {name}",
     "callPrimaryProducer": "Llamar a {name}",
+    "districtAwardAlt": "Una mujer sostiene dos trofeos transparentes frente a un fondo azul de Farmers Insurance.",
     "farmersLabel": "Farmers Insurance",
     "meetErin": "Conozca a Erin",
     "headline": "Asesoría de seguros de un equipo local que conoce el Sur de California.",

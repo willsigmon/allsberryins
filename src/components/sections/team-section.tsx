@@ -81,7 +81,15 @@ export function TeamSection() {
   );
 }
 
-function AgentPortrait({ agent, className }: { agent: Agent; className: string }) {
+function AgentPortrait({
+  agent,
+  alt,
+  className,
+}: {
+  agent: Agent;
+  alt: string;
+  className: string;
+}) {
   if (!agent.photo) {
     return (
       <span
@@ -101,7 +109,7 @@ function AgentPortrait({ agent, className }: { agent: Agent; className: string }
     <span className={cn("shrink-0 overflow-hidden rounded-full", className)}>
       <Image
         src={agent.photo.src}
-        alt=""
+        alt={alt}
         width={96}
         height={96}
         className="h-full w-full object-cover object-top"
@@ -127,7 +135,11 @@ function LeadAgentCard({ agent, entry }: { agent: Agent; entry: string }) {
   return (
     <article className="hero-profile-shell flex h-full flex-col rounded-[1.75rem] border border-white/14 p-5 text-white sm:p-7">
       <div className="flex items-center gap-4">
-        <AgentPortrait agent={agent} className="h-20 w-20 border-2 border-white/30" />
+        <AgentPortrait
+          agent={agent}
+          alt={t(`portraitAlt.${agent.slug}`)}
+          className="h-20 w-20 border-2 border-white/30"
+        />
         <div className="min-w-0">
           <h3 className="font-display text-2xl font-extrabold tracking-tight">{agent.name}</h3>
           <p className="mt-0.5 text-sm font-medium text-white/85">{agent.title}</p>
@@ -163,7 +175,7 @@ function TeamMemberRow({ agent }: { agent: Agent }) {
       className="group flex h-full items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4 transition-[border-color,background-color] duration-200 hover:border-blue/45 hover:bg-blue-light/40"
       onClick={press}
     >
-      <AgentPortrait agent={agent} className="h-14 w-14" />
+      <AgentPortrait agent={agent} alt="" className="h-14 w-14" />
       <div className="min-w-0 flex-1">
         <h3 className="font-display text-lg font-bold leading-tight text-gray-900">{agent.name}</h3>
         <p className="mt-0.5 text-sm text-gray-600">{agent.title}</p>
